@@ -29,10 +29,13 @@ Env:
 NODE_ENV=production
 NODE_VERSION=24
 API_ORIGIN=http://127.0.0.1:4000
+HOST=127.0.0.1
 DATABASE_URL=postgresql://...
 DATABASE_SSL=true
 WEB_ORIGIN=https://<this-service>.onrender.com
 ```
+
+`HOST=127.0.0.1` keeps the API **private to the container** (only Next can call it). Render only publishes `$PORT` (Next). Do **not** create a second public API service.
 
 Use `DATABASE_SSL=false` only for Render’s **internal** Postgres URL.
 

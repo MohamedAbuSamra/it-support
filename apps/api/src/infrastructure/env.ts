@@ -18,7 +18,8 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().default(4000),
   HOST: z.preprocess(emptyToUndefined, z.string().optional()).transform(
-    (value) => value ?? (process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1'),
+    // Bind loopback only — Next in the same process group proxies /v1. Never expose the API on 0.0.0.0.
+    (value) => value ?? '127.0.0.1',
   ),
   WEB_ORIGIN: z.string().default('http://127.0.0.1:3000'),
   DATABASE_URL: z
