@@ -47,4 +47,5 @@ export {
   BaseSearchField,
   BaseField,
   BasePending,
+  BaseSpinner,
 } from '@/components/base/composites'

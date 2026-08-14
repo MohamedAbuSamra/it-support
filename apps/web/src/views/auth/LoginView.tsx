@@ -43,10 +43,12 @@ export function LoginView() {
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
   const onEmail = async (event: FormEvent) => {
     event.preventDefault()
     setError('')
+    setLoading(true)
     try {
       const challenge = await sessionChallengeController.post({ email })
       setName(challenge.name)
@@ -54,6 +56,8 @@ export function LoginView() {
     } catch (caught) {
       const code = caught instanceof ApiError ? caught.code : 'invalid'
       setError(errorMessage(code, t))
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -64,6 +68,7 @@ export function LoginView() {
       setError(t('mismatch'))
       return
     }
+    setLoading(true)
     try {
       await sessionController.post({ email, password })
       router.push('/admin')
@@ -71,6 +76,7 @@ export function LoginView() {
     } catch (caught) {
       const code = caught instanceof ApiError ? caught.code : 'invalid'
       setError(errorMessage(code, t))
+      setLoading(false)
     }
   }
 
@@ -148,7 +154,7 @@ export function LoginView() {
               </BaseField>
             ))}
             {error ? <p className="text-sm text-destructive">{error}</p> : null}
-            <BaseButton type="submit" className="w-full">
+            <BaseButton type="submit" className="w-full" loading={loading}>
               {step === 'email'
                 ? t('continue')
                 : step === 'createPassword'
@@ -156,7 +162,7 @@ export function LoginView() {
                   : t('signIn')}
             </BaseButton>
             {step === 'email' ? null : (
-              <BaseButton type="button" variant="ghost" className="w-full" onClick={resetEmail}>
+              <BaseButton type="button" variant="ghost" className="w-full" disabled={loading} onClick={resetEmail}>
                 {t('useDifferentEmail')}
               </BaseButton>
             )}

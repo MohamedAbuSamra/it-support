@@ -28,6 +28,7 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
 
   const values = { name, email, password }
   const onChange = { name: setName, email: setEmail, password: setPassword }
@@ -35,6 +36,7 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault()
     setError('')
+    setLoading(true)
     try {
       const input = { name, email, password }
       if (kind === 'admin') await registrationController.postFirstAdmin(input)
@@ -44,6 +46,7 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
     } catch (caught) {
       const code = caught instanceof ApiError ? caught.code : 'invalid'
       setError(code === 'conflict' ? t('exists') : t('failed'))
+      setLoading(false)
     }
   }
 
@@ -72,7 +75,7 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
               </BaseField>
             ))}
             {error ? <p className="text-sm text-destructive">{error}</p> : null}
-            <BaseButton type="submit" className="w-full">
+            <BaseButton type="submit" className="w-full" loading={loading}>
               {t('submit')}
             </BaseButton>
           </form>

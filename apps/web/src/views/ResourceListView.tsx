@@ -33,7 +33,7 @@ export function ResourceListView({
           <li key={item.id}>
             <BaseLink
               href={`${hrefPrefix}/${item.slug}`}
-              className="block rounded-2xl border border-border bg-card p-4 hover:shadow-lift"
+              className="block rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lift"
             >
               <h2 className="font-semibold">{item.title}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>

@@ -152,6 +152,7 @@ export function AdminCatalogPanel() {
   const [guides, setGuides] = useState<Guide[]>([])
   const [features, setFeatures] = useState<Feature[]>([])
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState<string | null>(null)
   const [categoryId, setCategoryId] = useState('')
   const [solutionId, setSolutionId] = useState('')
   const [moduleId, setModuleId] = useState('')
@@ -177,28 +178,39 @@ export function AdminCatalogPanel() {
     })
   }, [t])
 
-  async function onCreateCategory(event: FormEvent<HTMLFormElement>) {
+  async function runCreate(
+    key: string,
+    event: FormEvent<HTMLFormElement>,
+    action: (form: FormData) => Promise<void>,
+  ) {
     event.preventDefault()
-    const form = new FormData(event.currentTarget)
+    const form = event.currentTarget
+    const data = new FormData(form)
     setError('')
+    setSubmitting(key)
     try {
+      await action(data)
+      form.reset()
+      await reload()
+    } catch (caught) {
+      setError(caught instanceof ApiError ? caught.message : t('saveFailed'))
+    } finally {
+      setSubmitting(null)
+    }
+  }
+
+  async function onCreateCategory(event: FormEvent<HTMLFormElement>) {
+    await runCreate('categories', event, async (form) => {
       await categoriesController.post({
         name: formString(form, 'name'),
         slug: formString(form, 'slug'),
         description: formString(form, 'description'),
       })
-      event.currentTarget.reset()
-      await reload()
-    } catch (caught) {
-      setError(caught instanceof ApiError ? caught.message : t('saveFailed'))
-    }
+    })
   }
 
   async function onCreateSolution(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    setError('')
-    try {
+    await runCreate('solutions', event, async (form) => {
       await solutionsController.post({
         name: formString(form, 'name'),
         shortName: formString(form, 'shortName'),
@@ -207,19 +219,12 @@ export function AdminCatalogPanel() {
         accent: formString(form, 'accent') || '#04bca6',
         categoryId: Number(categoryId),
       })
-      event.currentTarget.reset()
       setCategoryId('')
-      await reload()
-    } catch (caught) {
-      setError(caught instanceof ApiError ? caught.message : t('saveFailed'))
-    }
+    })
   }
 
   async function onCreateModule(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    setError('')
-    try {
+    await runCreate('modules', event, async (form) => {
       await modulesController.post({
         slug: formString(form, 'slug'),
         title: formString(form, 'title'),
@@ -229,19 +234,12 @@ export function AdminCatalogPanel() {
         solutionId: Number(solutionId),
         order: Number(formString(form, 'order') || 0),
       })
-      event.currentTarget.reset()
       setSolutionId('')
-      await reload()
-    } catch (caught) {
-      setError(caught instanceof ApiError ? caught.message : t('saveFailed'))
-    }
+    })
   }
 
   async function onCreateGuide(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    setError('')
-    try {
+    await runCreate('guides', event, async (form) => {
       await guidesController.post({
         slug: formString(form, 'slug'),
         moduleId: Number(moduleId),
@@ -253,19 +251,12 @@ export function AdminCatalogPanel() {
         estimatedMinutes: Number(formString(form, 'minutes') || 5),
         difficulty: 'beginner',
       })
-      event.currentTarget.reset()
       setModuleId('')
-      await reload()
-    } catch (caught) {
-      setError(caught instanceof ApiError ? caught.message : t('saveFailed'))
-    }
+    })
   }
 
   async function onCreateFeature(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    setError('')
-    try {
+    await runCreate('features', event, async (form) => {
       await featuresController.post({
         slug: formString(form, 'slug'),
         moduleId: Number(moduleId),
@@ -278,12 +269,8 @@ export function AdminCatalogPanel() {
         estimatedMinutes: Number(formString(form, 'minutes') || 5),
         difficulty: 'beginner',
       })
-      event.currentTarget.reset()
       setModuleId('')
-      await reload()
-    } catch (caught) {
-      setError(caught instanceof ApiError ? caught.message : t('saveFailed'))
-    }
+    })
   }
 
   const sections: CatalogSection[] = [
@@ -494,13 +481,13 @@ export function AdminCatalogPanel() {
                   t={t}
                 />
               ))}
-              <BaseButton type="submit" className="w-full sm:col-span-2 sm:w-auto">
+              <BaseButton type="submit" className="w-full sm:col-span-2 sm:w-auto" loading={submitting === section.key}>
                 {t(section.submit)}
               </BaseButton>
             </form>
             <ul className="mt-4 space-y-2 text-sm">
               {section.items.map((item) => (
-                <li key={item.id} className="rounded-xl border border-border px-3 py-2">
+                <li key={item.id} className="rounded-xl border border-border px-3 py-2 transition-colors duration-200 hover:border-primary/20 hover:bg-muted/40">
                   {item.text}
                 </li>
               ))}

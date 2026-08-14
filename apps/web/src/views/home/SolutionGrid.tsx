@@ -11,7 +11,7 @@ export function SolutionGrid({ solutions }: { solutions: Solution[] }) {
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
       {solutions.map((item) => (
         <BaseLink key={item.id} href="/getting-started" className="block">
-          <BaseCard className="h-full transition-all hover:shadow-lift">
+          <BaseCard className="h-full hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lift">
             <BaseCardHeader>
               <div className="mb-3 flex items-start justify-between gap-2">
                 <div

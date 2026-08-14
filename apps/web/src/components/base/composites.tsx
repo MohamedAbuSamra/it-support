@@ -1,12 +1,13 @@
 'use client'
 
+import { Loader2 } from 'lucide-react'
 import { cn } from '@/utils/utils'
 import { Link } from '@/i18n/navigation'
 import { Label } from '@/components/ui/label'
 import type { ComponentProps, ReactNode } from 'react'
 
 export function BaseLink({ className, ...props }: ComponentProps<typeof Link>) {
-  return <Link className={cn(className)} {...props} />
+  return <Link className={cn('cursor-pointer transition-all duration-200', className)} {...props} />
 }
 
 export function BasePageHeader({
@@ -39,7 +40,7 @@ export function BaseEmptyState({
   action?: ReactNode
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-border bg-card px-4 py-12 text-center sm:px-6 sm:py-16">
+    <div className="rounded-2xl border border-dashed border-border bg-card px-4 py-12 text-center transition-colors duration-200 hover:border-primary/20 sm:px-6 sm:py-16">
       <h2 className="text-lg font-semibold">{title}</h2>
       {hint ? <p className="mt-2 text-sm text-muted-foreground">{hint}</p> : null}
       {action ? <div className="mt-6">{action}</div> : null}
@@ -55,7 +56,7 @@ export function BaseSearchField({
     <input
       type="search"
       className={cn(
-        'flex h-10 w-full rounded-xl border border-input bg-card px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'flex h-10 w-full cursor-text rounded-xl border border-input bg-card px-3 py-2 text-sm shadow-sm transition-colors duration-200 placeholder:text-muted-foreground hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         className,
       )}
       {...props}
@@ -63,12 +64,27 @@ export function BaseSearchField({
   )
 }
 
-export function BasePending() {
+export function BaseSpinner({ className }: { className?: string }) {
+  return <Loader2 className={cn('h-4 w-4 animate-spin text-primary', className)} aria-hidden />
+}
+
+const pendingBars = [
+  'h-8 w-48',
+  'h-4 w-full max-w-lg',
+  'h-4 w-2/3 max-w-md',
+  'h-24 w-full max-w-3xl',
+] as const
+
+export function BasePending({ className }: { className?: string }) {
   return (
-    <div className="animate-pulse space-y-4" aria-busy="true">
-      <div className="h-8 w-48 rounded-lg bg-muted" />
-      <div className="h-4 w-full max-w-lg rounded-lg bg-muted" />
-      <div className="h-4 w-2/3 max-w-md rounded-lg bg-muted" />
+    <div className={cn('space-y-4', className)} aria-busy="true" role="status">
+      <BaseSpinner className="h-5 w-5" />
+      <span className="sr-only">Loading</span>
+      <div className="animate-pulse space-y-4">
+        {pendingBars.map((bar) => (
+          <div key={bar} className={cn('rounded-lg bg-muted', bar)} />
+        ))}
+      </div>
     </div>
   )
 }

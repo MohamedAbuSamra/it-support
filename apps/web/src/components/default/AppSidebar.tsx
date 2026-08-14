@@ -96,7 +96,7 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
                   prefetch={process.env.NODE_ENV === 'production'}
                   onClick={onClose}
                   className={cn(
-                    'flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-foreground hover:bg-muted',
+                    'flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted',
                     active && 'bg-sidebar-active text-sidebar-active-fg',
                   )}
                 >
@@ -109,7 +109,7 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
         </nav>
 
         <details className="border-t border-sidebar-border p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors duration-200 hover:text-foreground">
             {t('staff')}
             <ChevronDown className="h-3.5 w-3.5 opacity-70" />
           </summary>
@@ -120,7 +120,7 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
                 href={item.href}
                 onClick={onClose}
                 className={cn(
-                  'flex items-center gap-2 rounded-xl px-2.5 hover:bg-muted',
+                  'flex cursor-pointer items-center gap-2 rounded-xl px-2.5 transition-colors duration-200 hover:bg-muted',
                   item.muted
                     ? 'py-1.5 text-xs text-muted-foreground'
                     : 'py-2 text-sm font-medium text-foreground',
