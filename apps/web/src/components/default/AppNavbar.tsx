@@ -33,7 +33,7 @@ export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-border bg-card/90 px-3 pt-[env(safe-area-inset-top)] backdrop-blur sm:h-16 sm:gap-3 sm:px-4 md:px-6">
+    <header className="app-navbar">
       <MobileMenuButton onClick={onMenuClick} />
       <form onSubmit={onSubmit} className="relative mx-auto min-w-0 w-full max-w-xl flex-1">
         <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

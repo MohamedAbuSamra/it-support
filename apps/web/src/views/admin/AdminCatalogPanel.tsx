@@ -19,6 +19,7 @@ import {
   BaseCardTitle,
   BaseField,
   BaseInput,
+  BasePanelRow,
   BaseSelect,
   BaseSelectContent,
   BaseSelectItem,
@@ -487,9 +488,7 @@ export function AdminCatalogPanel() {
             </form>
             <ul className="mt-4 space-y-2 text-sm">
               {section.items.map((item) => (
-                <li key={item.id} className="rounded-xl border border-border px-3 py-2 transition-colors duration-200 hover:border-primary/20 hover:bg-muted/40">
-                  {item.text}
-                </li>
+                <BasePanelRow key={item.id}>{item.text}</BasePanelRow>
               ))}
             </ul>
           </BaseCardContent>

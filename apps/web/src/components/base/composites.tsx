@@ -7,7 +7,15 @@ import { Label } from '@/components/ui/label'
 import type { ComponentProps, ReactNode } from 'react'
 
 export function BaseLink({ className, ...props }: ComponentProps<typeof Link>) {
-  return <Link className={cn('cursor-pointer transition-all duration-200', className)} {...props} />
+  return <Link className={cn('app-interactive', className)} {...props} />
+}
+
+export function BaseCardLink({ className, ...props }: ComponentProps<typeof Link>) {
+  return <Link className={cn('app-card-link', className)} {...props} />
+}
+
+export function BaseTextLink({ className, ...props }: ComponentProps<typeof Link>) {
+  return <Link className={cn('app-text-link', className)} {...props} />
 }
 
 export function BasePageHeader({
@@ -20,10 +28,10 @@ export function BasePageHeader({
   actions?: ReactNode
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+    <div className="app-page-header">
       <div className="min-w-0">
-        <h1 className="text-balance text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
-        {description ? <p className="mt-2 text-sm text-muted-foreground sm:text-base">{description}</p> : null}
+        <h1 className="app-page-title">{title}</h1>
+        {description ? <p className="app-page-description">{description}</p> : null}
       </div>
       {actions}
     </div>
@@ -40,7 +48,7 @@ export function BaseEmptyState({
   action?: ReactNode
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-border bg-card px-4 py-12 text-center transition-colors duration-200 hover:border-primary/20 sm:px-6 sm:py-16">
+    <div className="app-empty">
       <h2 className="text-lg font-semibold">{title}</h2>
       {hint ? <p className="mt-2 text-sm text-muted-foreground">{hint}</p> : null}
       {action ? <div className="mt-6">{action}</div> : null}
@@ -55,10 +63,7 @@ export function BaseSearchField({
   return (
     <input
       type="search"
-      className={cn(
-        'flex h-10 w-full cursor-text rounded-xl border border-input bg-card px-3 py-2 text-sm shadow-sm transition-colors duration-200 placeholder:text-muted-foreground hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        className,
-      )}
+      className={cn('app-control h-10 cursor-text', className)}
       {...props}
     />
   )
@@ -106,4 +111,18 @@ export function BaseField({
       {children}
     </div>
   )
+}
+
+export function BaseAuthStage({ children }: { children: ReactNode }) {
+  return <div className="app-auth-stage">{children}</div>
+}
+
+export function BasePanelRow({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return <li className={cn('app-panel-row', className)}>{children}</li>
 }

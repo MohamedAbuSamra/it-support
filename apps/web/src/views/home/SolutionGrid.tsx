@@ -2,16 +2,23 @@
 
 import type { Solution } from '@aumet-help/shared'
 import { useTranslations } from 'next-intl'
-import { BaseBadge, BaseCard, BaseCardDescription, BaseCardHeader, BaseCardTitle, BaseLink } from '@/components/base'
+import {
+  BaseBadge,
+  BaseCard,
+  BaseCardDescription,
+  BaseCardHeader,
+  BaseCardTitle,
+  BaseLink,
+} from '@/components/base'
 
 export function SolutionGrid({ solutions }: { solutions: Solution[] }) {
   const t = useTranslations('nav')
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="app-grid-cards">
       {solutions.map((item) => (
         <BaseLink key={item.id} href="/getting-started" className="block">
-          <BaseCard className="h-full hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lift">
+          <BaseCard className="app-card-hover h-full">
             <BaseCardHeader>
               <div className="mb-3 flex items-start justify-between gap-2">
                 <div

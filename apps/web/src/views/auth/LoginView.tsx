@@ -14,7 +14,8 @@ import {
   BaseCardTitle,
   BaseField,
   BaseInput,
-  BaseLink,
+  BaseAuthStage,
+  BaseTextLink,
 } from '@/components/base'
 
 type Step = 'email' | 'createPassword' | 'login'
@@ -129,7 +130,7 @@ export function LoginView() {
         ]
 
   return (
-    <div className="flex min-h-[70dvh] items-center justify-center px-1 sm:px-0">
+    <BaseAuthStage>
       <BaseCard className="w-full max-w-md">
         <BaseCardHeader className="text-center">
           <BaseCardTitle>{copy[step].title}</BaseCardTitle>
@@ -168,12 +169,10 @@ export function LoginView() {
             )}
           </form>
           <p className="mt-4 text-center text-sm">
-            <BaseLink href="/" className="text-primary hover:underline">
-              {t('back')}
-            </BaseLink>
+            <BaseTextLink href="/">{t('back')}</BaseTextLink>
           </p>
         </BaseCardContent>
       </BaseCard>
-    </div>
+    </BaseAuthStage>
   )
 }

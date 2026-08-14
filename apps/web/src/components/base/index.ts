@@ -42,10 +42,14 @@ export {
 } from '@/components/ui/dropdown-menu'
 export {
   BaseLink,
+  BaseCardLink,
+  BaseTextLink,
   BasePageHeader,
   BaseEmptyState,
   BaseSearchField,
   BaseField,
   BasePending,
   BaseSpinner,
+  BaseAuthStage,
+  BasePanelRow,
 } from '@/components/base/composites'

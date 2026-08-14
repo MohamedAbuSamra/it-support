@@ -37,6 +37,14 @@
   --radius-lg: 1rem;
   --radius-xl: 1.25rem;
   --radius-2xl: 1.5rem;
+
+  /* Theme shadows so @apply / className can use shadow-soft and shadow-lift */
+  --shadow-soft:
+    0 0.0625rem 0.125rem rgba(60, 73, 90, 0.04),
+    0 0.25rem 0.75rem rgba(60, 73, 90, 0.04);
+  --shadow-lift:
+    0 0.0625rem 0.125rem rgba(60, 73, 90, 0.05),
+    0 0.5rem 1.5rem rgba(4, 188, 166, 0.08);
 }
 
 @layer base {
@@ -47,14 +55,15 @@
   html {
     @apply antialiased;
     font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.0625rem);
+    height: 100%;
     scroll-behavior: smooth;
   }
 
   body {
     @apply bg-background text-foreground font-sans;
     margin: 0;
-    min-height: 100dvh;
-    overflow-x: hidden;
+    height: 100%;
+    overflow: hidden;
   }
 
   .font-arabic {
@@ -62,20 +71,93 @@
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  /* Shared interactive chrome — use via Base* or these class names */
+  .app-interactive {
+    @apply cursor-pointer transition-all duration-200;
   }
 
-  .shadow-soft {
-    box-shadow:
-      0 0.0625rem 0.125rem rgba(60, 73, 90, 0.04),
-      0 0.25rem 0.75rem rgba(60, 73, 90, 0.04);
+  .app-shell {
+    @apply flex h-svh max-h-svh overflow-hidden bg-background;
   }
 
-  .shadow-lift {
-    box-shadow:
-      0 0.0625rem 0.125rem rgba(60, 73, 90, 0.05),
-      0 0.5rem 1.5rem rgba(4, 188, 166, 0.08);
+  .app-shell-column {
+    @apply flex min-h-0 min-w-0 flex-1 flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)];
+  }
+
+  .app-main {
+    @apply flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-4 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8;
+  }
+
+  .app-main-inner {
+    @apply mx-auto flex w-full max-w-6xl flex-1 flex-col;
+  }
+
+  .app-navbar {
+    @apply sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-card/90 px-3 backdrop-blur sm:h-16 sm:gap-3 sm:px-4 md:px-6;
+  }
+
+  .app-control {
+    @apply flex w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors duration-200 placeholder:text-muted-foreground hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .app-card {
+    @apply rounded-2xl border border-border bg-card text-card-foreground shadow-soft transition-all duration-200;
+  }
+
+  .app-card-hover {
+    @apply hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lift;
+  }
+
+  .app-card-link {
+    @apply block cursor-pointer rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lift;
+  }
+
+  .app-panel-row {
+    @apply rounded-xl border border-border px-3 py-2 transition-colors duration-200 hover:border-primary/20 hover:bg-muted/40;
+  }
+
+  .app-empty {
+    @apply rounded-2xl border border-dashed border-border bg-card px-4 py-12 text-center transition-colors duration-200 hover:border-primary/20 sm:px-6 sm:py-16;
+  }
+
+  .app-page-header {
+    @apply mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between;
+  }
+
+  .app-page-title {
+    @apply text-balance text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+
+  .app-page-description {
+    @apply mt-2 text-sm text-muted-foreground sm:text-base;
+  }
+
+  .app-auth-stage {
+    @apply flex flex-1 items-center justify-center py-8 sm:py-12;
+  }
+
+  .app-section-label {
+    @apply px-2 pb-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground;
+  }
+
+  .app-nav-item {
+    @apply flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted;
+  }
+
+  .app-nav-item-active {
+    @apply bg-sidebar-active text-sidebar-active-fg;
+  }
+
+  .app-nav-muted {
+    @apply flex cursor-pointer items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs text-muted-foreground transition-colors duration-200 hover:bg-muted;
+  }
+
+  .app-grid-cards {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .app-text-link {
+    @apply cursor-pointer text-primary transition-all duration-200 hover:underline;
   }
 }

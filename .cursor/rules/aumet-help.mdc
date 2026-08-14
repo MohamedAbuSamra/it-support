@@ -15,6 +15,8 @@ N-tier TypeScript help center (Fastify + Sequelize/PostgreSQL + Next.js). Apply 
 - Vitest when behavior changes. Do not `next build` while `next dev` is running.
 - Views: no copied `div`s. Typed arrays + `.map()`. `BaseField` for label+control.
 - **CSS lengths: `rem` only — never `px` (including Tailwind `[Npx]`).** Prefer scale tokens (`p-4`, `text-sm`, `h-10`).
-- **UI is mobile-first responsive** (phone → tablet → desktop), safe-area aware, `min-h-dvh` / fluid root `rem`.
+- **UI is mobile-first responsive** (phone → tablet → desktop), fluid root `rem`.
+- **App styles:** shared patterns in `globals.css` as `app-*` (`@layer components`) + Base composites. Do not paste long utility stacks in views.
+- **App shell:** `h-svh` + `overflow-hidden`; **only `main` scrolls**. Safe-area on the content column once — never stack safe-area `pt` on a fixed-height navbar. New screens: fill with `flex-1`, do not use `min-h-dvh` / `70dvh` inside the shell.
 
 Catalog empty until a publisher writes. Public pages SSR. Postgres only. Node 24.

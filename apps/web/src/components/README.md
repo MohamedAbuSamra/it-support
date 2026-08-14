@@ -8,4 +8,6 @@
 
 Do not import `@/components/ui` from views or pages.
 
-Lengths in **rem** only (no `px`). Mobile-first responsive. See `AGENTS.md` in this folder and each subfolder.
+**Styles:** shared look lives in `app/globals.css` as `app-*` (`@layer components`). Base composites wrap those classes. Do not paste long utility strings in views — add or reuse an `app-*` class / Base component.
+
+Lengths in **rem** only. Mobile-first. Shell: `h-svh`, scroll only in `main`.

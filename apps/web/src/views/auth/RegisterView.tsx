@@ -14,7 +14,8 @@ import {
   BaseCardTitle,
   BaseField,
   BaseInput,
-  BaseLink,
+  BaseAuthStage,
+  BaseTextLink,
 } from '@/components/base'
 
 type RegisterKind = 'content' | 'admin'
@@ -51,7 +52,7 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
   }
 
   return (
-    <div className="flex min-h-[70dvh] items-center justify-center px-1 sm:px-0">
+    <BaseAuthStage>
       <BaseCard className="w-full max-w-md">
         <BaseCardHeader className="text-center">
           <BaseCardTitle>{kind === 'admin' ? t('adminTitle') : t('title')}</BaseCardTitle>
@@ -80,12 +81,10 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
             </BaseButton>
           </form>
           <p className="mt-4 text-center text-sm">
-            <BaseLink href="/login" className="text-primary hover:underline">
-              {t('hasAccount')}
-            </BaseLink>
+            <BaseTextLink href="/login">{t('hasAccount')}</BaseTextLink>
           </p>
         </BaseCardContent>
       </BaseCard>
-    </div>
+    </BaseAuthStage>
   )
 }

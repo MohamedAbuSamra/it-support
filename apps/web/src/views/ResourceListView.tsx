@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { BaseLink, BasePageHeader } from '@/components/base'
+import { BaseCardLink, BasePageHeader } from '@/components/base'
 import { EmptyCollectionView, type CollectionKey } from '@/views/EmptyCollectionView'
 
 export interface ResourceListItem {
@@ -31,13 +31,10 @@ export function ResourceListView({
       <ul className="space-y-3">
         {items.map((item) => (
           <li key={item.id}>
-            <BaseLink
-              href={`${hrefPrefix}/${item.slug}`}
-              className="block rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lift"
-            >
+            <BaseCardLink href={`${hrefPrefix}/${item.slug}`}>
               <h2 className="font-semibold">{item.title}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
-            </BaseLink>
+            </BaseCardLink>
           </li>
         ))}
       </ul>

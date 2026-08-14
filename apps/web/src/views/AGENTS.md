@@ -2,3 +2,5 @@
 
 - No copied JSX — typed arrays + `.map()`. `BaseField` for label+control.
 - rem only. Mobile-first. Do not import `@/components/ui` or `default/`.
+- Live inside `AppShell`: do not force page height with `min-h-dvh` / `70dvh`. Use `flex-1` to center (login) or natural flow; let `main` scroll when content is long.
+- Clickable rows/cards: `cursor-pointer` (via `BaseLink`) + hover lift/border — match home/search list patterns.

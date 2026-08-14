@@ -101,5 +101,6 @@ CSS lengths are **rem only** (never `px` / `[Npx]`). Prefer Tailwind scale token
 - `AbortSignal.timeout(3000)` on catalog `fetch` (first `/en` took 4s: abort, fallback, retry)
 - Loading public catalog lists only in `useEffect` — public pages SSR titles/bodies for SEO and first paint
 - Using `px` / Tailwind `[Npx]` — rem only; fluid root `rem` + mobile-first breakpoints
-- Hardcoding layout without safe-area / `dvh` so iPhone/iPad chrome clips sticky headers
+- Hardcoding layout without safe-area / `svh` so iPhone/iPad chrome clips sticky headers
+- Stacking safe-area `pt` on a fixed `h-*` navbar, or `min-h-dvh` / `70dvh` inside `AppShell` — causes phantom scroll on small screens while content still has empty space
 - Skipping the nearest folder `AGENTS.md` when jumping layers

@@ -1,7 +1,7 @@
 # Base agents
 
-Public UI API re-exports + composites (`BaseField`, `BasePageHeader`, `BasePending`, `BaseSpinner`).
+Public UI API. Views import here only.
 
-- Clickable: `cursor-pointer` + hover transitions.
-- Async: `BaseButton loading`, `BaseSpinner`, `BasePending` for route skeletons.
-- Views import here only — never `ui/` or `default/`.
+- Prefer `app-*` classes from `globals.css` `@layer components` over repeating Tailwind stacks.
+- Composites: `BaseCardLink`, `BaseTextLink`, `BaseAuthStage`, `BasePanelRow`, `BaseField`, `BasePending`, `BaseSpinner`.
+- Clickable + hover live in `app-*` / composites. Async: `BaseButton loading`.
