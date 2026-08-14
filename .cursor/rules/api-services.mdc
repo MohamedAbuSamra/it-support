@@ -1,0 +1,9 @@
+---
+description: API services — business rules and Vitest
+globs: apps/api/src/services/**
+alwaysApply: false
+---
+
+# API services
+
+Business rules. Assert publisher on writes. Tests with behavior changes. See `apps/api/src/services/AGENTS.md`.

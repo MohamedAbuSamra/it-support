@@ -1,0 +1,10 @@
+---
+description: Shared package contract types and apiPaths
+globs: packages/shared/**
+alwaysApply: false
+---
+
+# Shared
+
+- Types + `apiPaths` only. No React, Fastify, or Sequelize.
+- Keep API and web models aligned when fields change. See `packages/shared/AGENTS.md`.

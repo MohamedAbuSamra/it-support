@@ -5,14 +5,16 @@ alwaysApply: true
 
 # Aumet Help
 
-This is an n-tier TypeScript help center (Fastify + Sequelize/PostgreSQL + Next.js). Apply `aumet-help-engineering` plus database, testing, security, and REST skills.
+N-tier TypeScript help center (Fastify + Sequelize/PostgreSQL + Next.js). Apply `aumet-help-engineering`. Read `AGENTS.md` in the folder you edit.
 
 - Migrations own schema. Never edit an applied migration. Never JSON/TEXT arrays for tags, steps, outcomes, or highlights.
-- Table `id` is SERIAL. `created_at`/`updated_at` default in Postgres. Soft-delete with `deleted_at` (paranoid). Live unique indexes.
+- Table `id` is SERIAL. `created_at`/`updated_at` DB defaults. Soft-delete with `deleted_at` (paranoid). Live unique indexes.
 - `solutions.categoryId` is an FK. Content `solutionId` comes from the parent module.
 - Share column defs between models and migrations (clone each call). Paginate lists `{ data, meta }`.
-- Validate with Zod and model validators. Hash session tokens. Rate-limit login. Content join at `/join`; first admin once at `/join/admin`. No `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
-- Add or update Vitest tests when behavior changes. Do not ship folder-only refactors. Do not `next build` while `next dev` is running.
-- Views: no copied `div`s. Typed arrays/objects + `.map()`. `BaseField` for label+control.
+- Validate with Zod. Hash session tokens. Rate-limit login. Content join at `/join`; first admin once at `/join/admin`. No `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
+- Vitest when behavior changes. Do not `next build` while `next dev` is running.
+- Views: no copied `div`s. Typed arrays + `.map()`. `BaseField` for label+control.
+- **CSS lengths: `rem` only — never `px` (including Tailwind `[Npx]`).** Prefer scale tokens (`p-4`, `text-sm`, `h-10`).
+- **UI is mobile-first responsive** (phone → tablet → desktop), safe-area aware, `min-h-dvh` / fluid root `rem`.
 
-Catalog stays empty until a publisher writes through `/v1` or Admin UI. Public pages SSR for search engines. Postgres only. Node 24 (`.nvmrc`).
+Catalog empty until a publisher writes. Public pages SSR. Postgres only. Node 24.

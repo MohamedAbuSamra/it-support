@@ -7,8 +7,7 @@ alwaysApply: false
 # API
 
 - Layers: `controllers` → `services` → `repositories`. No SQL in controllers.
-- GET list is paginated. GET one is the entity. POST/PUT/DELETE as already registered. DELETE is soft (`deleted_at`).
-- Map Zod issues to `error.fields`. Include `requestId` on errors.
-- Unique → 409. Missing FK → 400. Missing row → 404. Admin writes only.
-- Search uses SQL `LIKE` / joins, not in-memory catalog scans.
-- `/health` authenticates Sequelize. Login is rate-limited. Helmet is on.
+- GET list paginated. DELETE soft (`deleted_at`). Publisher writes (`admin` | `content`).
+- Map Zod to `error.fields`. Include `requestId`. Unique → 409. Missing → 404.
+- Search uses SQL, not in-memory scans. Login/registrations rate-limited.
+- Read `AGENTS.md` in the layer folder you edit.

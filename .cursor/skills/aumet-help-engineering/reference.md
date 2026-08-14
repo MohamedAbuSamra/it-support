@@ -80,6 +80,8 @@ Health: `GET /health` → `{ ok: true, database: "up" }`. Postgres only. Set `DA
 
 Repeated markup is data. Put fields, sections, nav links, and locales in a typed array or `Record`, then `.map()`. Use `BaseField` for label+control. Do not hand-write three admin cards or three login inputs.
 
+CSS lengths are **rem only** (never `px` / `[Npx]`). Prefer Tailwind scale tokens. UI is mobile-first responsive. Each layer folder has `AGENTS.md` — read it before editing.
+
 ## Paid-for mistakes (do not repeat)
 
 - SQLite / `DATABASE_PATH` / `help.sqlite` after the app is on Postgres
@@ -97,4 +99,7 @@ Repeated markup is data. Put fields, sections, nav links, and locales in a typed
 - Trusting client `solutionId` instead of copying it from the parent module
 - Copied JSX (`div.space-y-2` fields, three admin cards, hardcoded `en`/`ar` select items) instead of `.map()` over typed data
 - `AbortSignal.timeout(3000)` on catalog `fetch` (first `/en` took 4s: abort, fallback, retry)
-- Blocking RSC navigation on `/v1/solutions` (and `/me`) — public pages render the route first; the client loads the list after paint. Layout may read the session cookie, not `/v1/sessions/me`. Add `data-scroll-behavior="smooth"` on `<html>` when CSS uses `scroll-behavior: smooth`.
+- Loading public catalog lists only in `useEffect` — public pages SSR titles/bodies for SEO and first paint
+- Using `px` / Tailwind `[Npx]` — rem only; fluid root `rem` + mobile-first breakpoints
+- Hardcoding layout without safe-area / `dvh` so iPhone/iPad chrome clips sticky headers
+- Skipping the nearest folder `AGENTS.md` when jumping layers

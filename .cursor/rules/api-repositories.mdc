@@ -1,0 +1,9 @@
+---
+description: API repositories — paginated Sequelize access
+globs: apps/api/src/repositories/**
+alwaysApply: false
+---
+
+# API repositories
+
+Async data access, transactions, pagination, soft-delete. See `apps/api/src/repositories/AGENTS.md`.

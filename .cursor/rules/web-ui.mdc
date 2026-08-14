@@ -1,0 +1,13 @@
+---
+description: Web UI — rem only, responsive, base components
+globs: apps/web/src/**/*.{tsx,css}
+alwaysApply: false
+---
+
+# Web UI
+
+- Lengths in **rem only**. Never `px` or Tailwind `[12px]`. Use `text-sm`, `p-4`, `w-64`, or `[1.5rem]`.
+- Mobile-first: `sm:` / `md:` / `lg:`. Safe-area insets on sticky chrome. Avoid horizontal overflow.
+- Views import `@/components/base` only — never `ui/` or `default/`.
+- No copied JSX; typed arrays + `.map()`. Read `apps/web/src/views/AGENTS.md`.
+- Public lists/details SSR. Staff chrome in the sidebar, not public signup CTAs.

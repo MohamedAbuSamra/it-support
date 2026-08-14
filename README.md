@@ -79,5 +79,11 @@ The web app proxies `/v1/*` to the API so browser cookies stay same-origin.
 - [Frontend](docs/frontend.md) — same verbs on the web
 - [Render SSR](docs/render.md) — one Web Service, `npm start`, not a static export
 
+## Agents
+
+Every n-tier folder has `AGENTS.md` (and usually `README.md`). Cursor rules live in `.cursor/rules/` (always-apply + per-layer globs). Start at root `AGENTS.md`, then open the folder you will edit.
+
+**UI:** lengths in `rem` only (no `px`). Mobile-first responsive. Views use `@/components/base` only.
+
 Add a row to `users` (`name`, `email`, no password, no id), or open `/en/join/admin` once to create the first admin (not linked in the UI). Content writers join at `/en/join`. Readers do not need an account. Sign in at `/en/login`.
 

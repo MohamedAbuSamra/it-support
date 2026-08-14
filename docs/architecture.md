@@ -33,7 +33,7 @@ API controllers  →  services  →  repositories  →  PostgreSQL
 | PUT | replace | Full replace |
 | DELETE | remove | Delete |
 
-Writes on catalog resources require an admin session. Reads are public.
+Writes on catalog resources require a publisher session (`admin` or `content`). Reads are public.
 
 Sessions: POST `/v1/session-challenges` with email, then POST `/v1/sessions` to create a password or sign in. PUT refresh. DELETE logout.
 

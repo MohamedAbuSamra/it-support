@@ -30,6 +30,8 @@ A migrations folder is not a data model. Do not ship JSON blobs, duplicated Feat
 13. **Email-first auth.** Content writers register at `/join` (role `content`). The first admin may register once at `/join/admin` (not linked in the UI). No `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Catalog stays empty until a publisher writes through `/v1` or Admin UI.
 14. **No copied JSX.** Repeated cards, fields, nav items, or locale options are a typed array/object plus `.map()`. Shared wrappers (`BaseField`) — not duplicated `div`s.
 15. **Public catalog pages SSR** so search engines and first paint see titles, summaries, and article bodies. Do not load public lists only in `useEffect`.
+16. **CSS lengths use `rem` only** — never `px` or Tailwind `[Npx]`. Prefer theme scale tokens. UI is mobile-first responsive (phone → desktop), including safe-area and `dvh`.
+17. **Layer docs:** every n-tier folder has `AGENTS.md` (and usually `README.md`). Read the nearest one before editing.
 
 ## Database workflow
 
@@ -54,6 +56,7 @@ See [reference.md](reference.md) for table shapes, auth, verification, and paid-
 - Commit `.env` or Neon credentials
 - Run `next build` while `npm run dev` is serving the web app
 - Copy-paste label/input `div`s, catalog cards, or nav items — use a typed array and `.map()`
+- Use `px` or Tailwind `[Npx]` in CSS/classNames — rem only
 - Skip tests because "the catalog is empty"
 - Call the job done when only folders exist
 - `AbortSignal.timeout` / fetch timeouts with no product SLA (they abort Neon, then retry; the page waits the full timeout)

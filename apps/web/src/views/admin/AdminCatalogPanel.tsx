@@ -494,7 +494,9 @@ export function AdminCatalogPanel() {
                   t={t}
                 />
               ))}
-              <BaseButton type="submit">{t(section.submit)}</BaseButton>
+              <BaseButton type="submit" className="w-full sm:col-span-2 sm:w-auto">
+                {t(section.submit)}
+              </BaseButton>
             </form>
             <ul className="mt-4 space-y-2 text-sm">
               {section.items.map((item) => (

@@ -33,9 +33,9 @@ export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-card/90 px-4 backdrop-blur md:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-border bg-card/90 px-3 pt-[env(safe-area-inset-top)] backdrop-blur sm:h-16 sm:gap-3 sm:px-4 md:px-6">
       <MobileMenuButton onClick={onMenuClick} />
-      <form onSubmit={onSubmit} className="relative mx-auto w-full max-w-xl flex-1">
+      <form onSubmit={onSubmit} className="relative mx-auto min-w-0 w-full max-w-xl flex-1">
         <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <BaseInput
           value={query}
@@ -45,9 +45,14 @@ export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
         />
       </form>
       <BaseSelect value={locale} onValueChange={onLocaleChange}>
-        <BaseSelectTrigger className="hidden h-10 w-[140px] sm:flex" aria-label={t('language')}>
-          <Globe className="me-1 h-4 w-4 text-muted-foreground" />
-          <BaseSelectValue />
+        <BaseSelectTrigger
+          className="h-10 w-11 shrink-0 px-2 sm:w-36 sm:px-3"
+          aria-label={t('language')}
+        >
+          <Globe className="h-4 w-4 shrink-0 text-muted-foreground" />
+          <span className="hidden min-w-0 truncate sm:inline">
+            <BaseSelectValue />
+          </span>
         </BaseSelectTrigger>
         <BaseSelectContent>
           {routing.locales.map((value) => (

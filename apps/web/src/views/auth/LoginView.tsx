@@ -123,7 +123,7 @@ export function LoginView() {
         ]
 
   return (
-    <div className="flex min-h-[70vh] items-center justify-center">
+    <div className="flex min-h-[70dvh] items-center justify-center px-1 sm:px-0">
       <BaseCard className="w-full max-w-md">
         <BaseCardHeader className="text-center">
           <BaseCardTitle>{copy[step].title}</BaseCardTitle>

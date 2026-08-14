@@ -1,0 +1,9 @@
+---
+description: API controllers — HTTP adapters only
+globs: apps/api/src/controllers/**
+alwaysApply: false
+---
+
+# API controllers
+
+HTTP only: parse, status, cookies, call services. See `apps/api/src/controllers/AGENTS.md`.

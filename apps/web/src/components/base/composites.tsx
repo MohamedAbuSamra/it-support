@@ -19,10 +19,10 @@ export function BasePageHeader({
   actions?: ReactNode
 }) {
   return (
-    <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-        {description ? <p className="mt-2 text-muted-foreground">{description}</p> : null}
+    <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+      <div className="min-w-0">
+        <h1 className="text-balance text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+        {description ? <p className="mt-2 text-sm text-muted-foreground sm:text-base">{description}</p> : null}
       </div>
       {actions}
     </div>
@@ -39,7 +39,7 @@ export function BaseEmptyState({
   action?: ReactNode
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
+    <div className="rounded-2xl border border-dashed border-border bg-card px-4 py-12 text-center sm:px-6 sm:py-16">
       <h2 className="text-lg font-semibold">{title}</h2>
       {hint ? <p className="mt-2 text-sm text-muted-foreground">{hint}</p> : null}
       {action ? <div className="mt-6">{action}</div> : null}
