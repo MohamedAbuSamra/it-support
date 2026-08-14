@@ -107,6 +107,12 @@ export const loginBody = z.object({
   password: z.string().min(8).max(200),
 })
 
+export const registerBody = z.object({
+  name: z.string().trim().min(1).max(120),
+  email: z.string().trim().email(),
+  password: z.string().min(8).max(200),
+})
+
 export const searchQuery = z.object({
   q: z.string().default(''),
   type: z.enum(['all', 'guides', 'videos', 'features', 'releases']).default('all'),

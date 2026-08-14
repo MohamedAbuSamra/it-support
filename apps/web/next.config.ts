@@ -4,9 +4,16 @@ import createNextIntlPlugin from 'next-intl/plugin'
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 const apiOrigin = process.env.API_ORIGIN ?? 'http://127.0.0.1:4000'
 
+const lanDevOrigins = [
+  '192.168.*.*',
+  '10.*.*.*',
+  ...Array.from({ length: 16 }, (_, index) => `172.${16 + index}.*.*`),
+]
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ['@aumet-help/shared'],
+  allowedDevOrigins: lanDevOrigins,
   async rewrites() {
     return [
       {

@@ -29,3 +29,27 @@ export async function refreshSession(): Promise<SessionUser> {
 export async function logout(): Promise<void> {
   await apiRequest<void>(apiPaths.session, { method: 'DELETE' })
 }
+
+export async function registerContent(input: {
+  name: string
+  email: string
+  password: string
+}): Promise<SessionUser> {
+  const payload = await apiRequest<SessionResponse>(apiPaths.registrations, {
+    method: 'POST',
+    body: input,
+  })
+  return payload.user
+}
+
+export async function registerFirstAdmin(input: {
+  name: string
+  email: string
+  password: string
+}): Promise<SessionUser> {
+  const payload = await apiRequest<SessionResponse>(apiPaths.adminRegistrations, {
+    method: 'POST',
+    body: input,
+  })
+  return payload.user
+}

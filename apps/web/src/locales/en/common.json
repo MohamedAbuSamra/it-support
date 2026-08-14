@@ -13,7 +13,11 @@
     "features": "Features",
     "search": "Search",
     "admin": "Admin",
+    "publish": "Publish",
     "adminLogin": "Sign in",
+    "staff": "Staff",
+    "staffSignIn": "Staff sign in",
+    "firstAdmin": "Create workspace",
     "logOut": "Log out",
     "core": "Core",
     "apps": "Apps",
@@ -28,7 +32,7 @@
     "appsTitle": "Apps",
     "appsSubtitle": "Choose a product to browse its docs.",
     "emptyTitle": "No apps yet",
-    "emptyHint": "This help center has no published products. Add them from Admin after signing in."
+    "emptyHint": "Published products will show up here for your team to learn."
   },
   "empty": {
     "title": "Nothing here yet",
@@ -55,6 +59,19 @@
     "notInvited": "This email is not on the help center yet.",
     "mismatch": "Passwords do not match"
   },
+  "join": {
+    "title": "Publisher access",
+    "description": "For staff who publish documentation. This is not a public account.",
+    "adminTitle": "Create the workspace admin",
+    "adminDescription": "One-time owner setup. After this, staff sign in from the drawer — readers never need an account.",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Create staff account",
+    "hasAccount": "Already have an account? Sign in",
+    "exists": "That email is already registered.",
+    "failed": "Could not create the account."
+  },
   "admin": {
     "title": "Content admin",
     "subtitle": "Publish apps and documentation. This workspace starts empty.",
@@ -75,6 +92,15 @@
     "addCategory": "Add category",
     "addSolution": "Add app",
     "addModule": "Add module",
+    "guides": "Guides",
+    "features": "Features",
+    "content": "Article",
+    "overview": "Overview",
+    "shortDescription": "Short description",
+    "minutes": "Minutes",
+    "addGuide": "Add guide",
+    "addFeature": "Add feature",
+    "module": "Module",
     "loadFailed": "Could not load catalog.",
     "saveFailed": "Could not save. Check the fields and try again."
   }

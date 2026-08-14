@@ -65,6 +65,7 @@ npm run dev
 Boot also applies pending migrations. Confirm with `GET http://127.0.0.1:4000/health` → `{ "ok": true, "database": "up" }`.
 
 - Web: http://127.0.0.1:3000/en
+- Phone / iPad on the same Wi-Fi: `http://<your-mac-lan-ip>:3000/en` (Next prints this as Network after `npm run dev`)
 - API: http://127.0.0.1:4000/health
 
 The web app proxies `/v1/*` to the API so browser cookies stay same-origin.
@@ -78,5 +79,5 @@ The web app proxies `/v1/*` to the API so browser cookies stay same-origin.
 - [Frontend](docs/frontend.md) — same verbs on the web
 - [Render SSR](docs/render.md) — one Web Service, `npm start`, not a static export
 
-Add a row to `users` (`name`, `email`, no password, no id). Sign in at `/en/login`: the first visit asks for a password, later visits ask you to sign in.
+Add a row to `users` (`name`, `email`, no password, no id), or open `/en/join/admin` once to create the first admin (not linked in the UI). Content writers join at `/en/join`. Readers do not need an account. Sign in at `/en/login`.
 

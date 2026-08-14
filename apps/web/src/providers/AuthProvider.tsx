@@ -6,9 +6,14 @@ import type { AuthRole } from '@/config/access'
 interface AuthContextValue {
   role: AuthRole | null
   isAdmin: boolean
+  isPublisher: boolean
 }
 
-const AuthContext = createContext<AuthContextValue>({ role: null, isAdmin: false })
+const AuthContext = createContext<AuthContextValue>({
+  role: null,
+  isAdmin: false,
+  isPublisher: false,
+})
 
 export function AuthProvider({
   role,
@@ -17,8 +22,9 @@ export function AuthProvider({
   role: AuthRole | null
   children: ReactNode
 }) {
+  const isPublisher = role === 'admin' || role === 'content'
   return (
-    <AuthContext.Provider value={{ role, isAdmin: role === 'admin' }}>
+    <AuthContext.Provider value={{ role, isAdmin: role === 'admin', isPublisher }}>
       {children}
     </AuthContext.Provider>
   )

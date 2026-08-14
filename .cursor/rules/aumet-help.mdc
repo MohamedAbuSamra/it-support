@@ -11,8 +11,8 @@ This is an n-tier TypeScript help center (Fastify + Sequelize/PostgreSQL + Next.
 - Table `id` is SERIAL. `created_at`/`updated_at` default in Postgres. Soft-delete with `deleted_at` (paranoid). Live unique indexes.
 - `solutions.categoryId` is an FK. Content `solutionId` comes from the parent module.
 - Share column defs between models and migrations (clone each call). Paginate lists `{ data, meta }`.
-- Validate with Zod and model validators. Hash session tokens. Rate-limit login. Email-first invite; no `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
+- Validate with Zod and model validators. Hash session tokens. Rate-limit login. Content join at `/join`; first admin once at `/join/admin`. No `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
 - Add or update Vitest tests when behavior changes. Do not ship folder-only refactors. Do not `next build` while `next dev` is running.
 - Views: no copied `div`s. Typed arrays/objects + `.map()`. `BaseField` for label+control.
 
-Catalog stays empty until an admin writes through `/v1` or Admin UI. No demo passwords in the UI. Postgres only. Node 24 (`.nvmrc`).
+Catalog stays empty until a publisher writes through `/v1` or Admin UI. Public pages SSR for search engines. Postgres only. Node 24 (`.nvmrc`).

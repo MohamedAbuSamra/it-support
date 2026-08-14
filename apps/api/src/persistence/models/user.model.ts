@@ -34,8 +34,8 @@ export function initUser(sequelize: Sequelize): typeof User {
       role: {
         type: DataTypes.STRING(32),
         allowNull: false,
-        defaultValue: 'admin',
-        validate: { isIn: [['admin', 'user']] },
+        defaultValue: 'content',
+        validate: { isIn: [['admin', 'content']] },
       },
       ...timestampFields(),
     },

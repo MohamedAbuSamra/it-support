@@ -5,6 +5,6 @@ export type AuthRole = UserRole
 
 export function canAccess(access: AccessLevel, role: AuthRole | null): boolean {
   if (access === 'public') return true
-  if (access === 'private') return role === 'admin' || role === 'user'
-  return role === 'admin'
+  if (access === 'private') return role === 'admin' || role === 'content'
+  return role === 'admin' || role === 'content'
 }

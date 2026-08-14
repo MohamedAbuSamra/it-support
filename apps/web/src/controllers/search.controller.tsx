@@ -1,5 +1,7 @@
+import { searchHelp } from '@/models/catalog.model'
 import { SearchView } from '@/views/search/SearchView'
 
-export function searchController(query: string) {
-  return <SearchView query={query} />
+export async function searchController(query: string) {
+  const results = await searchHelp(query)
+  return <SearchView query={query} results={results} />
 }

@@ -57,14 +57,10 @@ Errors:
 
 - POST `/v1/session-challenges` `{ email }` → `{ next: "createPassword" | "login", name, email }`
 - POST `/v1/sessions` `{ email, password }` creates the password on first visit or signs in
+- POST `/v1/registrations` `{ name, email, password }` → content writer (rate limited)
+- POST `/v1/admin-registrations` `{ name, email, password }` → first admin only; 404 after that
 - Store `sha256(token)` in `sessions.token_hash`; cookie holds the raw token
-- POST `/v1/session-challenges` and POST `/v1/sessions` are rate limited
-- Admin writes only. Invite users with SQL (password hash stays null):
-
-```sql
-INSERT INTO users (name, email, role)
-VALUES ('Your Name', 'you@aumet.com', 'admin');
-```
+- Catalog writes: `admin` or `content`. Readers have no account.
 
 Env is `API_ORIGIN`, `WEB_ORIGIN`, `DATABASE_URL`, `DATABASE_SSL`. No `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 

@@ -42,6 +42,9 @@ export function createUserRepository() {
       )
       return updated === 1
     },
+    async countByRole(role: string): Promise<number> {
+      return User.count({ where: { role } })
+    },
   }
 }
 

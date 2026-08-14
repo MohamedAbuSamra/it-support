@@ -9,6 +9,7 @@ export interface ResourceListItem {
   slug: string
   title: string
   description: string
+  body?: string
 }
 
 export function ResourceListView({
@@ -44,10 +45,19 @@ export function ResourceListView({
   )
 }
 
-export function ResourceDetailView({ title, description }: { title: string; description: string }) {
+export function ResourceDetailView({
+  title,
+  description,
+  body,
+}: {
+  title: string
+  description: string
+  body?: string
+}) {
   return (
     <div>
       <BasePageHeader title={title} description={description} />
+      {body ? <div className="max-w-3xl whitespace-pre-wrap text-base leading-7 text-foreground">{body}</div> : null}
     </div>
   )
 }

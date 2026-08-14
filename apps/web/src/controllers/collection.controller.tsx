@@ -1,6 +1,3 @@
-'use client'
-
-import { useEffect, useState } from 'react'
 import {
   featuresController,
   guidesController,
@@ -8,19 +5,20 @@ import {
   releaseNotesController,
   videosController,
 } from '@/controllers/resources.controller'
-import { BasePending } from '@/components/base'
 import { EmptyCollectionView, type CollectionKey } from '@/views/EmptyCollectionView'
 import { ResourceDetailView, ResourceListView, type ResourceListItem } from '@/views/ResourceListView'
 
 function toListItems<T extends { id: number; slug: string; title: string }>(
   items: T[],
   description: (item: T) => string,
+  body?: (item: T) => string | undefined,
 ): ResourceListItem[] {
   return items.map((item) => ({
     id: item.id,
     slug: item.slug,
     title: item.title,
     description: description(item),
+    body: body?.(item),
   }))
 }
 
@@ -29,7 +27,12 @@ const collectionRoutes: Partial<
 > = {
   guides: {
     hrefPrefix: '/guides',
-    list: async () => toListItems((await guidesController.get()).data, (item) => item.description),
+    list: async () =>
+      toListItems(
+        (await guidesController.get()).data,
+        (item) => item.description,
+        (item) => item.content,
+      ),
   },
   videos: {
     hrefPrefix: '/videos',
@@ -41,15 +44,25 @@ const collectionRoutes: Partial<
   },
   features: {
     hrefPrefix: '/features',
-    list: async () => toListItems((await featuresController.get()).data, (item) => item.shortDescription),
+    list: async () =>
+      toListItems(
+        (await featuresController.get()).data,
+        (item) => item.shortDescription,
+        (item) => item.overview,
+      ),
   },
   releaseNotes: {
     hrefPrefix: '/release-notes',
-    list: async () => toListItems((await releaseNotesController.get()).data, (item) => item.summary),
+    list: async () =>
+      toListItems(
+        (await releaseNotesController.get()).data,
+        (item) => item.summary,
+        (item) => item.body,
+      ),
   },
 }
 
-export function CollectionRoute({
+export async function CollectionRoute({
   collection,
   slug,
 }: {
@@ -57,26 +70,14 @@ export function CollectionRoute({
   slug?: string
 }) {
   const route = collectionRoutes[collection]
-  const [items, setItems] = useState<ResourceListItem[] | undefined>(route ? undefined : [])
-
-  useEffect(() => {
-    const current = collectionRoutes[collection]
-    if (!current) return
-    let live = true
-    void current.list().then((next) => {
-      if (live) setItems(next)
-    })
-    return () => {
-      live = false
-    }
-  }, [collection])
-
   if (!route) return <EmptyCollectionView collection={collection} />
-  if (items === undefined) return <BasePending />
+  const items = await route.list()
   if (slug) {
     const item = items.find((entry) => entry.slug === slug)
     if (!item) return <EmptyCollectionView collection={collection} />
-    return <ResourceDetailView title={item.title} description={item.description} />
+    return (
+      <ResourceDetailView title={item.title} description={item.description} body={item.body} />
+    )
   }
   if (items.length === 0) return <EmptyCollectionView collection={collection} />
   return <ResourceListView collection={collection} items={items} hrefPrefix={route.hrefPrefix} />

@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify'
 import { apiPaths } from '@aumet-help/shared'
 import { clearSessionCookie, readSessionToken, setSessionCookie } from '../infrastructure/cookies.js'
 import { parseSchema, unauthorized } from '../infrastructure/http.js'
-import { emailBody, loginBody } from '../validation/schemas.js'
+import { emailBody, loginBody, registerBody } from '../validation/schemas.js'
 
 function cookieSecure(app: FastifyInstance): boolean {
   return Boolean(app.env.COOKIE_SECURE) || app.env.NODE_ENV === 'production'
@@ -46,5 +46,19 @@ export async function registerAuthController(app: FastifyInstance): Promise<void
     await app.services.auth.logout(readSessionToken(request.cookies))
     clearSessionCookie(reply)
     return reply.code(204).send()
+  })
+
+  app.post(apiPaths.registrations, loginRateLimit, async (request, reply) => {
+    const body = parseSchema(registerBody, request.body, 'Invalid registration')
+    const { user, token } = await app.services.auth.registerContent(body)
+    setSessionCookie(reply, token, cookieSecure(app))
+    return reply.code(201).send({ user })
+  })
+
+  app.post(apiPaths.adminRegistrations, loginRateLimit, async (request, reply) => {
+    const body = parseSchema(registerBody, request.body, 'Invalid registration')
+    const { user, token } = await app.services.auth.registerFirstAdmin(body)
+    setSessionCookie(reply, token, cookieSecure(app))
+    return reply.code(201).send({ user })
   })
 }

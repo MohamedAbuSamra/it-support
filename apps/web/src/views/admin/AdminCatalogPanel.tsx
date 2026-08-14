@@ -4,11 +4,13 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
 import {
   categoriesController,
+  featuresController,
+  guidesController,
   modulesController,
   solutionsController,
 } from '@/controllers/resources.controller'
 import { ApiError } from '@/models/http'
-import type { Category, Module, Solution } from '@aumet-help/shared'
+import type { Category, Feature, Guide, Module, Solution } from '@aumet-help/shared'
 import {
   BaseButton,
   BaseCard,
@@ -42,6 +44,15 @@ type AdminCopy =
   | 'addCategory'
   | 'addSolution'
   | 'addModule'
+  | 'guides'
+  | 'features'
+  | 'content'
+  | 'overview'
+  | 'shortDescription'
+  | 'minutes'
+  | 'addGuide'
+  | 'addFeature'
+  | 'module'
 
 type TextField = {
   kind: 'text'
@@ -138,19 +149,26 @@ export function AdminCatalogPanel() {
   const [categories, setCategories] = useState<Category[]>([])
   const [solutions, setSolutions] = useState<Solution[]>([])
   const [modules, setModules] = useState<Module[]>([])
+  const [guides, setGuides] = useState<Guide[]>([])
+  const [features, setFeatures] = useState<Feature[]>([])
   const [error, setError] = useState('')
   const [categoryId, setCategoryId] = useState('')
   const [solutionId, setSolutionId] = useState('')
+  const [moduleId, setModuleId] = useState('')
 
   async function reload() {
-    const [categoryPage, solutionPage, modulePage] = await Promise.all([
+    const [categoryPage, solutionPage, modulePage, guidePage, featurePage] = await Promise.all([
       categoriesController.get(),
       solutionsController.get(),
       modulesController.get(),
+      guidesController.get(),
+      featuresController.get(),
     ])
     setCategories(categoryPage.data)
     setSolutions(solutionPage.data)
     setModules(modulePage.data)
+    setGuides(guidePage.data)
+    setFeatures(featurePage.data)
   }
 
   useEffect(() => {
@@ -213,6 +231,55 @@ export function AdminCatalogPanel() {
       })
       event.currentTarget.reset()
       setSolutionId('')
+      await reload()
+    } catch (caught) {
+      setError(caught instanceof ApiError ? caught.message : t('saveFailed'))
+    }
+  }
+
+  async function onCreateGuide(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    setError('')
+    try {
+      await guidesController.post({
+        slug: formString(form, 'slug'),
+        moduleId: Number(moduleId),
+        title: formString(form, 'title'),
+        description: formString(form, 'description'),
+        content: formString(form, 'content'),
+        steps: [],
+        tags: [],
+        estimatedMinutes: Number(formString(form, 'minutes') || 5),
+        difficulty: 'beginner',
+      })
+      event.currentTarget.reset()
+      setModuleId('')
+      await reload()
+    } catch (caught) {
+      setError(caught instanceof ApiError ? caught.message : t('saveFailed'))
+    }
+  }
+
+  async function onCreateFeature(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    setError('')
+    try {
+      await featuresController.post({
+        slug: formString(form, 'slug'),
+        moduleId: Number(moduleId),
+        title: formString(form, 'title'),
+        shortDescription: formString(form, 'shortDescription'),
+        overview: formString(form, 'overview'),
+        outcomes: [],
+        steps: [],
+        tags: [],
+        estimatedMinutes: Number(formString(form, 'minutes') || 5),
+        difficulty: 'beginner',
+      })
+      event.currentTarget.reset()
+      setModuleId('')
       await reload()
     } catch (caught) {
       setError(caught instanceof ApiError ? caught.message : t('saveFailed'))
@@ -319,6 +386,94 @@ export function AdminCatalogPanel() {
         { kind: 'hidden', name: 'color', value: '#04bca6' },
       ],
       items: modules.map((item) => ({ id: item.id, text: `${item.title} (${item.slug})` })),
+    },
+    {
+      key: 'guides',
+      title: 'guides',
+      submit: 'addGuide',
+      onSubmit: onCreateGuide,
+      fields: [
+        { kind: 'text', id: 'guide-title', name: 'title', label: 'titleLabel', input: 'input' },
+        { kind: 'text', id: 'guide-slug', name: 'slug', label: 'slug', input: 'input' },
+        {
+          kind: 'select',
+          id: 'guide-module',
+          label: 'module',
+          value: moduleId,
+          onValueChange: setModuleId,
+          options: modules.map((item) => ({ id: item.id, name: item.title })),
+        },
+        {
+          kind: 'text',
+          id: 'guide-description',
+          name: 'description',
+          label: 'description',
+          input: 'textarea',
+          wide: true,
+        },
+        {
+          kind: 'text',
+          id: 'guide-content',
+          name: 'content',
+          label: 'content',
+          input: 'textarea',
+          wide: true,
+        },
+        {
+          kind: 'text',
+          id: 'guide-minutes',
+          name: 'minutes',
+          label: 'minutes',
+          input: 'input',
+          type: 'number',
+          defaultValue: '5',
+        },
+      ],
+      items: guides.map((item) => ({ id: item.id, text: `${item.title} (${item.slug})` })),
+    },
+    {
+      key: 'features',
+      title: 'features',
+      submit: 'addFeature',
+      onSubmit: onCreateFeature,
+      fields: [
+        { kind: 'text', id: 'feature-title', name: 'title', label: 'titleLabel', input: 'input' },
+        { kind: 'text', id: 'feature-slug', name: 'slug', label: 'slug', input: 'input' },
+        {
+          kind: 'select',
+          id: 'feature-module',
+          label: 'module',
+          value: moduleId,
+          onValueChange: setModuleId,
+          options: modules.map((item) => ({ id: item.id, name: item.title })),
+        },
+        {
+          kind: 'text',
+          id: 'feature-short',
+          name: 'shortDescription',
+          label: 'shortDescription',
+          input: 'textarea',
+          wide: true,
+        },
+        {
+          kind: 'text',
+          id: 'feature-overview',
+          name: 'overview',
+          label: 'overview',
+          input: 'textarea',
+          wide: true,
+        },
+        {
+          kind: 'text',
+          id: 'feature-minutes',
+          name: 'minutes',
+          label: 'minutes',
+          input: 'input',
+          type: 'number',
+          defaultValue: '5',
+        },
+      ],
+      items: features.map((item) => ({ id: item.id, text: `${item.title} (${item.slug})` })),
     },
   ]
 

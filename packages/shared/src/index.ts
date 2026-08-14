@@ -1,5 +1,5 @@
 export type AccessLevel = 'public' | 'private' | 'admin'
-export type UserRole = 'admin' | 'user'
+export type UserRole = 'admin' | 'content'
 export type ContentType = 'feature' | 'guide' | 'video' | 'module' | 'release'
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced'
 
@@ -9,6 +9,8 @@ export const apiPaths = {
   session: '/v1/sessions',
   sessionChallenges: '/v1/session-challenges',
   me: '/v1/sessions/me',
+  registrations: '/v1/registrations',
+  adminRegistrations: '/v1/admin-registrations',
   catalog: '/v1/catalog',
   search: '/v1/search',
   solutions: '/v1/solutions',

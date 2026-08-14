@@ -24,6 +24,7 @@ describe('createAuthService', () => {
       findById: vi.fn(),
       insert: vi.fn(),
       setPasswordIfEmpty: vi.fn(),
+      countByRole: vi.fn(),
     } satisfies UserRepository
     const sessions = {
       findByTokenHash: vi.fn(),
@@ -44,6 +45,7 @@ describe('createAuthService', () => {
       findById: vi.fn(),
       insert: vi.fn(),
       setPasswordIfEmpty: vi.fn(),
+      countByRole: vi.fn(),
     } satisfies UserRepository
     const sessions = {
       findByTokenHash: vi.fn(),
@@ -60,6 +62,7 @@ describe('createAuthService', () => {
       findById: vi.fn(),
       insert: vi.fn(),
       setPasswordIfEmpty: vi.fn(),
+      countByRole: vi.fn(),
     } satisfies UserRepository
     const sessions = {
       findByTokenHash: vi.fn(),
@@ -77,6 +80,7 @@ describe('createAuthService', () => {
       findById: vi.fn(),
       insert: vi.fn(),
       setPasswordIfEmpty: vi.fn().mockResolvedValue(true),
+      countByRole: vi.fn(),
     } satisfies UserRepository
     const sessions = {
       findByTokenHash: vi.fn(),
@@ -97,6 +101,7 @@ describe('createAuthService', () => {
       findById: vi.fn(),
       insert: vi.fn(),
       setPasswordIfEmpty: vi.fn(),
+      countByRole: vi.fn(),
     } satisfies UserRepository
     const sessions = {
       findByTokenHash: vi.fn(),
@@ -117,6 +122,7 @@ describe('createAuthService', () => {
       findById: vi.fn(),
       insert: vi.fn(),
       setPasswordIfEmpty: vi.fn(),
+      countByRole: vi.fn(),
     } satisfies UserRepository
     const sessions = {
       findByTokenHash: vi.fn(),
@@ -126,5 +132,48 @@ describe('createAuthService', () => {
     const auth = createAuthService({ users, sessions })
     await expect(auth.login('samra@aumet.com', 'wrongpass')).rejects.toBeInstanceOf(HttpError)
     expect(sessions.insert).not.toHaveBeenCalled()
+  })
+
+  it('registers a content writer', async () => {
+    const users = {
+      findByEmail: vi.fn().mockResolvedValue(undefined),
+      findById: vi.fn(),
+      insert: vi.fn().mockResolvedValue(userRow({ role: 'content', passwordHash: 'hash' })),
+      setPasswordIfEmpty: vi.fn(),
+      countByRole: vi.fn(),
+    } satisfies UserRepository
+    const sessions = {
+      findByTokenHash: vi.fn(),
+      insert: vi.fn().mockResolvedValue(undefined),
+      deleteByTokenHash: vi.fn(),
+    } satisfies SessionRepository
+    const auth = createAuthService({ users, sessions })
+    const result = await auth.registerContent({
+      name: 'Support',
+      email: 'support@aumet.com',
+      password: 'secret123',
+    })
+    expect(result.user.role).toBe('content')
+    expect(users.insert).toHaveBeenCalledOnce()
+  })
+
+  it('blocks a second admin registration', async () => {
+    const users = {
+      findByEmail: vi.fn(),
+      findById: vi.fn(),
+      insert: vi.fn(),
+      setPasswordIfEmpty: vi.fn(),
+      countByRole: vi.fn().mockResolvedValue(1),
+    } satisfies UserRepository
+    const sessions = {
+      findByTokenHash: vi.fn(),
+      insert: vi.fn(),
+      deleteByTokenHash: vi.fn(),
+    } satisfies SessionRepository
+    const auth = createAuthService({ users, sessions })
+    await expect(
+      auth.registerFirstAdmin({ name: 'Other', email: 'other@aumet.com', password: 'secret123' }),
+    ).rejects.toMatchObject({ statusCode: 404 })
+    expect(users.insert).not.toHaveBeenCalled()
   })
 })

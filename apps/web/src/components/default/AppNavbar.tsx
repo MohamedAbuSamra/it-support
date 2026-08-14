@@ -1,38 +1,25 @@
 'use client'
 
-import { Globe, LogOut, Search } from 'lucide-react'
+import { Globe, Search } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, type FormEvent } from 'react'
 import {
-  BaseAvatar,
-  BaseAvatarFallback,
-  BaseButton,
-  BaseDropdownMenu,
-  BaseDropdownMenuContent,
-  BaseDropdownMenuItem,
-  BaseDropdownMenuLabel,
-  BaseDropdownMenuSeparator,
-  BaseDropdownMenuTrigger,
   BaseInput,
-  BaseLink,
   BaseSelect,
   BaseSelectContent,
   BaseSelectItem,
   BaseSelectTrigger,
   BaseSelectValue,
 } from '@/components/base'
-import { sessionController } from '@/controllers/session.controller'
 import { MobileMenuButton } from '@/components/default/AppSidebar'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { localeLabels, routing, type AppLocale } from '@/i18n/routing'
-import { useAuth } from '@/providers/AuthProvider'
 
 export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
   const t = useTranslations('nav')
   const locale = useLocale() as AppLocale
   const pathname = usePathname()
   const router = useRouter()
-  const { isAdmin } = useAuth()
   const [query, setQuery] = useState('')
 
   const onSubmit = (event: FormEvent) => {
@@ -43,12 +30,6 @@ export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
 
   const onLocaleChange = (next: string) => {
     router.replace(pathname, { locale: next as AppLocale })
-  }
-
-  const onLogout = async () => {
-    await sessionController.delete()
-    router.push('/')
-    router.refresh()
   }
 
   return (
@@ -76,33 +57,6 @@ export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
           ))}
         </BaseSelectContent>
       </BaseSelect>
-      <BaseDropdownMenu>
-        <BaseDropdownMenuTrigger asChild>
-          <BaseButton variant="ghost" size="icon">
-            <BaseAvatar className="h-8 w-8">
-              <BaseAvatarFallback>{isAdmin ? 'AD' : 'GU'}</BaseAvatarFallback>
-            </BaseAvatar>
-          </BaseButton>
-        </BaseDropdownMenuTrigger>
-        <BaseDropdownMenuContent align="end" className="w-48">
-          <BaseDropdownMenuLabel>{isAdmin ? t('admin') : t('adminLogin')}</BaseDropdownMenuLabel>
-          <BaseDropdownMenuSeparator />
-          {[
-            { href: '/', label: t('home') },
-            { href: isAdmin ? '/admin' : '/login', label: isAdmin ? t('admin') : t('adminLogin') },
-          ].map((item) => (
-            <BaseDropdownMenuItem key={item.href} asChild>
-              <BaseLink href={item.href}>{item.label}</BaseLink>
-            </BaseDropdownMenuItem>
-          ))}
-          {isAdmin ? (
-            <BaseDropdownMenuItem onClick={() => void onLogout()}>
-              <LogOut className="me-2 h-4 w-4" />
-              {t('logOut')}
-            </BaseDropdownMenuItem>
-          ) : null}
-        </BaseDropdownMenuContent>
-      </BaseDropdownMenu>
     </header>
   )
 }

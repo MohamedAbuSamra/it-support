@@ -1,6 +1,6 @@
 import type { EntityId, Page, SessionUser } from '@aumet-help/shared'
 import { ValidationError } from 'sequelize'
-import { assertAdmin } from '../domain/access.js'
+import { assertPublisher } from '../domain/access.js'
 import {
   conflict,
   invalidBody,
@@ -50,11 +50,11 @@ export function createCrudService<TEntity extends { id: EntityId }, TWrite>(
       return entity
     },
     async create(user: SessionUser | null, input: TWrite): Promise<TEntity> {
-      assertAdmin(user)
+      assertPublisher(user)
       return withConstraint(() => repo.create(input))
     },
     async replace(user: SessionUser | null, id: EntityId, input: TWrite): Promise<TEntity> {
-      assertAdmin(user)
+      assertPublisher(user)
       return withConstraint(async () => {
         const entity = await repo.replace(id, input)
         if (!entity) notFound(resourceName)
@@ -62,7 +62,7 @@ export function createCrudService<TEntity extends { id: EntityId }, TWrite>(
       })
     },
     async remove(user: SessionUser | null, id: EntityId): Promise<void> {
-      assertAdmin(user)
+      assertPublisher(user)
       if (!(await repo.remove(id))) notFound(resourceName)
     },
   }

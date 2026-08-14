@@ -1,6 +1,6 @@
 import type { SessionChallenge, SessionUser, UserRole } from '@aumet-help/shared'
 import { createToken, hashPassword, hashToken, verifyPassword } from '../infrastructure/crypto.js'
-import { HttpError, notFound, unauthorized } from '../infrastructure/http.js'
+import { conflict, HttpError, notFound, unauthorized } from '../infrastructure/http.js'
 import { toTimestamp } from '../infrastructure/time.js'
 import { withTransaction } from '../persistence/transaction.js'
 import type { SessionRepository } from '../repositories/session.repository.js'
@@ -10,7 +10,12 @@ const dummyPasswordHash = `${'0'.repeat(32)}:${'0'.repeat(128)}`
 const SESSION_MS = 1000 * 60 * 60 * 24 * 30
 
 function toSessionUser(user: UserRow): SessionUser {
-  return { id: user.id, name: user.name, email: user.email, role: user.role as UserRole }
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role === 'admin' ? 'admin' : 'content',
+  }
 }
 
 export function createAuthService(deps: { users: UserRepository; sessions: SessionRepository }) {
@@ -93,7 +98,45 @@ export function createAuthService(deps: { users: UserRepository; sessions: Sessi
     async logout(token: string | undefined): Promise<void> {
       if (token) await deps.sessions.deleteByTokenHash(hashToken(token))
     },
+
+    async registerContent(input: {
+      name: string
+      email: string
+      password: string
+    }): Promise<{ user: SessionUser; token: string }> {
+      return registerWithRole(deps, { ...input, role: 'content' })
+    },
+
+    async registerFirstAdmin(input: {
+      name: string
+      email: string
+      password: string
+    }): Promise<{ user: SessionUser; token: string }> {
+      if ((await deps.users.countByRole('admin')) > 0) notFound('Registration')
+      return registerWithRole(deps, { ...input, role: 'admin' })
+    },
   }
+}
+
+async function registerWithRole(
+  deps: { users: UserRepository; sessions: SessionRepository },
+  input: { name: string; email: string; password: string; role: UserRole },
+): Promise<{ user: SessionUser; token: string }> {
+  const email = input.email.trim().toLowerCase()
+  if (await deps.users.findByEmail(email)) conflict('User')
+  const user = await deps.users.insert({
+    name: input.name.trim(),
+    email,
+    passwordHash: await hashPassword(input.password),
+    role: input.role,
+  })
+  const token = createToken()
+  await deps.sessions.insert({
+    tokenHash: hashToken(token),
+    userId: user.id,
+    expiresAt: new Date(Date.now() + SESSION_MS),
+  })
+  return { token, user: toSessionUser(user) }
 }
 
 export type AuthService = ReturnType<typeof createAuthService>

@@ -6,7 +6,7 @@ import { AdminView } from '@/views/admin/AdminView'
 export async function adminController() {
   const locale = await getLocale()
   const user = await sessionController.get()
-  if (!user || user.role !== 'admin') {
+  if (!user || (user.role !== 'admin' && user.role !== 'content')) {
     redirect({ href: '/login', locale })
     return null
   }

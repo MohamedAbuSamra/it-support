@@ -1,13 +1,25 @@
 'use client'
 
-import { BookOpen, Clapperboard, Home, Lock, Newspaper, Rocket, Sparkles, X } from 'lucide-react'
+import {
+  BookOpen,
+  ChevronDown,
+  Clapperboard,
+  Home,
+  Lock,
+  LogOut,
+  Newspaper,
+  Rocket,
+  Sparkles,
+  X,
+} from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import {
   BaseButton,
   BaseLink,
 } from '@/components/base'
+import { sessionController } from '@/controllers/session.controller'
 import { useAuth } from '@/providers/AuthProvider'
-import { usePathname } from '@/i18n/navigation'
+import { usePathname, useRouter } from '@/i18n/navigation'
 import { cn } from '@/utils/utils'
 
 const coreItems = [
@@ -21,7 +33,22 @@ const coreItems = [
 export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useTranslations('nav')
   const pathname = usePathname()
-  const { isAdmin } = useAuth()
+  const router = useRouter()
+  const { isPublisher } = useAuth()
+
+  const staffLinks = isPublisher
+    ? [{ href: '/admin', key: 'publish' as const, muted: false }]
+    : [
+        { href: '/login', key: 'staffSignIn' as const, muted: false },
+        { href: '/join/admin', key: 'firstAdmin' as const, muted: true },
+      ]
+
+  const onLogout = async () => {
+    await sessionController.delete()
+    onClose()
+    router.push('/')
+    router.refresh()
+  }
 
   return (
     <>
@@ -81,16 +108,41 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
           </div>
         </nav>
 
-        <div className="border-t border-sidebar-border p-3">
-          <BaseLink
-            href={isAdmin ? '/admin' : '/login'}
-            onClick={onClose}
-            className="flex items-center gap-2 rounded-xl px-2.5 py-2 text-[13px] font-medium text-foreground hover:bg-muted"
-          >
-            <Lock className="h-4 w-4 opacity-70" />
-            {isAdmin ? t('admin') : t('adminLogin')}
-          </BaseLink>
-        </div>
+        <details className="border-t border-sidebar-border p-3">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            {t('staff')}
+            <ChevronDown className="h-3.5 w-3.5 opacity-70" />
+          </summary>
+          <div className="mt-2 space-y-0.5">
+            {staffLinks.map((item) => (
+              <BaseLink
+                key={item.href}
+                href={item.href}
+                onClick={onClose}
+                className={cn(
+                  'flex items-center gap-2 rounded-xl px-2.5 hover:bg-muted',
+                  item.muted
+                    ? 'py-1.5 text-[11px] text-muted-foreground'
+                    : 'py-2 text-[13px] font-medium text-foreground',
+                )}
+              >
+                {item.muted ? null : <Lock className="h-4 w-4 opacity-70" />}
+                {t(item.key)}
+              </BaseLink>
+            ))}
+            {isPublisher ? (
+              <BaseButton
+                type="button"
+                variant="ghost"
+                className="h-auto w-full justify-start gap-2 rounded-xl px-2.5 py-2 text-[13px] font-medium"
+                onClick={() => void onLogout()}
+              >
+                <LogOut className="h-4 w-4 opacity-70" />
+                {t('logOut')}
+              </BaseButton>
+            ) : null}
+          </div>
+        </details>
       </aside>
     </>
   )

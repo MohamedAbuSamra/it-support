@@ -38,7 +38,7 @@ export function unauthorized(): never {
 }
 
 export function forbidden(): never {
-  throw new HttpError(403, 'forbidden', 'Admin only')
+  throw new HttpError(403, 'forbidden', 'Publishing requires a content or admin account')
 }
 
 export function notFound(resourceName: string): never {
