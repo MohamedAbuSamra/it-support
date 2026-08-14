@@ -63,7 +63,7 @@ NODE_VERSION=24
 API_ORIGIN=https://<api-service>.onrender.com
 ```
 
-`API_ORIGIN` must be set at **build and runtime**. Next reads it for the `/v1` rewrite. After the API URL exists, trigger a **web rebuild** if the first web build ran too early.
+`API_ORIGIN` must be set at **build and runtime**. Next bakes it into the `/v1` rewrite. If the web logs `ECONNREFUSED 127.0.0.1:4000`, the web service was built without `API_ORIGIN` and is proxying to itself. Copy the API service URL (no trailing slash) onto **aumet-help-web** as `API_ORIGIN`, then **Clear build cache & deploy** that web service. Do not use root `npm start` on a single Render service — Next and Fastify cannot share one `$PORT`.
 
 Render sets `PORT`. `next start -H 0.0.0.0` listens on it. Do not pin port 3000.
 
