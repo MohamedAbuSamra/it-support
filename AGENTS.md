@@ -1,9 +1,52 @@
-# Aumet Help agent notes
+# Aumet Help — agent instructions
 
-Follow `.cursor/rules/` and the `aumet-help-engineering` skill. Read the `AGENTS.md` in the folder you are editing.
+**Canonical instructions for every AI coding agent** (Cursor, Codex, Claude Code, and others). Do not invent a parallel rule set.
 
-N-tier MVC. Sequelize + Umzug. SERIAL ids. `created_at`/`updated_at` DB defaults. Paranoid `deleted_at`. No JSON blobs. Paginated lists. Email-first auth. Content join at `/join`. First admin once at `/join/admin`. Views map typed arrays — no copied JSX. **CSS lengths: rem only (no `px`)**. Public UI must be responsive (phone → desktop).
+## Before you write code
 
-**Shell (every new screen):** `AppShell` is `h-svh` / `overflow-hidden`; only `main` scrolls. Safe-area on the content column once — never on a fixed `h-*` navbar. Prefer `flex-1` to fill space; never `min-h-dvh` / `70dvh` inside the shell (phantom scroll on small screens).
+1. Read **this file**.
+2. Read the nearest folder **`AGENTS.md`** for the files you edit (api / web / persistence / views / …).
+3. Apply the engineering skill: [`.cursor/skills/aumet-help-engineering/SKILL.md`](.cursor/skills/aumet-help-engineering/SKILL.md) (+ [`reference.md`](.cursor/skills/aumet-help-engineering/reference.md) when stuck).
+4. Cursor also loads [`.cursor/rules/`](.cursor/rules/) automatically — same content, not a second source of truth. Other agents: open those `.mdc` files when editing matching paths.
 
-Public pages SSR. Node 24.
+| Topic | File |
+| --- | --- |
+| Always-on bar | [`.cursor/rules/aumet-help.mdc`](.cursor/rules/aumet-help.mdc) |
+| Web UI / rem / shell / `app-*` | [`.cursor/rules/web-ui.mdc`](.cursor/rules/web-ui.mdc) |
+| EN/AR RTL (`start`/`end`) | [`.cursor/rules/web-rtl.mdc`](.cursor/rules/web-rtl.mdc) |
+| Web MVC | [`.cursor/rules/web-mvc.mdc`](.cursor/rules/web-mvc.mdc) |
+| API / persistence | [`.cursor/rules/api.mdc`](.cursor/rules/api.mdc), [`persistence.mdc`](.cursor/rules/persistence.mdc), layer rules |
+
+Human docs: [`README.md`](README.md), [`docs/`](docs/).
+
+## Product shape
+
+N-tier TypeScript help center: Fastify + Sequelize/PostgreSQL + Next.js (EN/AR). Catalog empty until a publisher writes. Node 24. Public pages SSR.
+
+- Auth: content join at `/join`; first admin once at `/join/admin` (unlinked). No `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+- Views: typed arrays + `.map()` — no copied JSX. Import only `@/components/base`.
+- Schema: migrations own it. SERIAL ids. `created_at`/`updated_at` DB defaults. Soft-delete `deleted_at`. No JSON blobs for tags/steps/outcomes. Paginate lists `{ data, meta }`.
+
+## UI non-negotiables
+
+- **CSS lengths: rem only** — never `px` or Tailwind `[Npx]`.
+- **RTL (EN/AR):** always logical **`start` / `end`** (`ps`/`pe`, `ms`/`me`, `text-start`). Never physical `left`/`right`/`pl`/`pr`/`text-left` for layout. Exceptions: `left-1/2 -translate-x-1/2` for true centering; explicit `rtl:`/`ltr:` drawer transforms. Details: [`web-rtl.mdc`](.cursor/rules/web-rtl.mdc).
+- **App styles:** shared patterns in `apps/web/src/app/globals.css` as `app-*` (`@layer components`) + Base composites. Do not paste long utility stacks in views.
+- **Shell:** `AppShell` is `h-svh` + `overflow-hidden`; **only `main` scrolls**. Safe-area on the content column once — never on a fixed-height navbar. New screens: `flex-1`, never `min-h-dvh` / `70dvh` inside the shell.
+
+## Do not
+
+- Edit an applied migration; commit `.env` / Neon URLs; seed a demo catalog.
+- Run `next build` while `next dev` is running.
+- Load public catalog lists only in `useEffect` (SSR required).
+- Duplicate Cursor rules into Claude/Codex-only copies — **update this `AGENTS.md` and `.cursor/rules/` together**.
+
+## Keeping agents in sync
+
+| Tool | Entry |
+| --- | --- |
+| Cursor | `AGENTS.md` + `.cursor/rules/` + skill |
+| Codex | `AGENTS.md` (this file) |
+| Claude Code | [`CLAUDE.md`](CLAUDE.md) → this file |
+
+When you add a convention, update **`AGENTS.md`** (and the matching `.cursor/rules/*.mdc` / skill bullet). Do not leave the rule only in a chat transcript.

@@ -1,0 +1,40 @@
+---
+description: EN/AR RTL — always logical start/end, never left/right
+globs: apps/web/src/**/*.{tsx,css}
+alwaysApply: false
+---
+
+# RTL (logical directions)
+
+Aumet Help is **EN + AR**. Layout must work in LTR and RTL without mirrored bugs.
+
+## Always use logical properties
+
+| Instead of | Use |
+| --- | --- |
+| `left-*` / `right-*` | `start-*` / `end-*` |
+| `pl-*` / `pr-*` | `ps-*` / `pe-*` |
+| `ml-*` / `mr-*` | `ms-*` / `me-*` |
+| `text-left` / `text-right` | `text-start` / `text-end` |
+| `border-l` / `border-r` | `border-s` / `border-e` |
+| `rounded-l-*` / `rounded-r-*` | `rounded-s-*` / `rounded-e-*` |
+| `scroll-ml` / `scroll-mr` | `scroll-ms` / `scroll-me` |
+
+In raw CSS: `inset-inline-start` / `inset-inline-end`, `padding-inline-*`, `margin-inline-*`, `text-align: start|end`.
+
+```tsx
+// ❌ BAD — breaks Arabic
+<span className="absolute left-2" />
+className="pl-8 pr-2 text-left"
+
+// ✅ GOOD
+<span className="absolute start-2" />
+className="ps-8 pe-2 text-start"
+```
+
+## Allowed exceptions
+
+- **True centering** with translate: `left-1/2 -translate-x-1/2` (physical center is correct in both dirs).
+- **Explicit `rtl:` / `ltr:`** transform flips for drawers (`-translate-x-full rtl:translate-x-full`) — keep those; do not replace with `start` alone.
+
+Do not add `dir="ltr"` on chrome unless a control truly requires it (rare).

@@ -6,4 +6,4 @@
 | `default/` | App shell only |
 | `ui/` | `base/` only |
 
-rem only. Responsive. Do not leak `ui/` into views.
+rem only. Responsive. **RTL: `start`/`end` only.** Do not leak `ui/` into views.

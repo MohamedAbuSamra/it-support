@@ -72,6 +72,8 @@ The web app proxies `/v1/*` to the API so browser cookies stay same-origin.
 
 ## Docs
 
+- **[AGENTS.md](AGENTS.md)** — canonical instructions for **any** AI agent (Cursor, Codex, Claude Code). Start here before coding.
+- [CLAUDE.md](CLAUDE.md) — Claude Code entry (points at `AGENTS.md`)
 - [Architecture](docs/architecture.md) — n-tier, MVC, DRY, SOLID
 - [API](docs/api.md) — GET, POST, PUT, DELETE
 - [Database](docs/database.md) — Sequelize, relations, migrations

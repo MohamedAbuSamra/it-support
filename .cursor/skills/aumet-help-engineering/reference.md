@@ -80,7 +80,7 @@ Health: `GET /health` → `{ ok: true, database: "up" }`. Postgres only. Set `DA
 
 Repeated markup is data. Put fields, sections, nav links, and locales in a typed array or `Record`, then `.map()`. Use `BaseField` for label+control. Do not hand-write three admin cards or three login inputs.
 
-CSS lengths are **rem only** (never `px` / `[Npx]`). Prefer Tailwind scale tokens. UI is mobile-first responsive. Each layer folder has `AGENTS.md` — read it before editing.
+CSS lengths are **rem only** (never `px` / `[Npx]`). Prefer Tailwind scale tokens. UI is mobile-first responsive. **RTL:** always `start`/`end` (`ps`/`pe`, `text-start`) — never `left`/`right`/`pl`/`pr` for layout (see `.cursor/rules/web-rtl.mdc`). Each layer folder has `AGENTS.md` — read it before editing.
 
 ## Paid-for mistakes (do not repeat)
 
@@ -101,6 +101,7 @@ CSS lengths are **rem only** (never `px` / `[Npx]`). Prefer Tailwind scale token
 - `AbortSignal.timeout(3000)` on catalog `fetch` (first `/en` took 4s: abort, fallback, retry)
 - Loading public catalog lists only in `useEffect` — public pages SSR titles/bodies for SEO and first paint
 - Using `px` / Tailwind `[Npx]` — rem only; fluid root `rem` + mobile-first breakpoints
+- Physical `left`/`right`/`pl`/`pr`/`text-left` in EN/AR UI — use logical `start`/`end` (checkmarks and dialog close break in Arabic otherwise)
 - Hardcoding layout without safe-area / `svh` so iPhone/iPad chrome clips sticky headers
 - Stacking safe-area `pt` on a fixed `h-*` navbar, or `min-h-dvh` / `70dvh` inside `AppShell` — causes phantom scroll on small screens while content still has empty space
 - Skipping the nearest folder `AGENTS.md` when jumping layers

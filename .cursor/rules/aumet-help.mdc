@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Aumet Help
 
-N-tier TypeScript help center (Fastify + Sequelize/PostgreSQL + Next.js). Apply `aumet-help-engineering`. Read `AGENTS.md` in the folder you edit.
+N-tier TypeScript help center (Fastify + Sequelize/PostgreSQL + Next.js). **Canonical text for all agents:** root [`AGENTS.md`](../../AGENTS.md). Apply `aumet-help-engineering`. Read the `AGENTS.md` in the folder you edit.
 
 - Migrations own schema. Never edit an applied migration. Never JSON/TEXT arrays for tags, steps, outcomes, or highlights.
 - Table `id` is SERIAL. `created_at`/`updated_at` DB defaults. Soft-delete with `deleted_at` (paranoid). Live unique indexes.
@@ -15,6 +15,7 @@ N-tier TypeScript help center (Fastify + Sequelize/PostgreSQL + Next.js). Apply 
 - Vitest when behavior changes. Do not `next build` while `next dev` is running.
 - Views: no copied `div`s. Typed arrays + `.map()`. `BaseField` for label+control.
 - **CSS lengths: `rem` only — never `px` (including Tailwind `[Npx]`).** Prefer scale tokens (`p-4`, `text-sm`, `h-10`).
+- **RTL (EN/AR):** layout uses logical **`start` / `end`** only — never physical `left`/`right`/`pl`/`pr`/`text-left` in UI. See `web-rtl.mdc`.
 - **UI is mobile-first responsive** (phone → tablet → desktop), fluid root `rem`.
 - **App styles:** shared patterns in `globals.css` as `app-*` (`@layer components`) + Base composites. Do not paste long utility stacks in views.
 - **App shell:** `h-svh` + `overflow-hidden`; **only `main` scrolls**. Safe-area on the content column once — never stack safe-area `pt` on a fixed-height navbar. New screens: fill with `flex-1`, do not use `min-h-dvh` / `70dvh` inside the shell.

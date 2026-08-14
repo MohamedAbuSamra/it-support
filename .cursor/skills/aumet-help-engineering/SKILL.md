@@ -2,14 +2,15 @@
 name: aumet-help-engineering
 description: >-
   Engineering bar for Aumet Help and similar TypeScript n-tier apps (Sequelize,
-  Fastify, Next.js). Use when working in the explain/aumet-help repo, adding
-  migrations or models, writing API/web CRUD, or when the user says build like
-  they train you every day.
+  Fastify, Next.js). User-level skill at ~/.cursor/skills — apply this global
+  copy first, not only a project .cursor/skills folder. Use when working in
+  explain/aumet-help, adding migrations or models, writing API/web CRUD, or
+  when the user says build like they train you every day.
 ---
 
 # Aumet Help engineering
 
-Apply this **before writing code**. Also apply `database-data-modeling`, `testing-patterns`, `security-best-practices`, `api-design-restful`, `dry-solid-principles`, `error-handling-logging`, `validation-input-sanitization`, and `master-engineering-standards`.
+This is the **user-level** skill (`~/.cursor/skills/aumet-help-engineering`). Apply it **before writing code**, in any Cursor project — do not wait for a repo `.cursor/skills` copy. In the aumet-help repo, also follow root `AGENTS.md`. Also apply `database-data-modeling`, `testing-patterns`, `security-best-practices`, `api-design-restful`, `dry-solid-principles`, `error-handling-logging`, `validation-input-sanitization`, and `master-engineering-standards`.
 
 A migrations folder is not a data model. Do not ship JSON blobs, duplicated Feature/Guide/Video schemas, or `findAll()` with no limit.
 
@@ -31,9 +32,10 @@ A migrations folder is not a data model. Do not ship JSON blobs, duplicated Feat
 14. **No copied JSX.** Repeated cards, fields, nav items, or locale options are a typed array/object plus `.map()`. Shared wrappers (`BaseField`) — not duplicated `div`s.
 15. **Public catalog pages SSR** so search engines and first paint see titles, summaries, and article bodies. Do not load public lists only in `useEffect`.
 16. **CSS lengths use `rem` only** — never `px` or Tailwind `[Npx]`. Prefer theme scale tokens. UI is mobile-first responsive (phone → desktop), including safe-area and `svh` shell.
-17. **Layer docs:** every n-tier folder has `AGENTS.md` (and usually `README.md`). Read the nearest one before editing.
-18. **App shell viewport:** `AppShell` is `h-svh` + `overflow-hidden`; only `main` scrolls. Safe-area on the content column once. Never put safe-area padding on a fixed-height navbar. New screens use `flex-1`, not `min-h-dvh` / `70dvh` inside the shell.
-19. **App styles with Tailwind:** shared UI patterns live in `apps/web/src/app/globals.css` as `app-*` under `@layer components`. Views use Base composites that apply those classes — do not duplicate long utility stacks across screens.
+17. **RTL is logical directions only.** EN/AR UI must use `start`/`end` (`ps`/`pe`, `ms`/`me`, `text-start`, `border-s`/`border-e`). Never physical `left`/`right`/`pl`/`pr`/`text-left` for layout. Exceptions: `left-1/2 -translate-x-1/2` for true centering; explicit `rtl:`/`ltr:` transform flips for drawers. Project rule: `.cursor/rules/web-rtl.mdc`.
+18. **Layer docs:** every n-tier folder has `AGENTS.md` (and usually `README.md`). Read the nearest one before editing.
+19. **App shell viewport:** `AppShell` is `h-svh` + `overflow-hidden`; only `main` scrolls. Safe-area on the content column once. Never put safe-area padding on a fixed-height navbar. New screens use `flex-1`, not `min-h-dvh` / `70dvh` inside the shell.
+20. **App styles with Tailwind:** shared UI patterns live in `apps/web/src/app/globals.css` as `app-*` under `@layer components`. Views use Base composites that apply those classes — do not duplicate long utility stacks across screens.
 
 ## Database workflow
 
@@ -59,6 +61,7 @@ See [reference.md](reference.md) for table shapes, auth, verification, and paid-
 - Run `next build` while `npm run dev` is serving the web app
 - Copy-paste label/input `div`s, catalog cards, or nav items — use a typed array and `.map()`
 - Use `px` or Tailwind `[Npx]` in CSS/classNames — rem only
+- Use physical `left`/`right`/`pl`/`pr`/`text-left` in UI — use `start`/`end` (EN/AR RTL)
 - Duplicate long Tailwind stacks in views — add or reuse an `app-*` class / Base composite
 - Skip tests because "the catalog is empty"
 - Call the job done when only folders exist
