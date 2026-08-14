@@ -76,6 +76,7 @@ The web app proxies `/v1/*` to the API so browser cookies stay same-origin.
 - [Database](docs/database.md) — Sequelize, relations, migrations
 - [OpenAPI](docs/openapi.yaml) — machine-readable contract
 - [Frontend](docs/frontend.md) — same verbs on the web
+- [Render SSR](docs/render.md) — Web Services + `next start`, not a static export
 
 Add a row to `users` (`name`, `email`, no password, no id). Sign in at `/en/login`: the first visit asks for a password, later visits ask you to sign in.
 

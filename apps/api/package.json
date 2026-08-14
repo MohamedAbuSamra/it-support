@@ -22,13 +22,13 @@
     "pg": "^8.23.0",
     "pg-hstore": "^2.3.4",
     "sequelize": "^6.37.7",
+    "tsx": "^4.20.5",
     "umzug": "^3.8.2",
     "zod": "^4.0.17"
   },
   "devDependencies": {
     "@types/node": "^24.13.3",
     "oxlint": "^1.75.0",
-    "tsx": "^4.20.5",
     "typescript": "~6.0.2",
     "vitest": "^3.2.4"
   }

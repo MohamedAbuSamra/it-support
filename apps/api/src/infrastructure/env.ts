@@ -17,7 +17,9 @@ function booleanFromEnv(defaultValue: boolean) {
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().default(4000),
-  HOST: z.string().default('127.0.0.1'),
+  HOST: z.preprocess(emptyToUndefined, z.string().optional()).transform(
+    (value) => value ?? (process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1'),
+  ),
   WEB_ORIGIN: z.string().default('http://127.0.0.1:3000'),
   DATABASE_URL: z
     .string()
@@ -28,7 +30,7 @@ const envSchema = z.object({
     ),
   DATABASE_SSL: booleanFromEnv(true),
   DATABASE_SSL_REJECT_UNAUTHORIZED: booleanFromEnv(true),
-  COOKIE_SECURE: booleanFromEnv(false),
+  COOKIE_SECURE: booleanFromEnv(process.env.NODE_ENV === 'production'),
 })
 
 export type ApiEnv = z.infer<typeof envSchema>
