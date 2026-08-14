@@ -289,7 +289,7 @@
   }
 
   .app-select-item {
-    @apply relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-8 pr-2 text-sm outline-none transition-colors duration-200 focus:bg-muted data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-muted;
+    @apply relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 ps-8 pe-2 text-sm outline-none transition-colors duration-200 focus:bg-muted data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-muted;
   }
 
   .app-dialog {
@@ -297,7 +297,7 @@
   }
 
   .app-dialog-close {
-    @apply absolute right-4 top-4 cursor-pointer rounded-xl opacity-70 transition-opacity duration-200 hover:bg-muted hover:opacity-100;
+    @apply absolute end-4 top-4 cursor-pointer rounded-xl opacity-70 transition-opacity duration-200 hover:bg-muted hover:opacity-100;
   }
 
   .app-tabs-list {
