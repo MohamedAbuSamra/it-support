@@ -1,5 +1,5 @@
 # https://render.com/docs/blueprint-spec
-# SSR: Next.js Web Service (`next start`), not a Static Site.
+# One Web Service: Next SSR on $PORT, API on 127.0.0.1:4000 inside the same process group.
 
 databases:
   - name: aumet-help-db
@@ -8,17 +8,19 @@ databases:
 
 services:
   - type: web
-    name: aumet-help-api
+    name: aumet-help
     runtime: node
     plan: starter
-    buildCommand: npm ci --include=dev
-    startCommand: npm run start -w @aumet-help/api
-    healthCheckPath: /health
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /en
     envVars:
       - key: NODE_ENV
         value: production
       - key: NODE_VERSION
         value: '24'
+      - key: API_ORIGIN
+        value: http://127.0.0.1:4000
       - key: DATABASE_URL
         fromDatabase:
           name: aumet-help-db
@@ -27,24 +29,6 @@ services:
         value: 'false'
       - key: WEB_ORIGIN
         fromService:
-          name: aumet-help-web
-          type: web
-          envVarKey: RENDER_EXTERNAL_URL
-
-  - type: web
-    name: aumet-help-web
-    runtime: node
-    plan: starter
-    buildCommand: npm ci --include=dev && npm run build -w @aumet-help/web
-    startCommand: npm run start -w @aumet-help/web
-    healthCheckPath: /en
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: NODE_VERSION
-        value: '24'
-      - key: API_ORIGIN
-        fromService:
-          name: aumet-help-api
+          name: aumet-help
           type: web
           envVarKey: RENDER_EXTERNAL_URL
