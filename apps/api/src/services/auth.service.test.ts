@@ -1,0 +1,130 @@
+import { describe, expect, it, vi } from 'vitest'
+import { HttpError } from '../infrastructure/http.js'
+import type { SessionRepository } from '../repositories/session.repository.js'
+import type { UserRepository, UserRow } from '../repositories/user.repository.js'
+import { createAuthService } from './auth.service.js'
+import { hashPassword } from '../infrastructure/crypto.js'
+
+function userRow(overrides: Partial<UserRow> = {}): UserRow {
+  return {
+    id: 1,
+    name: 'Samra',
+    email: 'samra@aumet.com',
+    passwordHash: null,
+    role: 'admin',
+    createdAt: new Date('2026-01-01'),
+    ...overrides,
+  }
+}
+
+describe('createAuthService', () => {
+  it('asks a user without a password to create one', async () => {
+    const users = {
+      findByEmail: vi.fn().mockResolvedValue(userRow()),
+      findById: vi.fn(),
+      insert: vi.fn(),
+      setPasswordIfEmpty: vi.fn(),
+    } satisfies UserRepository
+    const sessions = {
+      findByTokenHash: vi.fn(),
+      insert: vi.fn(),
+      deleteByTokenHash: vi.fn(),
+    } satisfies SessionRepository
+    const auth = createAuthService({ users, sessions })
+    await expect(auth.challenge('samra@aumet.com')).resolves.toEqual({
+      next: 'createPassword',
+      name: 'Samra',
+      email: 'samra@aumet.com',
+    })
+  })
+
+  it('asks a user with a password to sign in', async () => {
+    const users = {
+      findByEmail: vi.fn().mockResolvedValue(userRow({ passwordHash: 'salt:hash' })),
+      findById: vi.fn(),
+      insert: vi.fn(),
+      setPasswordIfEmpty: vi.fn(),
+    } satisfies UserRepository
+    const sessions = {
+      findByTokenHash: vi.fn(),
+      insert: vi.fn(),
+      deleteByTokenHash: vi.fn(),
+    } satisfies SessionRepository
+    const auth = createAuthService({ users, sessions })
+    await expect(auth.challenge('samra@aumet.com')).resolves.toMatchObject({ next: 'login' })
+  })
+
+  it('rejects an unknown email', async () => {
+    const users = {
+      findByEmail: vi.fn().mockResolvedValue(undefined),
+      findById: vi.fn(),
+      insert: vi.fn(),
+      setPasswordIfEmpty: vi.fn(),
+    } satisfies UserRepository
+    const sessions = {
+      findByTokenHash: vi.fn(),
+      insert: vi.fn(),
+      deleteByTokenHash: vi.fn(),
+    } satisfies SessionRepository
+    const auth = createAuthService({ users, sessions })
+    await expect(auth.challenge('missing@aumet.com')).rejects.toMatchObject({ statusCode: 404, code: 'not_found' })
+  })
+
+  it('stores the first password and opens a session', async () => {
+    const row = userRow()
+    const users = {
+      findByEmail: vi.fn().mockResolvedValue(row),
+      findById: vi.fn(),
+      insert: vi.fn(),
+      setPasswordIfEmpty: vi.fn().mockResolvedValue(true),
+    } satisfies UserRepository
+    const sessions = {
+      findByTokenHash: vi.fn(),
+      insert: vi.fn().mockResolvedValue(undefined),
+      deleteByTokenHash: vi.fn(),
+    } satisfies SessionRepository
+    const auth = createAuthService({ users, sessions })
+    const result = await auth.login('samra@aumet.com', 'secret123')
+    expect(result.user.email).toBe('samra@aumet.com')
+    expect(users.setPasswordIfEmpty).toHaveBeenCalledOnce()
+    expect(sessions.insert).toHaveBeenCalledOnce()
+  })
+
+  it('signs in when the stored password matches', async () => {
+    const passwordHash = await hashPassword('secret123')
+    const users = {
+      findByEmail: vi.fn().mockResolvedValue(userRow({ passwordHash })),
+      findById: vi.fn(),
+      insert: vi.fn(),
+      setPasswordIfEmpty: vi.fn(),
+    } satisfies UserRepository
+    const sessions = {
+      findByTokenHash: vi.fn(),
+      insert: vi.fn().mockResolvedValue(undefined),
+      deleteByTokenHash: vi.fn(),
+    } satisfies SessionRepository
+    const auth = createAuthService({ users, sessions })
+    const result = await auth.login('samra@aumet.com', 'secret123')
+    expect(result.user.name).toBe('Samra')
+    expect(users.setPasswordIfEmpty).not.toHaveBeenCalled()
+    expect(sessions.insert).toHaveBeenCalledOnce()
+  })
+
+  it('rejects a wrong password', async () => {
+    const passwordHash = await hashPassword('secret123')
+    const users = {
+      findByEmail: vi.fn().mockResolvedValue(userRow({ passwordHash })),
+      findById: vi.fn(),
+      insert: vi.fn(),
+      setPasswordIfEmpty: vi.fn(),
+    } satisfies UserRepository
+    const sessions = {
+      findByTokenHash: vi.fn(),
+      insert: vi.fn(),
+      deleteByTokenHash: vi.fn(),
+    } satisfies SessionRepository
+    const auth = createAuthService({ users, sessions })
+    await expect(auth.login('samra@aumet.com', 'wrongpass')).rejects.toBeInstanceOf(HttpError)
+    expect(sessions.insert).not.toHaveBeenCalled()
+  })
+})

@@ -1,0 +1,20 @@
+---
+description: Sequelize modeling rules for Aumet Help persistence
+globs: apps/api/src/persistence/**
+alwaysApply: false
+---
+
+# Persistence
+
+- New tables: new Umzug file with `up` and `down`. Do not rewrite applied migrations.
+- Import column helpers from `columns.ts`. Keep models and migrations in sync.
+- FKs with `onUpdate: CASCADE`, `onDelete: RESTRICT` unless the domain says otherwise.
+- Child tables for repeating groups. Associations must be used (include or batched load).
+- `CatalogModule` is the model class for `modules`.
+- Writes that touch more than one table go through `withTransaction`.
+- Index FKs and `(parent_type, parent_id)` on polymorphic children.
+- Model `validate` for email, enums, and min length. Timestamps are `DATE` with `CURRENT_TIMESTAMP` defaults.
+- Soft-delete every table (`deleted_at`, Sequelize `paranoid`). Do not hard-delete. Unique emails/slugs use partial indexes `WHERE deleted_at IS NULL`.
+- `timestampFields()` returns named keys `{ createdAt, updatedAt, deletedAt }`, not `Record<string, …>`.
+- Connect with `DATABASE_URL` (PostgreSQL). No SQLite file database.
+- Column helpers must return a new object each call. Sequelize mutates attribute defs.

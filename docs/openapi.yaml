@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: Aumet Help API
+  version: 0.1.0
+servers:
+  - url: http://127.0.0.1:4000
+paths:
+  /health:
+    get:
+      summary: Liveness and database ping
+      responses:
+        '200':
+          description: API and Postgres are up
+  /v1/session-challenges:
+    post:
+      summary: Check whether the email should create a password or sign in
+      responses:
+        '200':
+          description: `{ next: createPassword | login, name, email }`
+        '404':
+          description: Email is not in users
+  /v1/sessions:
+    post:
+      summary: Create a password on first visit, or sign in
+      responses:
+        '200':
+          description: Sets the session cookie
+    put:
+      summary: Rotate session
+    delete:
+      summary: Logout
+  /v1/sessions/me:
+    get:
+      summary: Current user
+  /v1/catalog:
+    get:
+      summary: Catalog snapshot
+  /v1/search:
+    get:
+      summary: SQL-backed search
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum: [all, guides, videos, features, releases]
+  /v1/solutions:
+    get:
+      summary: Paginated list
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+    post:
+      summary: Create (admin)
+  /v1/solutions/{id}:
+    get:
+      summary: Get one
+    put:
+      summary: Replace (admin)
+    delete:
+      summary: Delete (admin)
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string

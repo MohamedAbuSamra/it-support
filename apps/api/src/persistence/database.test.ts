@@ -1,0 +1,67 @@
+import { randomBytes } from 'node:crypto'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import type { ApiEnv } from '../infrastructure/env.js'
+import { closeDatabase, createDatabase } from './sequelize.js'
+import { createCategoryRepository } from '../repositories/category.repository.js'
+import { createSolutionRepository } from '../repositories/solution.repository.js'
+
+const databaseUrl = process.env.DATABASE_URL
+
+describe.skipIf(!databaseUrl)('normalized catalog persistence', () => {
+  const suffix = randomBytes(4).toString('hex')
+  const env: ApiEnv = {
+    NODE_ENV: 'test',
+    PORT: 4000,
+    HOST: '127.0.0.1',
+    WEB_ORIGIN: 'http://127.0.0.1:3000',
+    DATABASE_URL: databaseUrl ?? 'postgresql://127.0.0.1:5432/unused',
+    DATABASE_SSL: false,
+    DATABASE_SSL_REJECT_UNAUTHORIZED: false,
+    COOKIE_SECURE: false,
+  }
+
+  beforeAll(async () => {
+    await createDatabase(env)
+  })
+
+  afterAll(async () => {
+    await closeDatabase()
+  })
+
+  it('creates a category and a solution with categoryId', async () => {
+    const categories = createCategoryRepository()
+    const solutions = createSolutionRepository()
+    const category = await categories.create({
+      name: 'Commerce',
+      slug: `commerce-${suffix}`,
+      description: 'Trading apps',
+    })
+    const solution = await solutions.create({
+      name: 'Pulse',
+      shortName: 'Pulse',
+      tagline: 'Ops hub',
+      description: 'Internal ops',
+      accent: '#04bca6',
+      categoryId: category.id,
+    })
+    expect(solution.categoryId).toBe(category.id)
+    expect(solution.category).toBe('Commerce')
+    const page = await solutions.list({ page: 1, limit: 20 })
+    expect(page.meta.total).toBeGreaterThanOrEqual(1)
+    expect(page.data.some((row) => row.id === solution.id)).toBe(true)
+  })
+
+  it('soft-deletes a category instead of removing the row', async () => {
+    const { Category } = await import('./models/index.js')
+    const categories = createCategoryRepository()
+    const category = await categories.create({
+      name: 'Retired',
+      slug: `retired-${suffix}`,
+      description: 'Gone',
+    })
+    expect(await categories.remove(category.id)).toBe(true)
+    expect(await categories.findById(category.id)).toBeUndefined()
+    const stored = await Category.findByPk(category.id, { paranoid: false })
+    expect(stored?.deletedAt).toBeInstanceOf(Date)
+  })
+})

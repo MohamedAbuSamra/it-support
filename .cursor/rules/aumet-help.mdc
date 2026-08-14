@@ -1,0 +1,18 @@
+---
+description: Aumet Help non-negotiables for every change in this repo
+alwaysApply: true
+---
+
+# Aumet Help
+
+This is an n-tier TypeScript help center (Fastify + Sequelize/PostgreSQL + Next.js). Apply `aumet-help-engineering` plus database, testing, security, and REST skills.
+
+- Migrations own schema. Never edit an applied migration. Never JSON/TEXT arrays for tags, steps, outcomes, or highlights.
+- Table `id` is SERIAL. `created_at`/`updated_at` default in Postgres. Soft-delete with `deleted_at` (paranoid). Live unique indexes.
+- `solutions.categoryId` is an FK. Content `solutionId` comes from the parent module.
+- Share column defs between models and migrations (clone each call). Paginate lists `{ data, meta }`.
+- Validate with Zod and model validators. Hash session tokens. Rate-limit login. Email-first invite; no `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
+- Add or update Vitest tests when behavior changes. Do not ship folder-only refactors. Do not `next build` while `next dev` is running.
+- Views: no copied `div`s. Typed arrays/objects + `.map()`. `BaseField` for label+control.
+
+Catalog stays empty until an admin writes through `/v1` or Admin UI. No demo passwords in the UI. Postgres only. Node 24 (`.nvmrc`).

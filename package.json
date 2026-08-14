@@ -1,0 +1,21 @@
+{
+  "name": "aumet-help",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "npm run dev -w @aumet-help/web",
+    "dev:api": "npm run dev -w @aumet-help/api",
+    "migrate": "npm run migrate -w @aumet-help/api",
+    "test": "npm run test -w @aumet-help/api",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  }
+}

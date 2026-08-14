@@ -1,0 +1,104 @@
+# Aumet Help reference
+
+## Persistence layout
+
+```
+apps/api/src/persistence/
+  columns.ts          shared column defs (migrations + models)
+  sequelize.ts        PostgreSQL connection via DATABASE_URL
+  migrator.ts         Umzug
+  transaction.ts      withTransaction
+  models/             Sequelize models + associations
+  migrations/         [timestamp]-name.ts up/down
+```
+
+Class name for the modules table: `CatalogModule` (not `Module`).
+
+## Schema defaults (every table)
+
+| Column | Rule |
+|---|---|
+| `id` | Postgres `SERIAL` / INTEGER sequence. Not a string. Exception: `sessions.token_hash` is the PK. |
+| `created_at` | `NOT NULL DEFAULT CURRENT_TIMESTAMP` |
+| `updated_at` | `NOT NULL DEFAULT CURRENT_TIMESTAMP` plus a `BEFORE UPDATE` trigger |
+| `deleted_at` | nullable; Sequelize `paranoid: true` |
+
+Uniqueness (email, slugs, tag names, parent+slug) is a **partial unique index** `WHERE deleted_at IS NULL`. Table `UNIQUE` constraints block reuse after soft delete.
+
+`timestampFields()` must return `{ createdAt, updatedAt, deletedAt }`, not `Record<string, …>`. Column helpers clone their object every call.
+
+## Child tables (not JSON)
+
+| Parent | Children |
+|---|---|
+| any tagged content | `tags` + `taggings` (parentType, parentId, tagId) |
+| feature, guide | `content_steps` (parentType, parentId, title, description, sortOrder) |
+| feature | `feature_outcomes` (featureId, body, sortOrder) |
+| release note | `release_highlights` (releaseNoteId, body, sortOrder) |
+
+`solutions.categoryId` FK → `categories.id`. Read DTO may include `category` as the name from the join.
+
+## List contract
+
+```
+GET /v1/solutions?page=1&limit=20
+{ "data": [...], "meta": { "page": 1, "limit": 20, "total": 0 } }
+```
+
+GET by id returns the entity. POST 201 + `Location`. PUT full replace. DELETE 204 (soft).
+
+Errors:
+
+```
+{ "error": { "code": "invalid_body", "message": "...", "fields": { "slug": ["..."] }, "requestId": "req_..." } }
+```
+
+## Auth
+
+- POST `/v1/session-challenges` `{ email }` → `{ next: "createPassword" | "login", name, email }`
+- POST `/v1/sessions` `{ email, password }` creates the password on first visit or signs in
+- Store `sha256(token)` in `sessions.token_hash`; cookie holds the raw token
+- POST `/v1/session-challenges` and POST `/v1/sessions` are rate limited
+- Admin writes only. Invite users with SQL (password hash stays null):
+
+```sql
+INSERT INTO users (name, email, role)
+VALUES ('Your Name', 'you@aumet.com', 'admin');
+```
+
+Env is `API_ORIGIN`, `WEB_ORIGIN`, `DATABASE_URL`, `DATABASE_SSL`. No `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+
+## Verification
+
+```bash
+npm run migrate
+npm test
+npm run build -w @aumet-help/api
+```
+
+Do **not** run `next build` / `npm run build -w @aumet-help/web` while `npm run dev` is running. That leaves a production `.next` cache and `Cannot find module './383.js'`. If you did, delete `apps/web/.next` and restart `npm run dev`.
+
+Health: `GET /health` → `{ ok: true, database: "up" }`. Postgres only. Set `DATABASE_URL`. Rewrite `sslmode=require` to `verify-full`.
+
+## Views
+
+Repeated markup is data. Put fields, sections, nav links, and locales in a typed array or `Record`, then `.map()`. Use `BaseField` for label+control. Do not hand-write three admin cards or three login inputs.
+
+## Paid-for mistakes (do not repeat)
+
+- SQLite / `DATABASE_PATH` / `help.sqlite` after the app is on Postgres
+- JSON/TEXT arrays for tags, steps, outcomes, highlights
+- `createId()` string PKs on tables
+- Shared column helper objects (Sequelize copied `primaryKey` onto the next table; `sessions` got `id` instead of `token_hash`)
+- Editing a migration that already ran on Neon
+- ORM-only timestamps; missing `created_at` / `updated_at` defaults in Postgres
+- Hard `DELETE` with no `deleted_at`
+- Table `UNIQUE` constraints that conflict with soft delete
+- `ADMIN_EMAIL` / `ADMIN_PASSWORD` bootstrap and demo passwords in the UI
+- Seeding a demo catalog
+- Axios instead of native `fetch` in `apps/web`
+- Committing `.env` or the Neon URL
+- Trusting client `solutionId` instead of copying it from the parent module
+- Copied JSX (`div.space-y-2` fields, three admin cards, hardcoded `en`/`ar` select items) instead of `.map()` over typed data
+- `AbortSignal.timeout(3000)` on catalog `fetch` (first `/en` took 4s: abort, fallback, retry)
+- Blocking RSC navigation on `/v1/solutions` (and `/me`) — public pages render the route first; the client loads the list after paint. Layout may read the session cookie, not `/v1/sessions/me`. Add `data-scroll-behavior="smooth"` on `<html>` when CSS uses `scroll-behavior: smooth`.

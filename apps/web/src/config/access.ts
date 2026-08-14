@@ -1,0 +1,10 @@
+import type { AccessLevel, UserRole } from '@aumet-help/shared'
+
+export type { AccessLevel }
+export type AuthRole = UserRole
+
+export function canAccess(access: AccessLevel, role: AuthRole | null): boolean {
+  if (access === 'public') return true
+  if (access === 'private') return role === 'admin' || role === 'user'
+  return role === 'admin'
+}

@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "Aumet Help",
+    "description": "Organization help center for product documentation."
+  },
+  "nav": {
+    "home": "Home",
+    "gettingStarted": "Getting started",
+    "guides": "Guides",
+    "videos": "Videos",
+    "releaseNotes": "Release notes",
+    "modules": "Modules",
+    "features": "Features",
+    "search": "Search",
+    "admin": "Admin",
+    "adminLogin": "Sign in",
+    "logOut": "Log out",
+    "core": "Core",
+    "apps": "Apps",
+    "searchPlaceholder": "Search documentation",
+    "language": "Language",
+    "openDocs": "Open docs"
+  },
+  "home": {
+    "eyebrow": "Help center",
+    "title": "Aumet Help",
+    "subtitle": "Documentation for every product in your organization.",
+    "appsTitle": "Apps",
+    "appsSubtitle": "Choose a product to browse its docs.",
+    "emptyTitle": "No apps yet",
+    "emptyHint": "This help center has no published products. Add them from Admin after signing in."
+  },
+  "empty": {
+    "title": "Nothing here yet",
+    "hint": "Content will appear here once it is published.",
+    "goHome": "Back to home",
+    "notFound": "Page not found"
+  },
+  "login": {
+    "title": "Sign in",
+    "description": "Enter your work email. We will ask you to create a password the first time, or sign in if you already have one.",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "Create a password",
+    "confirmPassword": "Confirm password",
+    "continue": "Continue",
+    "signIn": "Sign in",
+    "createTitle": "Create your password",
+    "createDescription": "Welcome, {name}. Choose a password for this help center.",
+    "loginDescription": "Welcome back, {name}.",
+    "createPassword": "Save password and sign in",
+    "useDifferentEmail": "Use a different email",
+    "back": "Back to home",
+    "invalid": "Invalid email or password",
+    "notInvited": "This email is not on the help center yet.",
+    "mismatch": "Passwords do not match"
+  },
+  "admin": {
+    "title": "Content admin",
+    "subtitle": "Publish apps and documentation. This workspace starts empty.",
+    "signedInAs": "Signed in as {name}",
+    "categories": "Categories",
+    "solutions": "Apps",
+    "modules": "Modules",
+    "name": "Name",
+    "slug": "Slug",
+    "description": "Description",
+    "shortName": "Short name",
+    "tagline": "Tagline",
+    "accent": "Accent color",
+    "category": "Category",
+    "solution": "App",
+    "titleLabel": "Title",
+    "order": "Order",
+    "addCategory": "Add category",
+    "addSolution": "Add app",
+    "addModule": "Add module",
+    "loadFailed": "Could not load catalog.",
+    "saveFailed": "Could not save. Check the fields and try again."
+  }
+}

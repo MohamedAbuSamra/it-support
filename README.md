@@ -1,0 +1,81 @@
+# Aumet Help
+
+TypeScript monorepo for the Aumet organization help center. The catalog starts empty — no demo products or seeded copy.
+
+## Apps
+
+- `apps/web` — Next.js App Router (SSR, EN/AR)
+- `apps/api` — Fastify + PostgreSQL (auth, catalog, search)
+- `packages/shared` — domain types and `/v1` API paths
+
+## Architecture
+
+N-tier + MVC on both sides. Each layer only talks to the one below it.
+
+```
+Presentation (controllers + views)
+        ↓
+Application (services / models)
+        ↓
+Persistence (repositories + PostgreSQL)
+```
+
+### API (`apps/api/src`)
+
+| Layer | Folder | Role |
+|---|---|---|
+| Presentation | `controllers/` | HTTP only: parse, status codes, cookies |
+| Application | `services/` | Auth, catalog, search, solutions |
+| Persistence | `repositories/` + `persistence/` | Sequelize models, migrations, queries |
+| Infrastructure | `infrastructure/` | Env, crypto, cookies, errors |
+
+### Web (`apps/web/src`)
+
+| Layer | Folder | Role |
+|---|---|---|
+| Routing | `app/` | Thin Next.js entries |
+| Controller | `controllers/` | Load models, pick a view |
+| View | `views/` | Render UI from props (`@/components/base` only) |
+| Model | `models/` | Talk to `/v1` |
+
+## Run
+
+Node 24 (`nvm use` reads `.nvmrc`). Then:
+
+```bash
+cp .env.example .env
+```
+
+Set a live Postgres `DATABASE_URL` (not committed):
+
+```
+DATABASE_URL=postgresql://user:password@host/dbname?sslmode=verify-full
+DATABASE_SSL=true
+```
+
+URL-encode special characters in the password. Hosted Postgres usually needs SSL; a local Docker instance can set `DATABASE_SSL=false`. Then:
+
+```bash
+npm install
+npm run migrate
+npm test
+npm run dev
+```
+
+Boot also applies pending migrations. Confirm with `GET http://127.0.0.1:4000/health` → `{ "ok": true, "database": "up" }`.
+
+- Web: http://127.0.0.1:3000/en
+- API: http://127.0.0.1:4000/health
+
+The web app proxies `/v1/*` to the API so browser cookies stay same-origin.
+
+## Docs
+
+- [Architecture](docs/architecture.md) — n-tier, MVC, DRY, SOLID
+- [API](docs/api.md) — GET, POST, PUT, DELETE
+- [Database](docs/database.md) — Sequelize, relations, migrations
+- [OpenAPI](docs/openapi.yaml) — machine-readable contract
+- [Frontend](docs/frontend.md) — same verbs on the web
+
+Add a row to `users` (`name`, `email`, no password, no id). Sign in at `/en/login`: the first visit asks for a password, later visits ask you to sign in.
+

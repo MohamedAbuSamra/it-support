@@ -1,0 +1,59 @@
+---
+name: aumet-help-engineering
+description: >-
+  Engineering bar for Aumet Help and similar TypeScript n-tier apps (Sequelize,
+  Fastify, Next.js). Use when working in the explain/aumet-help repo, adding
+  migrations or models, writing API/web CRUD, or when the user says build like
+  they train you every day.
+---
+
+# Aumet Help engineering
+
+Apply this **before writing code**. Also apply `database-data-modeling`, `testing-patterns`, `security-best-practices`, `api-design-restful`, `dry-solid-principles`, `error-handling-logging`, `validation-input-sanitization`, and `master-engineering-standards`.
+
+A migrations folder is not a data model. Do not ship JSON blobs, duplicated Feature/Guide/Video schemas, or `findAll()` with no limit.
+
+## Non-negotiables
+
+1. **Schema lives in versioned Sequelize + Umzug migrations** with `up` and `down`. Never edit a migration that already ran; add a new file.
+2. **1NF:** no arrays in TEXT/JSON columns. Tags, steps, outcomes, highlights are child tables.
+3. **Real FKs.** `solutions.categoryId` → `categories`. Content `solutionId` is taken from the parent module, not trusted from the client.
+4. **Define columns once** in `persistence/columns.ts`. Models and migrations import them. Helpers must return a **new object** each call (Sequelize mutates defs).
+5. **Repositories are async**, use transactions for multi-table writes, eager-load or batch-load children (no N+1).
+6. **Lists are paginated** `{ data, meta: { page, limit, total } }`. Default limit 20, max 100. Search is a SQL query, not load-the-catalog-and-filter.
+7. **Validate at HTTP (Zod `.trim()`) and on the model** (`isEmail`, enums, length). Re-parse child rows with Zod; never `JSON.parse as T`.
+8. **Tests ship with behavior.** Vitest for services, persistence, and auth. CI runs lint, typecheck, and tests.
+9. **Security:** hash session tokens at rest, `httpOnly` cookies, `secure` in production, login rate limit, Helmet, no secrets in git.
+10. **N-tier:** controllers → services → repositories. Views import only `@/components/base`. camelCase in TS/docs; snake_case only in SQL.
+11. **Integer sequence PKs** (`serialId()`). Do not generate string ids for tables. Sessions PK is `token_hash`. Request ids may stay `createId('req')`.
+12. **Every table** has `created_at` / `updated_at` `DEFAULT CURRENT_TIMESTAMP`, nullable `deleted_at`, Sequelize `timestamps` + `paranoid`. Unique values use partial indexes `WHERE deleted_at IS NULL`. Never `force: true`.
+13. **Email-first auth.** Invite `name` + `email` with null `password_hash`. No `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Catalog stays empty until an admin writes through `/v1` or Admin UI.
+14. **No copied JSX.** Repeated cards, fields, nav items, or locale options are a typed array/object plus `.map()`. Shared wrappers (`BaseField`) — not duplicated `div`s.
+
+## Database workflow
+
+1. Design tables and FKs first.
+2. Add `apps/api/src/persistence/migrations/<timestamp>-<name>.ts`.
+3. Update the matching model (`timestampFields()` with **named** keys, not `Record<string, …>`).
+4. Map through a repository. Domain types stay in `@aumet-help/shared`.
+5. Connect with `DATABASE_URL` (PostgreSQL). Rewrite `sslmode=require` to `verify-full`. Never use a local SQLite file.
+
+See [reference.md](reference.md) for table shapes, auth, verification, and paid-for mistakes.
+
+## Do not
+
+- Edit an applied migration (including “just IF NOT EXISTS”)
+- Reintroduce SQLite, Axios, demo catalog, or demo passwords
+- Store `tagsJson` / `stepsJson` / `outcomesJson`
+- Leave `solution.category` as a free string next to a `categories` table
+- Send client `solutionId` on content writes; copy it from the parent module
+- Return unbounded arrays from list endpoints
+- Hard-delete (`force: true`) or skip `deleted_at`
+- Put admin credentials in env or the UI
+- Commit `.env` or Neon credentials
+- Run `next build` while `npm run dev` is serving the web app
+- Copy-paste label/input `div`s, catalog cards, or nav items — use a typed array and `.map()`
+- Skip tests because "the catalog is empty"
+- Call the job done when only folders exist
+- `AbortSignal.timeout` / fetch timeouts with no product SLA (they abort Neon, then retry; the page waits the full timeout)
+- `await` catalog APIs in Server Components on public list/detail routes — render the route, fetch in the client after paint
