@@ -21,10 +21,7 @@ export function SolutionGrid({ solutions }: { solutions: Solution[] }) {
           <BaseCard className="app-card-hover h-full">
             <BaseCardHeader>
               <div className="mb-3 flex items-start justify-between gap-2">
-                <div
-                  className="flex h-10 w-10 items-center justify-center rounded-xl text-sm font-semibold text-white"
-                  style={{ backgroundColor: item.accent }}
-                >
+                <div className="app-chip" style={{ backgroundColor: item.accent }}>
                   {item.shortName.slice(0, 2).toUpperCase()}
                 </div>
                 <BaseBadge variant="secondary">{item.category}</BaseBadge>

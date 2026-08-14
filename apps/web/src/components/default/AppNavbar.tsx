@@ -35,26 +35,22 @@ export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
   return (
     <header className="app-navbar">
       <MobileMenuButton onClick={onMenuClick} />
-      <form onSubmit={onSubmit} className="relative mx-auto min-w-0 w-full max-w-xl flex-1">
-        <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <form onSubmit={onSubmit} className="app-search-form">
+        <Search className="app-search-icon" aria-hidden />
         <BaseInput
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('searchPlaceholder')}
-          className="h-10 ps-9"
+          className="app-search-input"
+          aria-label={t('searchPlaceholder')}
         />
       </form>
       <BaseSelect value={locale} onValueChange={onLocaleChange}>
-        <BaseSelectTrigger
-          className="h-10 w-11 shrink-0 px-2 sm:w-36 sm:px-3"
-          aria-label={t('language')}
-        >
-          <Globe className="h-4 w-4 shrink-0 text-muted-foreground" />
-          <span className="hidden min-w-0 truncate sm:inline">
-            <BaseSelectValue />
-          </span>
+        <BaseSelectTrigger className="app-locale-trigger" aria-label={t('language')}>
+          <Globe className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+          <BaseSelectValue className="max-sm:sr-only min-w-0 flex-1 truncate text-start" />
         </BaseSelectTrigger>
-        <BaseSelectContent>
+        <BaseSelectContent align="end">
           {routing.locales.map((value) => (
             <BaseSelectItem key={value} value={value}>
               {localeLabels[value]}

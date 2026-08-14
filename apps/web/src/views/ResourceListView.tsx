@@ -28,12 +28,12 @@ export function ResourceListView({
   return (
     <div>
       <BasePageHeader title={t(collection)} />
-      <ul className="space-y-3">
+      <ul className="app-list">
         {items.map((item) => (
           <li key={item.id}>
             <BaseCardLink href={`${hrefPrefix}/${item.slug}`}>
               <h2 className="font-semibold">{item.title}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
+              <p className="mt-1 app-muted">{item.description}</p>
             </BaseCardLink>
           </li>
         ))}
@@ -54,7 +54,7 @@ export function ResourceDetailView({
   return (
     <div>
       <BasePageHeader title={title} description={description} />
-      {body ? <div className="max-w-3xl whitespace-pre-wrap text-base leading-7 text-foreground">{body}</div> : null}
+      {body ? <div className="app-prose-body">{body}</div> : null}
     </div>
   )
 }

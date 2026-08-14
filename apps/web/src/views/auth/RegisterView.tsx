@@ -53,7 +53,7 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
 
   return (
     <BaseAuthStage>
-      <BaseCard className="w-full max-w-md">
+      <BaseCard className="app-auth-card">
         <BaseCardHeader className="text-center">
           <BaseCardTitle>{kind === 'admin' ? t('adminTitle') : t('title')}</BaseCardTitle>
           <BaseCardDescription>
@@ -61,7 +61,7 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
           </BaseCardDescription>
         </BaseCardHeader>
         <BaseCardContent>
-          <form className="space-y-4" onSubmit={(event) => void onSubmit(event)}>
+          <form className="app-form-stack" onSubmit={(event) => void onSubmit(event)}>
             {fields.map((id) => (
               <BaseField key={id} htmlFor={id} label={t(id)}>
                 <BaseInput
@@ -75,7 +75,7 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
                 />
               </BaseField>
             ))}
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
+            {error ? <p className="app-error">{error}</p> : null}
             <BaseButton type="submit" className="w-full" loading={loading}>
               {t('submit')}
             </BaseButton>

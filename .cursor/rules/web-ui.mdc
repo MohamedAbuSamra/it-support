@@ -10,5 +10,6 @@ alwaysApply: false
 - **App styles:** define shared patterns in `globals.css` `@layer components` as `app-*` classes. Do not copy long utility stacks in views.
 - Views use `@/components/base` only (`BaseCardLink`, `BaseAuthStage`, `BasePanelRow`, …). Never import `ui/` or `default/`.
 - Shell: `h-svh` + `overflow-hidden`; scroll only inside `main`. No `min-h-dvh` / `70dvh` inside the shell.
+- When splitting open/closed state into `app-*` classes, put **all breakpoint transforms on the state class** (e.g. `app-sidebar-closed` must include `lg:translate-x-0`). `cn()` cannot twMerge custom class names.
 - Clickable: `cursor-pointer` via `app-interactive` / Base links. Async: `BaseButton loading` / `BasePending`.
 - Mobile-first. Public lists SSR. Staff chrome in the sidebar.

@@ -467,14 +467,14 @@ export function AdminCatalogPanel() {
 
   return (
     <div className="space-y-8">
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {error ? <p className="app-error">{error}</p> : null}
       {sections.map((section) => (
         <BaseCard key={section.key}>
           <BaseCardHeader>
             <BaseCardTitle>{t(section.title)}</BaseCardTitle>
           </BaseCardHeader>
           <BaseCardContent>
-            <form className="grid gap-3 sm:grid-cols-2" onSubmit={(event) => void section.onSubmit(event)}>
+            <form className="app-form-grid" onSubmit={(event) => void section.onSubmit(event)}>
               {section.fields.map((field) => (
                 <CatalogFieldControl
                   key={field.kind === 'hidden' ? field.name : field.id}

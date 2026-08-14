@@ -11,13 +11,13 @@ export async function SearchView({ query, results }: { query: string; results: S
       {results.length === 0 ? (
         <BaseEmptyState title={t('empty.title')} hint={t('empty.hint')} />
       ) : (
-        <ul className="space-y-3">
+        <ul className="app-list">
           {results.map((result) => (
             <li key={`${result.type}-${result.id}`}>
               <BaseCardLink href={result.href}>
                 <BaseBadge variant="secondary">{result.type}</BaseBadge>
                 <h2 className="mt-2 font-semibold">{result.title}</h2>
-                <p className="mt-1 text-sm text-muted-foreground">{result.description}</p>
+                <p className="mt-1 app-muted">{result.description}</p>
               </BaseCardLink>
             </li>
           ))}

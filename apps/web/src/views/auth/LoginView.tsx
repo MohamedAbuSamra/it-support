@@ -131,14 +131,14 @@ export function LoginView() {
 
   return (
     <BaseAuthStage>
-      <BaseCard className="w-full max-w-md">
+      <BaseCard className="app-auth-card">
         <BaseCardHeader className="text-center">
           <BaseCardTitle>{copy[step].title}</BaseCardTitle>
           <BaseCardDescription>{copy[step].description}</BaseCardDescription>
         </BaseCardHeader>
         <BaseCardContent>
           <form
-            className="space-y-4"
+            className="app-form-stack"
             onSubmit={(event) => void (step === 'email' ? onEmail(event) : onPassword(event))}
           >
             {fields.map((field) => (
@@ -154,7 +154,7 @@ export function LoginView() {
                 />
               </BaseField>
             ))}
-            {error ? <p className="text-sm text-destructive">{error}</p> : null}
+            {error ? <p className="app-error">{error}</p> : null}
             <BaseButton type="submit" className="w-full" loading={loading}>
               {step === 'email'
                 ? t('continue')

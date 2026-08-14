@@ -12,10 +12,7 @@ const DropdownMenuContent = React.forwardRef<
     <DropdownMenuPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
-      className={cn(
-        'z-50 min-w-[10rem] overflow-hidden rounded-xl border border-border bg-card p-1 text-foreground shadow-lift',
-        className,
-      )}
+      className={cn('app-popover min-w-[10rem] p-1', className)}
       {...props}
     />
   </DropdownMenuPrimitive.Portal>
@@ -29,7 +26,7 @@ const DropdownMenuItem = React.forwardRef<
   <DropdownMenuPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex cursor-pointer select-none items-center rounded-lg px-2 py-1.5 text-sm outline-none transition-colors duration-200 focus:bg-muted data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-muted',
+      'app-menu-item',
       className,
     )}
     {...props}

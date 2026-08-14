@@ -7,11 +7,11 @@ export async function HomeView({ solutions }: { solutions: Solution[] }) {
   const t = await getTranslations()
 
   return (
-    <div className="space-y-10">
+    <div className="app-stack">
       <BasePageHeader title={t('home.title')} description={t('home.subtitle')} />
       <section>
-        <h2 className="text-lg font-semibold tracking-tight">{t('home.appsTitle')}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{t('home.appsSubtitle')}</p>
+        <h2 className="app-section-title">{t('home.appsTitle')}</h2>
+        <p className="app-section-subtitle">{t('home.appsSubtitle')}</p>
         <div className="mt-6">
           {solutions.length === 0 ? (
             <BaseEmptyState title={t('home.emptyTitle')} hint={t('home.emptyHint')} />

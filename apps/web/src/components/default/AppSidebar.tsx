@@ -54,20 +54,17 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
     <>
       <div
         className={cn(
-          'fixed inset-0 z-40 bg-slate-900/30 transition-opacity lg:hidden',
-          open ? 'opacity-100' : 'pointer-events-none opacity-0',
+          'app-drawer-overlay',
+          open ? 'app-drawer-overlay-open' : 'app-drawer-overlay-closed',
         )}
         onClick={onClose}
       />
       <aside
-        className={cn(
-          'fixed inset-y-0 start-0 z-50 flex w-[min(17.5rem,90vw)] flex-col border-e border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] transition-transform lg:static lg:w-64 lg:translate-x-0 lg:pt-0',
-          open ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full lg:rtl:translate-x-0',
-        )}
+        className={cn('app-sidebar', open ? 'app-sidebar-open' : 'app-sidebar-closed')}
       >
-        <div className="flex h-14 items-center justify-between gap-2 border-b border-sidebar-border px-4">
-          <BaseLink href="/" className="flex min-w-0 items-center gap-2.5" onClick={onClose}>
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+        <div className="app-sidebar-header">
+          <BaseLink href="/" className="app-brand-link" onClick={onClose}>
+            <span className="app-brand-mark">
               <Sparkles className="h-3.5 w-3.5" />
             </span>
             <div className="min-w-0 leading-tight">
@@ -80,10 +77,8 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
           </BaseButton>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-2 py-3">
-          <div className="app-section-label">
-            {t('core')}
-          </div>
+        <nav className="app-sidebar-nav">
+          <div className="app-section-label">{t('core')}</div>
           <div className="space-y-0.5">
             {coreItems.map((item) => {
               const active = item.exact
@@ -95,12 +90,9 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
                   href={item.href}
                   prefetch={process.env.NODE_ENV === 'production'}
                   onClick={onClose}
-                  className={cn(
-                    'app-nav-item',
-                    active && 'app-nav-item-active',
-                  )}
+                  className={cn('app-nav-item', active && 'app-nav-item-active')}
                 >
-                  <item.icon className="h-4 w-4 shrink-0 opacity-70" />
+                  <item.icon className="app-icon" />
                   <span className="truncate">{t(item.key)}</span>
                 </BaseLink>
               )
@@ -108,8 +100,8 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
           </div>
         </nav>
 
-        <details className="border-t border-sidebar-border p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <summary className="flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors duration-200 hover:text-foreground">
+        <details className="app-staff-panel">
+          <summary className="app-staff-summary">
             {t('staff')}
             <ChevronDown className="h-3.5 w-3.5 opacity-70" />
           </summary>
@@ -121,7 +113,7 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
                 onClick={onClose}
                 className={cn(item.muted ? 'app-nav-muted' : 'app-nav-item')}
               >
-                {item.muted ? null : <Lock className="h-4 w-4 opacity-70" />}
+                {item.muted ? null : <Lock className="app-icon" />}
                 {t(item.key)}
               </BaseLink>
             ))}
@@ -129,10 +121,10 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
               <BaseButton
                 type="button"
                 variant="ghost"
-                className="h-auto w-full justify-start gap-2 rounded-xl px-2.5 py-2 text-sm font-medium"
+                className="app-nav-logout"
                 onClick={() => void onLogout()}
               >
-                <LogOut className="h-4 w-4 opacity-70" />
+                <LogOut className="app-icon" />
                 {t('logOut')}
               </BaseButton>
             ) : null}

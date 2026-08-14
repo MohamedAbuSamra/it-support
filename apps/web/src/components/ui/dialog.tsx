@@ -14,7 +14,7 @@ const DialogOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
-    className={cn('fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm', className)}
+    className={cn('app-overlay', className)}
     {...props}
   />
 ))
@@ -28,14 +28,11 @@ const DialogContent = React.forwardRef<
     <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
-      className={cn(
-        'fixed left-1/2 top-1/2 z-50 grid w-[min(32rem,calc(100vw-2rem))] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl border border-border bg-card p-4 shadow-lift sm:p-6',
-        className,
-      )}
+      className={cn('app-dialog', className)}
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-4 top-4 cursor-pointer rounded-xl opacity-70 transition-opacity duration-200 hover:bg-muted hover:opacity-100">
+      <DialogPrimitive.Close className="app-dialog-close">
         <X className="h-4 w-4" />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>

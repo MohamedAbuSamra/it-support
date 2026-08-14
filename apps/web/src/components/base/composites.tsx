@@ -49,8 +49,8 @@ export function BaseEmptyState({
 }) {
   return (
     <div className="app-empty">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      {hint ? <p className="mt-2 text-sm text-muted-foreground">{hint}</p> : null}
+      <h2 className="app-section-title">{title}</h2>
+      {hint ? <p className="mt-2 app-muted">{hint}</p> : null}
       {action ? <div className="mt-6">{action}</div> : null}
     </div>
   )

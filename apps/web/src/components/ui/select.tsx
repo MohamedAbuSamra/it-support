@@ -13,10 +13,7 @@ const SelectTrigger = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <SelectPrimitive.Trigger
     ref={ref}
-    className={cn(
-      'app-control h-10 cursor-pointer items-center justify-between focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed',
-      className,
-    )}
+    className={cn('app-select-trigger', className)}
     {...props}
   >
     {children}
@@ -35,7 +32,7 @@ const SelectContent = React.forwardRef<
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        'relative z-50 min-w-[8rem] overflow-hidden rounded-xl border border-border bg-card text-foreground shadow-lift',
+        'app-popover relative min-w-[8rem]',
         position === 'popper' && 'data-[side=bottom]:translate-y-1',
         className,
       )}
@@ -55,7 +52,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex w-full cursor-pointer select-none items-center rounded-lg py-1.5 pl-8 pr-2 text-sm outline-none transition-colors duration-200 focus:bg-muted data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-muted',
+      'app-select-item',
       className,
     )}
     {...props}
