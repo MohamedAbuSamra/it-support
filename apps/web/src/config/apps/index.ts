@@ -1,1 +1,1 @@
-export { APP_ACCESS_PREFIX, appAccessPath } from './apps'
+export { APP_ACCESS_PREFIX, appAccessPath, appGettingStartedPath } from './apps'

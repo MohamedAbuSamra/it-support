@@ -87,7 +87,7 @@ export function createCatalogService(deps: {
             'gettingStarted',
             { id: article.id, title: article.name, slug: article.slug },
             article.solutionName,
-            `/getting-started/${article.slug}`,
+            `/apps/${article.solutionSlug}/getting-started/${article.slug}`,
           )
         }
       }

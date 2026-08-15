@@ -1,10 +1,16 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { localizedText, type Solution } from '@aumet-help/shared'
-import { BaseButton, BaseImage, BaseLink } from '@/components/base'
+import { BaseButton, BaseCardLink, BaseImage, BaseLink } from '@/components/base'
 import { PublisherAddButton } from '@/views/publisher'
 import { AppDetailActions } from './AppDetailActions'
 
-export async function AppDetailView({ app }: { app: Solution }) {
+export async function AppDetailView({
+  app,
+  topics,
+}: {
+  app: Solution
+  topics: Array<{ id: number; title: string; description: string; href: string }>
+}) {
   const t = await getTranslations()
   const locale = await getLocale()
   const name = localizedText(app.names, locale, app.name)
@@ -33,10 +39,24 @@ export async function AppDetailView({ app }: { app: Solution }) {
           <AppDetailActions app={app} />
         </div>
       </header>
+      <section>
+        <h2 className="app-section-title">{t('nav.gettingStarted')}</h2>
+        {topics.length === 0 ? (
+          <p className="mt-3 app-muted">{t('nav.gettingStartedEmpty')}</p>
+        ) : (
+          <ul className="app-list mt-4">
+            {topics.map((topic) => (
+              <li key={topic.id}>
+                <BaseCardLink href={topic.href}>
+                  <h3 className="font-semibold">{topic.title}</h3>
+                  <p className="mt-1 app-muted">{topic.description}</p>
+                </BaseCardLink>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
       <div className="flex flex-wrap gap-3">
-        <BaseButton asChild>
-          <BaseLink href="/getting-started">{t('nav.gettingStarted')}</BaseLink>
-        </BaseButton>
         <BaseButton asChild variant="outline">
           <BaseLink href="/guides">{t('nav.guides')}</BaseLink>
         </BaseButton>

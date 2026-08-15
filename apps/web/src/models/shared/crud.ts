@@ -2,7 +2,7 @@ import { resourcePath, type EntityId, type Page } from '@aumet-help/shared'
 import { apiRequest } from './http'
 
 export interface ReadableClient<TEntity extends { id: EntityId }> {
-  list(page?: number, limit?: number): Promise<Page<TEntity>>
+  list(page?: number, limit?: number, filters?: { solutionId?: number }): Promise<Page<TEntity>>
   get(id: EntityId): Promise<TEntity>
 }
 
@@ -20,8 +20,10 @@ export function createCrudClient<TEntity extends { id: EntityId }, TWrite>(
   basePath: string,
 ): CrudClient<TEntity, TWrite> {
   return {
-    list(page = 1, limit = 20): Promise<Page<TEntity>> {
-      return apiRequest<Page<TEntity>>(`${basePath}?page=${page}&limit=${limit}`, {
+    list(page = 1, limit = 20, filters?: { solutionId?: number }): Promise<Page<TEntity>> {
+      const params = new URLSearchParams({ page: String(page), limit: String(limit) })
+      if (filters?.solutionId) params.set('solutionId', String(filters.solutionId))
+      return apiRequest<Page<TEntity>>(`${basePath}?${params.toString()}`, {
         fallback: { data: [], meta: { page, limit, total: 0 } },
       })
     },

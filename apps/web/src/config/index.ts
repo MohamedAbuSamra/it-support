@@ -1,6 +1,6 @@
 export type { AccessLevel, AuthRole } from './access'
 export { canAccess } from './access'
-export { APP_ACCESS_PREFIX, appAccessPath } from './apps'
+export { APP_ACCESS_PREFIX, appAccessPath, appGettingStartedPath } from './apps'
 export {
   getAccessForPath,
   matchRoutePattern,

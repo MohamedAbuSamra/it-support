@@ -6,6 +6,7 @@
   "nav": {
     "home": "الرئيسية",
     "gettingStarted": "البداية",
+    "gettingStartedEmpty": "لا توجد مواضيع بداية لهذا التطبيق بعد.",
     "guides": "الأدلة",
     "videos": "الفيديوهات",
     "releaseNotes": "ملاحظات الإصدار",

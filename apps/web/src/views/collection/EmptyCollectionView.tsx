@@ -11,7 +11,15 @@ function addSectionFor(collection: CollectionKey): PublisherAddSection {
   return collection
 }
 
-export function EmptyCollectionView({ collection }: { collection: CollectionKey }) {
+export function EmptyCollectionView({
+  collection,
+  solutionId,
+  appSlug,
+}: {
+  collection: CollectionKey
+  solutionId?: number
+  appSlug?: string
+}) {
   const t = useTranslations()
   const nav = useTranslations('nav')
   const addSection = addSectionFor(collection)
@@ -20,14 +28,14 @@ export function EmptyCollectionView({ collection }: { collection: CollectionKey 
     <div>
       <BasePageHeader
         title={nav(collection)}
-        actions={<PublisherAddButton section={addSection} />}
+        actions={<PublisherAddButton section={addSection} solutionId={solutionId} appSlug={appSlug} />}
       />
       <BaseEmptyState
         title={t('empty.title')}
         hint={t('empty.hint')}
         action={
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <PublisherAddButton section={addSection} />
+            <PublisherAddButton section={addSection} solutionId={solutionId} appSlug={appSlug} />
             <BaseButton asChild variant="outline">
               <BaseLink href="/">{t('empty.goHome')}</BaseLink>
             </BaseButton>

@@ -18,12 +18,13 @@ export const slugSchema = z
   .max(80)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
 
+export const idSchema = z.coerce.number().int().positive()
+
 export const pageQuery = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(maxPageSize).default(defaultPageSize),
+  solutionId: idSchema.optional(),
 })
-
-export const idSchema = z.coerce.number().int().positive()
 
 export const guideStepSchema = z.object({
   id: idSchema.optional(),

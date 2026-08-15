@@ -11,6 +11,7 @@ export interface ResourceListItem {
   title: string
   description: string
   body?: string
+  href?: string
 }
 
 function addSectionFor(collection: CollectionKey): PublisherAddSection {
@@ -22,25 +23,39 @@ export function ResourceListView({
   collection,
   items,
   hrefPrefix,
+  solutionId,
+  appSlug,
 }: {
   collection: CollectionKey
   items: ResourceListItem[]
   hrefPrefix: string
+  solutionId?: number
+  appSlug?: string
 }) {
   const t = useTranslations('nav')
 
-  if (items.length === 0) return <EmptyCollectionView collection={collection} />
+  if (items.length === 0) {
+    return (
+      <EmptyCollectionView collection={collection} solutionId={solutionId} appSlug={appSlug} />
+    )
+  }
 
   return (
     <div>
       <BasePageHeader
         title={t(collection)}
-        actions={<PublisherAddButton section={addSectionFor(collection)} />}
+        actions={
+          <PublisherAddButton
+            section={addSectionFor(collection)}
+            solutionId={solutionId}
+            appSlug={appSlug}
+          />
+        }
       />
       <ul className="app-list">
         {items.map((item) => (
           <li key={item.id}>
-            <BaseCardLink href={`${hrefPrefix}/${item.slug}`}>
+            <BaseCardLink href={item.href ?? `${hrefPrefix}/${item.slug}`}>
               <h2 className="font-semibold">{item.title}</h2>
               <p className="mt-1 app-muted">{item.description}</p>
             </BaseCardLink>

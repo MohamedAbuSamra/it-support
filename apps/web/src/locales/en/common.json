@@ -6,6 +6,7 @@
   "nav": {
     "home": "Home",
     "gettingStarted": "Getting started",
+    "gettingStartedEmpty": "No getting started topics for this app yet.",
     "guides": "Guides",
     "videos": "Videos",
     "releaseNotes": "Release notes",

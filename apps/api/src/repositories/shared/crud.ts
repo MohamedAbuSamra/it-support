@@ -16,6 +16,7 @@ import { withTransaction } from '../../persistence/shared/transaction.js'
 export interface ListQuery {
   page: number
   limit: number
+  solutionId?: number
 }
 
 export const defaultListQuery: ListQuery = { page: 1, limit: defaultPageSize }
@@ -58,6 +59,7 @@ export function createSequelizeCrudRepository<
   ) => Promise<Partial<Attributes<TModel>>>
   beforeRemove?: (id: EntityId, transaction: Transaction) => Promise<void>
   searchFields?: string[]
+  whereFromQuery?: (query: ListQuery) => WhereOptions | undefined
 }): CrudRepository<TEntity, TWrite> {
   async function load(row: TModel | null): Promise<TEntity | undefined> {
     if (!row) return undefined
@@ -67,6 +69,7 @@ export function createSequelizeCrudRepository<
   return {
     async list(query: ListQuery = defaultListQuery): Promise<Page<TEntity>> {
       const { rows, count } = await config.model.findAndCountAll({
+        where: config.whereFromQuery?.(query),
         limit: query.limit,
         offset: (query.page - 1) * query.limit,
         order: config.order,

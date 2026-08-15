@@ -174,7 +174,7 @@ export function GettingStartedFormDialog({
         await gettingStartedController.put(article.id, payload)
         onOpenChange(false)
         if (previousSlug !== payload.slug && pathname.includes(`/getting-started/${previousSlug}`)) {
-          router.push(`/getting-started/${payload.slug}`)
+          router.push(pathname.replace(`/getting-started/${previousSlug}`, `/getting-started/${payload.slug}`))
         }
         router.refresh()
         return

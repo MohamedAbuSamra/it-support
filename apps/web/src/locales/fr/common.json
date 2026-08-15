@@ -6,6 +6,7 @@
   "nav": {
     "home": "Accueil",
     "gettingStarted": "Premiers pas",
+    "gettingStartedEmpty": "Aucun sujet de démarrage pour cette application pour le moment.",
     "guides": "Guides",
     "videos": "Vidéos",
     "releaseNotes": "Notes de version",

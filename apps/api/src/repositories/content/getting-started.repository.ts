@@ -40,6 +40,8 @@ export function createGettingStartedRepository() {
     order: [['name', 'ASC']],
     include: [{ model: Solution, as: 'solution' }],
     searchFields: ['name', 'slug'],
+    whereFromQuery: (query) =>
+      query.solutionId ? { solutionId: query.solutionId } : undefined,
     toEntity: toArticle,
     toList: toArticles,
     toValues: (input) => {

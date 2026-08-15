@@ -1,1 +1,1 @@
-export { appController } from './app.controller'
+export { appController, appGettingStartedController } from './app.controller'

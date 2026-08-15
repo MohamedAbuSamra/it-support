@@ -1,5 +1,7 @@
 import { getLocale } from 'next-intl/server'
-import { localizedText, type GettingStarted } from '@aumet-help/shared'
+import { localizedText } from '@aumet-help/shared'
+import { redirect } from '@/i18n/navigation'
+import { appGettingStartedPath } from '@/config/apps'
 import {
   featuresController,
   gettingStartedController,
@@ -15,7 +17,7 @@ import {
   type CollectionKey,
   type ResourceListItem,
 } from '@/views/collection'
-import { GettingStartedDetailView } from '@/views/getting-started/GettingStartedDetailView'
+import { gettingStartedBlurb } from './getting-started-copy'
 
 function toListItems<T extends { id: number; slug: string; title: string }>(
   items: T[],
@@ -29,12 +31,6 @@ function toListItems<T extends { id: number; slug: string; title: string }>(
     description: description(item),
     body: body?.(item),
   }))
-}
-
-function articleBlurb(item: GettingStarted, locale: string): string {
-  const text = item.blocks.find((block) => block.kind === 'text' || block.kind === 'step')
-  if (!text) return item.solutionName
-  return localizedText(text.body, locale) || localizedText(text.titles, locale) || item.solutionName
 }
 
 const collectionRoutes: Partial<
@@ -90,7 +86,8 @@ export async function CollectionRoute({
     if (slug) {
       const article = page.data.find((item) => item.slug === slug)
       if (!article) return <EmptyCollectionView collection={collection} />
-      return <GettingStartedDetailView article={article} />
+      redirect({ href: appGettingStartedPath(article.solutionSlug, article.slug), locale })
+      return null
     }
     if (page.data.length === 0) return <EmptyCollectionView collection={collection} />
     return (
@@ -100,7 +97,8 @@ export async function CollectionRoute({
           id: item.id,
           slug: item.slug,
           title: localizedText(item.names, locale, item.name),
-          description: articleBlurb(item, locale),
+          description: gettingStartedBlurb(item, locale),
+          href: appGettingStartedPath(item.solutionSlug, item.slug),
         }))}
         hrefPrefix="/getting-started"
       />

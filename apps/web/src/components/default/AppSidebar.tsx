@@ -20,6 +20,7 @@ import {
 import { sessionController } from '@/controllers/auth'
 import { useAuth } from '@/providers/auth'
 import { usePathname, useRouter } from '@/i18n/navigation'
+import { appGettingStartedPath } from '@/config/apps'
 import { cn } from '@/utils/cn'
 import { AdminLoginDialog } from '@/views/auth'
 import { LogoutConfirmDialog } from '@/views/auth'
@@ -84,13 +85,18 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
           <div className="app-section-label">{t('core')}</div>
           <div className="space-y-0.5">
             {coreItems.map((item) => {
+              const appMatch = pathname.match(/^\/apps\/([^/]+)/)
+              const href =
+                item.key === 'gettingStarted' && appMatch?.[1]
+                  ? appGettingStartedPath(appMatch[1])
+                  : item.href
               const active = item.exact
-                ? pathname === item.href
-                : pathname === item.href || pathname.startsWith(`${item.href}/`)
+                ? pathname === href
+                : pathname === href || pathname.startsWith(`${href}/`)
               return (
                 <BaseLink
-                  key={item.href}
-                  href={item.href}
+                  key={item.key}
+                  href={href}
                   prefetch={process.env.NODE_ENV === 'production'}
                   onClick={onClose}
                   className={cn('app-nav-item', active && 'app-nav-item-active')}

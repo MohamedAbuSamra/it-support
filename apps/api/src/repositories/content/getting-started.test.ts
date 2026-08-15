@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyContentBlock } from '@aumet-help/shared'
-import { gettingStartedBody } from '../../validation/schemas/index.js'
+import { gettingStartedBody, pageQuery } from '../../validation/schemas/index.js'
 
 describe('getting started body', () => {
   const base = {
@@ -55,5 +55,10 @@ describe('getting started body', () => {
       blocks: [emptyContentBlock('image')],
     })
     expect(result.success).toBe(false)
+  })
+
+  it('accepts a solutionId list filter', () => {
+    const parsed = pageQuery.parse({ solutionId: '4' })
+    expect(parsed.solutionId).toBe(4)
   })
 })
