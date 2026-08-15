@@ -10,8 +10,6 @@ export interface RouteController {
  * Put specific private/admin rules above public catch-alls.
  */
 export const routeControllers: RouteController[] = [
-  { pattern: '/admin', access: 'admin' },
-  { pattern: '/admin/*', access: 'admin' },
   { pattern: '/', access: 'public' },
   { pattern: '/*', access: 'public' },
 ]

@@ -50,4 +50,4 @@ INSERT INTO users (name, email, role)
 VALUES ('Your Name', 'you@aumet.com', 'admin');
 ```
 
-Add a new timestamped migration; do not edit one that already ran. Catalog stays empty until an admin writes through `/v1` or the Admin UI.
+Add a new timestamped migration; do not edit one that already ran. Catalog stays empty until an admin writes through `/v1` or in-context publisher controls.

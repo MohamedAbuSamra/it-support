@@ -23,9 +23,9 @@ Also: `domain/access/`, `validation/schemas/`.
 
 | Layer | Feature folders |
 | --- | --- |
-| `controllers/` | `admin/`, `apps/`, `auth/`, `collection/`, `home/`, `languages/`, `layout/`, `search/`, `shared/` |
+| `controllers/` | `apps/`, `auth/`, `collection/`, `home/`, `languages/`, `layout/`, `search/`, `shared/` |
 | `models/` | `auth/`, `catalog/`, `languages/`, `uploads/`, `shared/` |
-| `views/` | `admin/`, `apps/`, `auth/`, `collection/`, `getting-started/`, `home/`, `publisher/`, `search/` |
+| `views/` | `apps/`, `auth/`, `collection/`, `getting-started/`, `guides/`, `home/`, `publisher/`, `search/` |
 | `config/` | `access/`, `apps/`, `routes/` |
 | `providers/` | `auth/`, `app/`, `languages/` |
 | `i18n/` | `routing/`, `navigation/`, `request/` |

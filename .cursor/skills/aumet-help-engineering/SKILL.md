@@ -29,7 +29,7 @@ A migrations folder is not a data model. Do not ship JSON arrays for tags/steps/
 10. **N-tier:** controllers → services → repositories (web: controllers → models → views). Views import only `@/components/base`. camelCase in TS/docs; snake_case only in SQL.
 11. **Integer sequence PKs** (`serialId()`). Do not generate string ids for tables. Sessions PK is `token_hash`. Request ids may stay `createId('req')`.
 12. **Every table** has `created_at` / `updated_at` `DEFAULT CURRENT_TIMESTAMP`, nullable `deleted_at`, Sequelize `timestamps` + `paranoid`. Unique values use partial indexes `WHERE deleted_at IS NULL`. Never `force: true`.
-13. **Email-first auth.** Content writers register at `/join` (role `content`). The first admin may register once at `/join/admin` (not linked in the UI). No `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Catalog stays empty until a publisher writes through `/v1` or Admin UI.
+13. **Email-first auth.** Content writers register at `/join` (role `content`). The first admin may register once at `/join/admin` (not linked in the UI). No `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Catalog stays empty until a publisher writes through `/v1` or in-context publisher controls.
 14. **No copied JSX.** Repeated cards, fields, nav items, or locale options are a typed array/object plus `.map()`. Shared wrappers (`BaseField`) — not duplicated `div`s.
 15. **Public catalog pages SSR** so search engines and first paint see titles, summaries, and article bodies. Do not load public lists only in `useEffect`.
 16. **CSS lengths use `rem` only** — never `px` or Tailwind `[Npx]`. Prefer theme scale tokens. UI is mobile-first responsive (phone → desktop), including safe-area and `svh` shell.

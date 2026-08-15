@@ -42,7 +42,7 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
       const input = { name, email, password }
       if (kind === 'admin') await registrationController.postFirstAdmin(input)
       else await registrationController.postContent(input)
-      router.push('/admin')
+      router.push('/')
       router.refresh()
     } catch (caught) {
       const code = caught instanceof ApiError ? caught.code : 'invalid'

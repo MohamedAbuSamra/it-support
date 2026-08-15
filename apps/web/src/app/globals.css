@@ -248,10 +248,6 @@
     @apply w-full justify-center gap-2;
   }
 
-  .app-admin-publish {
-    @apply inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground shadow-soft transition-all duration-200 hover:bg-primary-dark hover:shadow-lift;
-  }
-
   .app-admin-logout {
     @apply h-9 w-full justify-center gap-2 text-muted-foreground hover:text-destructive;
   }

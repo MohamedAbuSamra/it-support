@@ -50,7 +50,6 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
 
   const onLoginSuccess = async () => {
     onClose()
-    router.push('/admin')
     router.refresh()
   }
 
@@ -127,21 +126,15 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
 
             <div className="app-admin-actions">
               {isPublisher ? (
-                <>
-                  <BaseLink href="/admin" onClick={onClose} className="app-admin-publish">
-                    <Lock className="h-4 w-4" aria-hidden />
-                    {t('publish')}
-                  </BaseLink>
-                  <BaseButton
-                    type="button"
-                    variant="ghost"
-                    className="app-admin-logout"
-                    onClick={() => setLogoutOpen(true)}
-                  >
-                    <LogOut className="h-4 w-4" aria-hidden />
-                    {t('logOut')}
-                  </BaseButton>
-                </>
+                <BaseButton
+                  type="button"
+                  variant="ghost"
+                  className="app-admin-logout"
+                  onClick={() => setLogoutOpen(true)}
+                >
+                  <LogOut className="h-4 w-4" aria-hidden />
+                  {t('logOut')}
+                </BaseButton>
               ) : (
                 <BaseButton
                   type="button"

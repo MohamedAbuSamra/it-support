@@ -20,7 +20,6 @@
     "search": "Recherche",
     "loading": "Chargement",
     "admin": "Admin",
-    "publish": "Publier",
     "adminLogin": "Connexion",
     "staff": "Admin",
     "staffSignIn": "Connexion admin",
@@ -161,9 +160,6 @@
     "failed": "Impossible de créer le compte."
   },
   "admin": {
-    "title": "Admin contenu",
-    "subtitle": "Publiez des applications et de la documentation. Cet espace commence vide.",
-    "signedInAs": "Connecté en tant que {name}",
     "categories": "Catégories",
     "solutions": "Applications",
     "modules": "Modules",
@@ -211,10 +207,6 @@
     "version": "Version",
     "summary": "Résumé",
     "loadFailed": "Impossible de charger le catalogue.",
-    "saveFailed": "Enregistrement impossible. Vérifiez les champs et réessayez.",
-    "languages": "Langues",
-    "languagesHint": "Activez ou désactivez une langue dans la barre de navigation publique. Au moins une doit rester active.",
-    "languageOn": "Activée",
-    "languageOff": "Désactivée"
+    "saveFailed": "Enregistrement impossible. Vérifiez les champs et réessayez."
   }
 }

@@ -20,7 +20,7 @@ export function LoginView() {
         <BaseCardContent className="pt-6">
           <LoginForm
             onSuccess={async () => {
-              router.push('/admin')
+              router.push('/')
               router.refresh()
             }}
             footer={
