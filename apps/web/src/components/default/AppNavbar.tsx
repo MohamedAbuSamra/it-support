@@ -13,6 +13,7 @@ import {
 } from '@/components/base'
 import { AppBrand } from '@/components/default/AppBrand'
 import { MobileMenuButton } from '@/components/default/AppSidebar'
+import { ThemeToggle } from '@/components/default/ThemeToggle'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import type { AppLocale } from '@/i18n/routing'
 import { useLanguages } from '@/providers/languages'
@@ -49,21 +50,24 @@ export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
           aria-label={t('searchPlaceholder')}
         />
       </form>
-      {languages.length > 1 ? (
-        <BaseSelect value={locale} onValueChange={onLocaleChange}>
-          <BaseSelectTrigger className="app-locale-trigger" aria-label={t('language')}>
-            <Globe className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-            <BaseSelectValue className="max-sm:sr-only min-w-0 flex-1 truncate text-start" />
-          </BaseSelectTrigger>
-          <BaseSelectContent align="end">
-            {languages.map((item) => (
-              <BaseSelectItem key={item.code} value={item.code}>
-                {item.label}
-              </BaseSelectItem>
-            ))}
-          </BaseSelectContent>
-        </BaseSelect>
-      ) : null}
+      <div className="app-navbar-actions">
+        <ThemeToggle />
+        {languages.length > 1 ? (
+          <BaseSelect value={locale} onValueChange={onLocaleChange}>
+            <BaseSelectTrigger className="app-locale-trigger" aria-label={t('language')}>
+              <Globe className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+              <BaseSelectValue className="max-sm:sr-only min-w-0 flex-1 truncate text-start" />
+            </BaseSelectTrigger>
+            <BaseSelectContent align="end">
+              {languages.map((item) => (
+                <BaseSelectItem key={item.code} value={item.code}>
+                  {item.label}
+                </BaseSelectItem>
+              ))}
+            </BaseSelectContent>
+          </BaseSelect>
+        ) : null}
+      </div>
     </header>
   )
 }

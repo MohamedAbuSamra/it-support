@@ -33,6 +33,8 @@
     "apps": "Applications",
     "searchPlaceholder": "Rechercher dans la documentation",
     "language": "Langue",
+    "themeToLight": "Passer en mode clair",
+    "themeToDark": "Passer en mode sombre",
     "openDocs": "Ouvrir la doc",
     "openAppHelp": "Ouvrir guides et étapes",
     "adminChip": "Accès",

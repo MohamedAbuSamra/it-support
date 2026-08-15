@@ -33,6 +33,8 @@
     "apps": "التطبيقات",
     "searchPlaceholder": "ابحث في مركز الدعم",
     "language": "اللغة",
+    "themeToLight": "التبديل إلى الوضع الفاتح",
+    "themeToDark": "التبديل إلى الوضع الداكن",
     "openDocs": "فتح الوثائق",
     "openAppHelp": "فتح الأدلة والخطوات",
     "adminChip": "دخول",

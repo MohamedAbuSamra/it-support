@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: var(--font-plex), var(--font-plex-arabic), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-plex), var(--font-plex-arabic), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
@@ -47,6 +49,41 @@
     0 0.5rem 1.5rem rgba(4, 188, 166, 0.1);
 }
 
+.dark {
+  --color-background: #12181f;
+  --color-foreground: #e8edf2;
+  --color-card: #1a222c;
+  --color-card-foreground: #e8edf2;
+  --color-muted: #243041;
+  --color-muted-foreground: #9aa7b5;
+  --color-border: #3d4b5c;
+  --color-input: #4a5868;
+  --color-ring: #04bca6;
+  --color-primary: #04bca6;
+  --color-primary-foreground: #ffffff;
+  --color-primary-dark: #2dd4bf;
+  --color-primary-50: #0d3d38;
+  --color-secondary: #243041;
+  --color-secondary-foreground: #e8edf2;
+  --color-accent: #0d3d38;
+  --color-accent-foreground: #5eead4;
+  --color-destructive: #f87171;
+  --color-destructive-foreground: #450a0a;
+  --color-success: #4ade80;
+  --color-warning: #facc15;
+  --color-info: #60a5fa;
+  --color-sidebar: #1a222c;
+  --color-sidebar-border: #3d4b5c;
+  --color-sidebar-active: #0d3d38;
+  --color-sidebar-active-fg: #5eead4;
+  --shadow-soft:
+    0 0.0625rem 0.125rem rgba(0, 0, 0, 0.35),
+    0 0.25rem 0.75rem rgba(0, 0, 0, 0.25);
+  --shadow-lift:
+    0 0.0625rem 0.125rem rgba(0, 0, 0, 0.35),
+    0 0.5rem 1.5rem rgba(4, 188, 166, 0.18);
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -58,6 +95,11 @@
     height: 100%;
     scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -151,6 +193,14 @@
     @apply w-11 px-2 sm:w-40 sm:px-3;
   }
 
+  .app-theme-toggle {
+    @apply shrink-0 text-muted-foreground hover:text-foreground;
+  }
+
+  .app-navbar-actions {
+    @apply flex shrink-0 items-center gap-2;
+  }
+
   /* ——— sidebar / drawer ——— */
   .app-drawer-overlay {
     @apply fixed inset-0 z-40 bg-slate-900/30 transition-opacity lg:hidden;
@@ -221,11 +271,11 @@
   }
 
   .app-admin-card {
-    @apply rounded-2xl border border-sky-200/90 bg-sky-50/80 p-3;
+    @apply rounded-2xl border border-sky-200/90 bg-sky-50/80 p-3 dark:border-sky-800/80 dark:bg-sky-950/50;
   }
 
   .app-admin-card-signed {
-    @apply border-emerald-200/90 bg-emerald-50/70;
+    @apply border-emerald-200/90 bg-emerald-50/70 dark:border-emerald-800/80 dark:bg-emerald-950/50;
   }
 
   .app-admin-card-top {
@@ -273,19 +323,19 @@
   }
 
   .app-spot-chip-sky {
-    @apply border border-sky-200 bg-sky-50 text-sky-800;
+    @apply border border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-200;
   }
 
   .app-spot-chip-emerald {
-    @apply border border-emerald-200 bg-emerald-50 text-emerald-800;
+    @apply border border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200;
   }
 
   .app-spot-chip-violet {
-    @apply border border-violet-200 bg-violet-50 text-violet-800;
+    @apply border border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-800 dark:bg-violet-950/60 dark:text-violet-200;
   }
 
   .app-spot-chip-amber {
-    @apply border border-amber-200 bg-amber-50 text-amber-800;
+    @apply border border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200;
   }
 
   .app-spot-chip-muted {

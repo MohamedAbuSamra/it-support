@@ -23,11 +23,11 @@ Also: `domain/access/`, `validation/schemas/`.
 
 | Layer | Feature folders |
 | --- | --- |
-| `controllers/` | `apps/`, `auth/`, `collection/`, `home/`, `languages/`, `layout/`, `search/`, `settings/`, `shared/` |
-| `models/` | `auth/`, `catalog/`, `languages/`, `uploads/`, `shared/` |
+| `controllers/` | `apps/`, `auth/`, `collection/`, `home/`, `languages/`, `layout/`, `search/`, `settings/`, `shared/`, `theme/` |
+| `models/` | `auth/`, `catalog/`, `languages/`, `theme/`, `uploads/`, `shared/` |
 | `views/` | `apps/`, `auth/`, `collection/`, `getting-started/`, `guides/`, `home/`, `publisher/`, `search/`, `settings/` |
 | `config/` | `access/`, `apps/`, `routes/` |
-| `providers/` | `auth/`, `app/`, `languages/` |
+| `providers/` | `auth/`, `app/`, `languages/`, `theme/` |
 | `i18n/` | `routing/`, `navigation/`, `request/` |
 | `storage/` | `session/`, `local/` |
 | `utils/` | `cn/` |

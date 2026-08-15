@@ -3,9 +3,11 @@ import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import { redirect } from 'next/navigation'
+import Script from 'next/script'
 import { AppProviders } from '@/providers/app'
 import { localeDirection, localeHref, routing, type AppLocale } from '@/i18n/routing'
 import { layoutController } from '@/controllers/layout'
+import { themeController } from '@/controllers/theme'
 
 /** Latin (EN + FR accents) — same family as Arabic for visual rhythm. */
 const plexSans = IBM_Plex_Sans({
@@ -61,13 +63,13 @@ export default async function LocaleLayout({
   const isArabic = locale === 'ar'
 
   return (
-    <html
-      lang={locale}
-      dir={dir}
-      className={`${plexSans.variable} ${plexArabic.variable}`}
-      data-scroll-behavior="smooth"
-    >
-      <body className={isArabic ? 'font-arabic' : 'font-latin'}>
+    <html lang={locale} dir={dir} suppressHydrationWarning data-scroll-behavior="smooth">
+      <body className={`${plexSans.variable} ${plexArabic.variable} ${isArabic ? 'font-arabic' : 'font-latin'}`}>
+        <Script
+          id="aumet-theme"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: themeController.bootScript() }}
+        />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <AppProviders role={role} languages={languages}>
             {children}
