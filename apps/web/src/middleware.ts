@@ -31,5 +31,5 @@ export default async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/', '/(ar|en)/:path*', '/((?!_next|_vercel|v1|health|favicon.ico|icon|.*\\..*).*)'],
+  matcher: ['/', '/(ar|en|fr)/:path*', '/((?!_next|_vercel|v1|health|favicon.ico|icon|.*\\..*).*)'],
 }

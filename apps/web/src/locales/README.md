@@ -1,3 +1,3 @@
 # Locales
 
-`en/common.json` and `ar/common.json` message catalogs.
+`en/common.json`, `ar/common.json`, and `fr/common.json` message catalogs.

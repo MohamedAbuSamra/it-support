@@ -8,6 +8,7 @@ import { ZodError } from 'zod'
 import { registerAuthController } from './controllers/auth.controller.js'
 import { registerCatalogController } from './controllers/catalog.controller.js'
 import { registerHealthController } from './controllers/health.controller.js'
+import { registerLanguageController } from './controllers/language.controller.js'
 import {
   registerCategoryController,
   registerFeatureController,
@@ -53,6 +54,7 @@ export async function createApp(env: ApiEnv) {
 
   await registerAuthController(app)
   await registerCatalogController(app)
+  await registerLanguageController(app)
   await registerSolutionController(app)
   await registerModuleController(app)
   await registerFeatureController(app)

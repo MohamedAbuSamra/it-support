@@ -99,6 +99,14 @@ export function difficultyColumn(): ModelAttributeColumnOptions {
   }
 }
 
+export function requiredBoolean(defaultValue = false): ModelAttributeColumnOptions {
+  return {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue,
+  }
+}
+
 export function slugColumn(): ModelAttributeColumnOptions {
   return {
     type: DataTypes.STRING(80),

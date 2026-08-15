@@ -17,6 +17,7 @@ import type {
 import { createCategoryRepository } from '../repositories/category.repository.js'
 import { createFeatureRepository } from '../repositories/feature.repository.js'
 import { createGuideRepository } from '../repositories/guide.repository.js'
+import { createLanguageRepository } from '../repositories/language.repository.js'
 import { createModuleRepository } from '../repositories/module.repository.js'
 import { createReleaseNoteRepository } from '../repositories/release-note.repository.js'
 import { createSessionRepository } from '../repositories/session.repository.js'
@@ -26,6 +27,7 @@ import { createVideoRepository } from '../repositories/video.repository.js'
 import { createAuthService } from './auth.service.js'
 import { createCatalogService } from './catalog.service.js'
 import { createCrudService } from './crud.service.js'
+import { createLanguageService } from './language.service.js'
 
 export function createServices() {
   const users = createUserRepository()
@@ -37,6 +39,7 @@ export function createServices() {
   const guides = createGuideRepository()
   const releaseNotes = createReleaseNoteRepository()
   const categories = createCategoryRepository()
+  const languages = createLanguageRepository()
 
   return {
     auth: createAuthService({ users, sessions }),
@@ -49,6 +52,7 @@ export function createServices() {
       releaseNotes,
       categories,
     }),
+    languages: createLanguageService(languages),
     solutions: createCrudService<Solution, SolutionWrite>(solutions, {
       resourceName: 'Solution',
     }),

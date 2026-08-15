@@ -3,6 +3,7 @@
 import { Globe, Search } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, type FormEvent } from 'react'
+import type { Language } from '@aumet-help/shared'
 import {
   BaseInput,
   BaseSelect,
@@ -13,9 +14,15 @@ import {
 } from '@/components/base'
 import { MobileMenuButton } from '@/components/default/AppSidebar'
 import { usePathname, useRouter } from '@/i18n/navigation'
-import { localeLabels, routing, type AppLocale } from '@/i18n/routing'
+import type { AppLocale } from '@/i18n/routing'
 
-export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
+export function AppNavbar({
+  onMenuClick,
+  languages,
+}: {
+  onMenuClick: () => void
+  languages: Language[]
+}) {
   const t = useTranslations('nav')
   const locale = useLocale() as AppLocale
   const pathname = usePathname()
@@ -45,19 +52,21 @@ export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
           aria-label={t('searchPlaceholder')}
         />
       </form>
-      <BaseSelect value={locale} onValueChange={onLocaleChange}>
-        <BaseSelectTrigger className="app-locale-trigger" aria-label={t('language')}>
-          <Globe className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-          <BaseSelectValue className="max-sm:sr-only min-w-0 flex-1 truncate text-start" />
-        </BaseSelectTrigger>
-        <BaseSelectContent align="end">
-          {routing.locales.map((value) => (
-            <BaseSelectItem key={value} value={value}>
-              {localeLabels[value]}
-            </BaseSelectItem>
-          ))}
-        </BaseSelectContent>
-      </BaseSelect>
+      {languages.length > 1 ? (
+        <BaseSelect value={locale} onValueChange={onLocaleChange}>
+          <BaseSelectTrigger className="app-locale-trigger" aria-label={t('language')}>
+            <Globe className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+            <BaseSelectValue className="max-sm:sr-only min-w-0 flex-1 truncate text-start" />
+          </BaseSelectTrigger>
+          <BaseSelectContent align="end">
+            {languages.map((item) => (
+              <BaseSelectItem key={item.code} value={item.code}>
+                {item.label}
+              </BaseSelectItem>
+            ))}
+          </BaseSelectContent>
+        </BaseSelect>
+      ) : null}
     </header>
   )
 }

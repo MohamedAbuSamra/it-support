@@ -20,6 +20,7 @@ export const apiPaths = {
   videos: '/v1/videos',
   releaseNotes: '/v1/release-notes',
   categories: '/v1/categories',
+  languages: '/v1/languages',
 } as const
 
 export type EntityId = number
@@ -143,6 +144,21 @@ export interface Category {
   name: string
   slug: string
   description: string
+}
+
+export type LocaleDirection = 'ltr' | 'rtl'
+
+export interface Language {
+  id: EntityId
+  code: string
+  label: string
+  direction: LocaleDirection
+  enabled: boolean
+  sortOrder: number
+}
+
+export type LanguageEnabledWrite = {
+  enabled: boolean
 }
 
 export interface SearchResult {

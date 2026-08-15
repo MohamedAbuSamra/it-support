@@ -1,7 +1,7 @@
 import { IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { AppProviders } from '@/providers/AppProviders'
 import { localeDirection, routing, type AppLocale } from '@/i18n/routing'
 import { layoutController } from '@/controllers/layout.controller'
@@ -41,7 +41,13 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as AppLocale)) notFound()
 
   setRequestLocale(locale)
-  const [messages, { role }] = await Promise.all([getMessages(), layoutController()])
+  const [messages, { role, languages }] = await Promise.all([getMessages(), layoutController()])
+
+  if (!languages.some((item) => item.code === locale)) {
+    const fallback = languages[0]?.code ?? routing.defaultLocale
+    redirect(`/${fallback}`)
+  }
+
   const dir = localeDirection[locale as AppLocale]
 
   return (
@@ -53,7 +59,9 @@ export default async function LocaleLayout({
     >
       <body className={locale === 'ar' ? 'font-arabic' : undefined}>
         <NextIntlClientProvider messages={messages}>
-          <AppProviders role={role}>{children}</AppProviders>
+          <AppProviders role={role} languages={languages}>
+            {children}
+          </AppProviders>
         </NextIntlClientProvider>
       </body>
     </html>

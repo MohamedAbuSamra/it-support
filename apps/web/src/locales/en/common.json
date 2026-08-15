@@ -102,6 +102,10 @@
     "addFeature": "Add feature",
     "module": "Module",
     "loadFailed": "Could not load catalog.",
-    "saveFailed": "Could not save. Check the fields and try again."
+    "saveFailed": "Could not save. Check the fields and try again.",
+    "languages": "Languages",
+    "languagesHint": "Turn a language on or off for the public navbar. At least one must stay on.",
+    "languageOn": "On",
+    "languageOff": "Off"
   }
 }

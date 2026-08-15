@@ -2,6 +2,7 @@ import type { Sequelize } from 'sequelize'
 import { Category, initCategory } from './category.model.js'
 import { Feature, initFeature } from './feature.model.js'
 import { Guide, initGuide } from './guide.model.js'
+import { Language, initLanguage } from './language.model.js'
 import { CatalogModule, initCatalogModule } from './module.model.js'
 import { ReleaseNote, initReleaseNote } from './release-note.model.js'
 import {
@@ -24,6 +25,7 @@ import { Video, initVideo } from './video.model.js'
 export function initModels(sequelize: Sequelize): void {
   initUser(sequelize)
   initSession(sequelize)
+  initLanguage(sequelize)
   initCategory(sequelize)
   initSolution(sequelize)
   initCatalogModule(sequelize)
@@ -82,6 +84,7 @@ export {
   Feature,
   FeatureOutcome,
   Guide,
+  Language,
   ReleaseHighlight,
   ReleaseNote,
   Session,
