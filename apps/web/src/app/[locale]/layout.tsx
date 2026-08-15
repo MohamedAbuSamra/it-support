@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
@@ -23,6 +24,13 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
+}
+
+export const metadata: Metadata = {
+  icons: {
+    icon: '/aumet-logo.png',
+    apple: '/aumet-logo.png',
+  },
 }
 
 export const viewport = {

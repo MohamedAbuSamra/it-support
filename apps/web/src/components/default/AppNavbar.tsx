@@ -11,6 +11,7 @@ import {
   BaseSelectTrigger,
   BaseSelectValue,
 } from '@/components/base'
+import { AppBrand } from '@/components/default/AppBrand'
 import { MobileMenuButton } from '@/components/default/AppSidebar'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import type { AppLocale } from '@/i18n/routing'
@@ -37,6 +38,7 @@ export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
   return (
     <header className="app-navbar">
       <MobileMenuButton onClick={onMenuClick} />
+      <AppBrand compact className="app-navbar-brand" />
       <form onSubmit={onSubmit} className="app-search-form">
         <Search className="app-search-icon" aria-hidden />
         <BaseInput

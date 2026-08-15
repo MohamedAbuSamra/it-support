@@ -8,7 +8,6 @@ import {
   LogOut,
   Newspaper,
   Rocket,
-  Sparkles,
   X,
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -22,6 +21,7 @@ import { useAuth } from '@/providers/auth'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { appGettingStartedPath } from '@/config/apps'
 import { cn } from '@/utils/cn'
+import { AppBrand } from '@/components/default/AppBrand'
 import { AdminLoginDialog } from '@/views/auth'
 import { LogoutConfirmDialog } from '@/views/auth'
 
@@ -67,15 +67,7 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
         className={cn('app-sidebar', open ? 'app-sidebar-open' : 'app-sidebar-closed')}
       >
         <div className="app-sidebar-header">
-          <BaseLink href="/" className="app-brand-link" onClick={onClose}>
-            <span className="app-brand-mark">
-              <Sparkles className="h-3.5 w-3.5" />
-            </span>
-            <div className="min-w-0 leading-tight">
-              <div className="truncate text-sm font-semibold tracking-tight">{t('home')}</div>
-              <div className="truncate text-xs text-muted-foreground">{t('apps')}</div>
-            </div>
-          </BaseLink>
+          <AppBrand onClick={onClose} />
           <BaseButton variant="ghost" size="icon" className="h-8 w-8 shrink-0 lg:hidden" onClick={onClose}>
             <X className="h-4 w-4" />
           </BaseButton>

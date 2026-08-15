@@ -4,6 +4,8 @@
     "description": "Organization help center for product documentation."
   },
   "nav": {
+    "brandName": "Aumet Help",
+    "brandTagline": "Help center",
     "home": "Home",
     "gettingStarted": "Getting started",
     "gettingStartedEmpty": "No getting started topics for this app yet.",

@@ -4,6 +4,8 @@
     "description": "Centre d'aide de l'organisation pour la documentation produit."
   },
   "nav": {
+    "brandName": "Aumet Help",
+    "brandTagline": "Centre d'aide",
     "home": "Accueil",
     "gettingStarted": "Premiers pas",
     "gettingStartedEmpty": "Aucun sujet de démarrage pour cette application pour le moment.",
