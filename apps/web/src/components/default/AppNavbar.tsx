@@ -3,7 +3,6 @@
 import { Globe, Search } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, type FormEvent } from 'react'
-import type { Language } from '@aumet-help/shared'
 import {
   BaseInput,
   BaseSelect,
@@ -15,18 +14,14 @@ import {
 import { MobileMenuButton } from '@/components/default/AppSidebar'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import type { AppLocale } from '@/i18n/routing'
+import { useLanguages } from '@/providers/languages'
 
-export function AppNavbar({
-  onMenuClick,
-  languages,
-}: {
-  onMenuClick: () => void
-  languages: Language[]
-}) {
+export function AppNavbar({ onMenuClick }: { onMenuClick: () => void }) {
   const t = useTranslations('nav')
   const locale = useLocale() as AppLocale
   const pathname = usePathname()
   const router = useRouter()
+  const { languages } = useLanguages()
   const [query, setQuery] = useState('')
 
   const onSubmit = (event: FormEvent) => {

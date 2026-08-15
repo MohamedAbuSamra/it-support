@@ -9,7 +9,6 @@ import {
   localeTextMapFromWrite,
   parseLocaleTextMap,
   primaryLocaleCode,
-  type Language,
   type LocaleTextMap,
   type Solution,
 } from '@aumet-help/shared'
@@ -25,9 +24,9 @@ import {
   BaseLocaleTextFields,
 } from '@/components/base'
 import { APP_ACCESS_PREFIX } from '@/config/apps'
-import { languagesController } from '@/controllers/languages'
 import { categoriesController, solutionsController } from '@/controllers/shared'
 import { ApiError } from '@/models/shared'
+import { useLanguages } from '@/providers/languages'
 import { ImageUploadField } from '@/views/publisher/MediaField'
 
 function slugify(value: string): string {
@@ -56,9 +55,9 @@ export function AppFormDialog({
   const t = useTranslations('admin')
   const router = useRouter()
   const pathname = usePathname()
+  const { languages } = useLanguages()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [languages, setLanguages] = useState<Language[]>([])
   const [names, setNames] = useState<LocaleTextMap>({})
   const [slug, setSlug] = useState('')
   const [slugTouched, setSlugTouched] = useState(false)
@@ -69,29 +68,18 @@ export function AppFormDialog({
     setError('')
     setLoading(false)
     setSlugTouched(mode === 'edit')
-    void (async () => {
-      try {
-        const enabled = await languagesController.listEnabled()
-        setLanguages(enabled)
-        if (mode === 'edit' && app) {
-          setNames(
-            localeTextMapForLanguages(
-              enabled,
-              localeTextMapFromWrite(app.names, app.name),
-            ),
-          )
-          setSlug(app.slug)
-          setLogoUrl(app.logoUrl)
-          return
-        }
-        setNames(localeTextMapForLanguages(enabled))
-        setSlug('')
-        setLogoUrl('')
-      } catch (caught) {
-        setError(caught instanceof ApiError ? caught.message : t('loadFailed'))
-      }
-    })()
-  }, [open, mode, app, t])
+    if (mode === 'edit' && app) {
+      setNames(
+        localeTextMapForLanguages(languages, localeTextMapFromWrite(app.names, app.name)),
+      )
+      setSlug(app.slug)
+      setLogoUrl(app.logoUrl)
+      return
+    }
+    setNames(localeTextMapForLanguages(languages))
+    setSlug('')
+    setLogoUrl('')
+  }, [open, mode, app, languages])
 
   const primaryCode = primaryLocaleCode(languages)
 

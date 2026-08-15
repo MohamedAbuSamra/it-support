@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import type { Language } from '@aumet-help/shared'
 import { languagesController } from '@/controllers/languages'
 import { ApiError } from '@/models/shared'
+import { useLanguages } from '@/providers/languages'
 import {
   BaseBadge,
   BaseButton,
@@ -28,6 +29,7 @@ function chipClassForCode(code: string): string {
 
 export function AdminLanguagesPanel() {
   const t = useTranslations('admin')
+  const { setEnabledLanguages } = useLanguages()
   const [languages, setLanguages] = useState<Language[]>([])
   const [error, setError] = useState<string | null>(null)
   const [savingId, setSavingId] = useState<number | null>(null)
@@ -51,9 +53,9 @@ export function AdminLanguagesPanel() {
       const updated = await languagesController.setEnabled(language.id, {
         enabled: !language.enabled,
       })
-      setLanguages((current) =>
-        current.map((item) => (item.id === updated.id ? updated : item)),
-      )
+      const next = languages.map((item) => (item.id === updated.id ? updated : item))
+      setLanguages(next)
+      setEnabledLanguages(languagesController.enabledForUi(next))
     } catch (caught) {
       setError(caught instanceof ApiError ? caught.message : t('saveFailed'))
     } finally {

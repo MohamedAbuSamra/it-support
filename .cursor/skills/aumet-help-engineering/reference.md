@@ -27,8 +27,9 @@ Also: `domain/access/`, `validation/schemas/`.
 | `models/` | `auth/`, `catalog/`, `languages/`, `uploads/`, `shared/` |
 | `views/` | `admin/`, `apps/`, `auth/`, `collection/`, `home/`, `publisher/`, `search/` |
 | `config/` | `access/`, `apps/`, `routes/` |
-| `providers/` | `auth/`, `app/` |
+| `providers/` | `auth/`, `app/`, `languages/` |
 | `i18n/` | `routing/`, `navigation/`, `request/` |
+| `storage/` | `session/`, `local/` |
 | `utils/` | `cn/` |
 
 **Imports:** cross-feature → barrel (`@/views/publisher`, `../repositories/catalog`). Same folder → relative `./`. Framework entry files that must stay at a fixed path (`middleware.ts`, `app.ts`, `index.ts`) stay at the root.

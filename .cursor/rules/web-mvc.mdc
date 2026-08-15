@@ -1,6 +1,6 @@
 ---
 description: Web MVC — app, controllers, views, models
-globs: apps/web/src/{app,controllers,views,models}/**
+globs: apps/web/src/{app,controllers,views,models,storage}/**
 alwaysApply: false
 ---
 
@@ -8,4 +8,5 @@ alwaysApply: false
 
 - `app/` → thin routes. Controllers load models and pick views.
 - Models talk to `/v1` only. Views are presentational + rem + responsive.
-- Read the `AGENTS.md` in the folder you touch (`controllers`, `views`, `models`, `app`).
+- Browser `sessionStorage` / `localStorage` go through the `storage/` layer (`sessionStore`, `localStore`). Features do not touch `window` storage.
+- Read the `AGENTS.md` in the folder you touch (`controllers`, `views`, `models`, `storage`, `app`).

@@ -27,6 +27,7 @@ N-tier TypeScript help center: Fastify + Sequelize/PostgreSQL + Next.js (EN/AR).
 - Views: typed arrays + `.map()` — no copied JSX. Import only `@/components/base`.
 - Schema: migrations own it. SERIAL ids. `created_at`/`updated_at` DB defaults. Soft-delete `deleted_at`. No JSON blobs for tags/steps/outcomes. **Translatable copy** is JSONB `{ en, ar, fr }` (`LocaleTextMap`) — reuse shared parse/display helpers + `BaseLocaleTextFields`; do not add a child table per language. Paginate lists `{ data, meta }`.
 - **Feature folders:** keep n-tier layers, but nest by domain inside each layer (`controllers/auth/`, `repositories/catalog/`, `views/publisher/`, …) with a barrel `index.ts`. Do not add flat files at a layer root when a feature group exists. Cross-feature imports use the barrel; siblings use `./`. Same layout on new Aumet-style projects. Details: skill `reference.md` → Feature folders.
+- **Web storage:** `apps/web/src/storage/` (`sessionStore` / `localStore`). Features cache via that layer — do not call `sessionStorage` / `localStorage` in a feature folder.
 
 ## UI non-negotiables
 
