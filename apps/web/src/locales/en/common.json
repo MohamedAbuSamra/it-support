@@ -18,6 +18,7 @@
     "modules": "Modules",
     "features": "Features",
     "search": "Search",
+    "loading": "Loading",
     "admin": "Admin",
     "publish": "Publish",
     "adminLogin": "Sign in",

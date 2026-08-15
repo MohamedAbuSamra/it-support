@@ -1,6 +1,7 @@
 'use client'
 
 import { Loader2 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { cn } from '@/utils/cn'
 import { Link } from '@/i18n/navigation'
 import { Label } from '@/components/ui/label'
@@ -73,23 +74,13 @@ export function BaseSpinner({ className }: { className?: string }) {
   return <Loader2 className={cn('h-4 w-4 animate-spin text-primary', className)} aria-hidden />
 }
 
-const pendingBars = [
-  'h-8 w-48',
-  'h-4 w-full max-w-lg',
-  'h-4 w-2/3 max-w-md',
-  'h-24 w-full max-w-3xl',
-] as const
-
 export function BasePending({ className }: { className?: string }) {
+  const t = useTranslations('nav')
+
   return (
-    <div className={cn('space-y-4', className)} aria-busy="true" role="status">
-      <BaseSpinner className="h-5 w-5" />
-      <span className="sr-only">Loading</span>
-      <div className="animate-pulse space-y-4">
-        {pendingBars.map((bar) => (
-          <div key={bar} className={cn('rounded-lg bg-muted', bar)} />
-        ))}
-      </div>
+    <div className={cn('app-pending', className)} aria-busy="true" aria-live="polite" role="status">
+      <BaseSpinner className="app-pending-spinner" />
+      <p className="app-pending-label">{t('loading')}</p>
     </div>
   )
 }

@@ -119,6 +119,18 @@
     @apply mx-auto flex w-full max-w-6xl flex-1 flex-col;
   }
 
+  .app-pending {
+    @apply flex flex-1 flex-col items-center justify-center gap-4 py-16;
+  }
+
+  .app-pending-spinner {
+    @apply h-10 w-10 text-primary;
+  }
+
+  .app-pending-label {
+    @apply text-sm font-medium text-foreground;
+  }
+
   .app-navbar {
     @apply sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-card/90 px-3 backdrop-blur sm:h-16 sm:gap-3 sm:px-4 md:px-6;
   }
