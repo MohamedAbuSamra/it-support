@@ -4,7 +4,7 @@ import { Trash2 } from 'lucide-react'
 import { useRouter } from '@/i18n/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, type MouseEvent } from 'react'
-import { localizedSolutionName } from '@aumet-help/shared'
+import { localizedText } from '@aumet-help/shared'
 import {
   BaseButton,
   BaseDialog,
@@ -30,7 +30,7 @@ export function DeleteAppButton({
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const displayName = localizedSolutionName(app.names, locale, app.name)
+  const displayName = localizedText(app.names, locale, app.name)
 
   if (!isPublisher) return null
 

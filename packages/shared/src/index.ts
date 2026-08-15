@@ -62,7 +62,7 @@ export interface Page<T> {
 export interface Solution {
   id: EntityId
   name: string
-  names: Record<string, string>
+  names: LocaleTextMap
   slug: string
   shortName: string
   tagline: string
@@ -73,30 +73,53 @@ export interface Solution {
   category: string
 }
 
-/** Locale code → translated string, e.g. `{ en: "Pulse", ar: "نبض", fr: "Pulse" }`. */
-export function parseLocaleNameMap(value: unknown): Record<string, string> {
+/** Locale code → copy, e.g. `{ en: "Pulse", ar: "نبض", fr: "Pulse" }`. Reuse for any translatable column. */
+export type LocaleTextMap = Record<string, string>
+
+const localeCodePattern = /^[a-z]{2}(?:-[a-z]{2})?$/
+
+export function parseLocaleTextMap(value: unknown): LocaleTextMap {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
-  const next: Record<string, string> = {}
-  for (const [code, name] of Object.entries(value as Record<string, unknown>)) {
-    if (typeof name !== 'string') continue
-    const trimmed = name.trim()
+  const next: LocaleTextMap = {}
+  for (const [code, text] of Object.entries(value as Record<string, unknown>)) {
+    if (!localeCodePattern.test(code) || typeof text !== 'string') continue
+    const trimmed = text.trim()
     if (!trimmed) continue
     next[code] = trimmed
   }
   return next
 }
 
-export function canonicalSolutionName(names: Record<string, string>, fallback = ''): string {
-  return names.en?.trim() || Object.values(names).find(Boolean) || fallback
+export function localeTextMapFromWrite(value: unknown, fallback = '', fallbackLocale = 'en'): LocaleTextMap {
+  const map = parseLocaleTextMap(value)
+  if (Object.keys(map).length === 0 && fallback.trim()) {
+    return { [fallbackLocale]: fallback.trim() }
+  }
+  return map
 }
 
-export function localizedSolutionName(
-  names: Record<string, string> | undefined,
-  locale: string,
-  fallback = '',
-): string {
-  const map = names ?? {}
-  return map[locale]?.trim() || canonicalSolutionName(map, fallback)
+export function localeTextMapForLanguages(
+  languages: Array<{ code: string }>,
+  existing?: LocaleTextMap,
+): LocaleTextMap {
+  return Object.fromEntries(languages.map((item) => [item.code, existing?.[item.code] ?? '']))
+}
+
+export function primaryLocaleCode(languages: Array<{ code: string }>): string {
+  return languages.find((item) => item.code === 'en')?.code ?? languages[0]?.code ?? 'en'
+}
+
+export function canonicalLocaleText(map: LocaleTextMap, fallback = ''): string {
+  return map.en?.trim() || Object.values(map).find(Boolean) || fallback
+}
+
+export function hasLocaleText(map: LocaleTextMap): boolean {
+  return Object.values(map).some((text) => text.trim())
+}
+
+export function localizedText(map: LocaleTextMap | undefined, locale: string, fallback = ''): string {
+  const names = map ?? {}
+  return names[locale]?.trim() || canonicalLocaleText(names, fallback)
 }
 
 export interface Module {

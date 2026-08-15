@@ -2,5 +2,6 @@
 
 - New table → new migration with `up`/`down`. Never rewrite applied migrations.
 - Clone column helpers every call. SERIAL ids. Timestamps + `deleted_at`.
-- Child tables for tags/steps/outcomes/highlights — no JSON blobs.
+- Child tables for tags/steps/outcomes/highlights — no JSON arrays.
+- Translatable copy: JSONB locale map `{ en, ar, fr }` on the column. Reuse `LocaleTextMap` helpers. Do not add `*_translations` child tables.
 - Shared helpers in `shared/` (columns, postgres-url, transaction). Models grouped under `models/<domain>/`.

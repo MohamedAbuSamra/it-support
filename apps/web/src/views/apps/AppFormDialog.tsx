@@ -4,9 +4,13 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import {
-  canonicalSolutionName,
-  parseLocaleNameMap,
+  canonicalLocaleText,
+  localeTextMapForLanguages,
+  localeTextMapFromWrite,
+  parseLocaleTextMap,
+  primaryLocaleCode,
   type Language,
+  type LocaleTextMap,
   type Solution,
 } from '@aumet-help/shared'
 import {
@@ -18,6 +22,7 @@ import {
   BaseDialogTitle,
   BaseField,
   BaseInput,
+  BaseLocaleTextFields,
 } from '@/components/base'
 import { APP_ACCESS_PREFIX } from '@/config/apps'
 import { languagesController } from '@/controllers/languages'
@@ -34,10 +39,6 @@ function slugify(value: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 80)
-}
-
-function defaultLanguageCode(languages: Language[]): string {
-  return languages.find((item) => item.code === 'en')?.code ?? languages[0]?.code ?? 'en'
 }
 
 export function AppFormDialog({
@@ -58,7 +59,7 @@ export function AppFormDialog({
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [languages, setLanguages] = useState<Language[]>([])
-  const [names, setNames] = useState<Record<string, string>>({})
+  const [names, setNames] = useState<LocaleTextMap>({})
   const [slug, setSlug] = useState('')
   const [slugTouched, setSlugTouched] = useState(false)
   const [logoUrl, setLogoUrl] = useState('')
@@ -73,16 +74,17 @@ export function AppFormDialog({
         const enabled = await languagesController.listEnabled()
         setLanguages(enabled)
         if (mode === 'edit' && app) {
-          const existing = parseLocaleNameMap(app.names)
-          if (!existing.en && app.name) existing.en = app.name
           setNames(
-            Object.fromEntries(enabled.map((item) => [item.code, existing[item.code] ?? ''])),
+            localeTextMapForLanguages(
+              enabled,
+              localeTextMapFromWrite(app.names, app.name),
+            ),
           )
           setSlug(app.slug)
           setLogoUrl(app.logoUrl)
           return
         }
-        setNames(Object.fromEntries(enabled.map((item) => [item.code, ''])))
+        setNames(localeTextMapForLanguages(enabled))
         setSlug('')
         setLogoUrl('')
       } catch (caught) {
@@ -91,20 +93,15 @@ export function AppFormDialog({
     })()
   }, [open, mode, app, t])
 
-  const primaryCode = defaultLanguageCode(languages)
-
-  const onPrimaryNameChange = (value: string) => {
-    setNames((current) => ({ ...current, [primaryCode]: value }))
-    if (!slugTouched) setSlug(slugify(value))
-  }
+  const primaryCode = primaryLocaleCode(languages)
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setError('')
     setLoading(true)
     try {
-      const nextNames = parseLocaleNameMap(names)
-      const appName = canonicalSolutionName(nextNames)
+      const nextNames = parseLocaleTextMap(names)
+      const appName = canonicalLocaleText(nextNames)
       if (!appName) {
         setError(tNav('appNameRequired'))
         setLoading(false)
@@ -192,35 +189,20 @@ export function AppFormDialog({
         </BaseDialogHeader>
 
         <form className="mt-4 space-y-3" onSubmit={(event) => void onSubmit(event)}>
-          {languages.map((language) => {
-            const fieldId = `app-form-name-${language.code}`
-            const isPrimary = language.code === primaryCode
-            return (
-              <BaseField
-                key={language.id}
-                htmlFor={fieldId}
-                label={tNav('appNameInLanguage', { language: language.label })}
-              >
-                <BaseInput
-                  id={fieldId}
-                  name={`names.${language.code}`}
-                  value={names[language.code] ?? ''}
-                  dir={language.direction}
-                  required={isPrimary}
-                  onChange={(event) => {
-                    if (isPrimary) onPrimaryNameChange(event.target.value)
-                    else {
-                      setNames((current) => ({
-                        ...current,
-                        [language.code]: event.target.value,
-                      }))
-                    }
-                  }}
-                />
-              </BaseField>
-            )
-          })}
-          <p className="app-muted">{tNav('appNamesHint')}</p>
+          <BaseLocaleTextFields
+            name="names"
+            languages={languages}
+            value={names}
+            onChange={setNames}
+            primaryCode={primaryCode}
+            onPrimaryChange={(value) => {
+              if (!slugTouched) setSlug(slugify(value))
+            }}
+            labelForLanguage={(language) =>
+              tNav('appNameInLanguage', { language: language.label })
+            }
+            hint={tNav('appNamesHint')}
+          />
           <BaseField htmlFor="app-form-slug" label={t('accessSlug')}>
             <div className="flex overflow-hidden rounded-xl border border-input bg-card shadow-sm focus-within:ring-2 focus-within:ring-ring">
               <span className="inline-flex shrink-0 items-center border-e border-input bg-muted px-3 text-sm text-muted-foreground">

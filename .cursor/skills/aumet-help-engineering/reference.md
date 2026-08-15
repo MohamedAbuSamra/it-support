@@ -117,7 +117,7 @@ Health: `GET /health` → `{ ok: true, database: "up" }`. Postgres only. Set `DA
 
 ## Views
 
-Repeated markup is data. Put fields, sections, nav links, and locales in a typed array or `Record`, then `.map()`. Use `BaseField` for label+control. Do not hand-write three admin cards or three login inputs.
+Repeated markup is data. Put fields, sections, nav links, and locales in a typed array or `Record`, then `.map()`. Use `BaseField` for label+control. Localized strings use `BaseLocaleTextFields` (one field per enabled language) — do not copy per-language inputs in each form. Do not hand-write three admin cards or three login inputs.
 
 CSS lengths are **rem only** (never `px` / `[Npx]`). Prefer Tailwind scale tokens. UI is mobile-first responsive. **RTL:** always `start`/`end` (`ps`/`pe`, `text-start`) — never `left`/`right`/`pl`/`pr` for layout (see `.cursor/rules/web-rtl.mdc`). Each layer folder has `AGENTS.md` — read it before editing.
 
@@ -125,6 +125,7 @@ CSS lengths are **rem only** (never `px` / `[Npx]`). Prefer Tailwind scale token
 
 - SQLite / `DATABASE_PATH` / `help.sqlite` after the app is on Postgres
 - JSON/TEXT arrays for tags, steps, outcomes, highlights
+- Child tables for `{ en, ar, fr }` copy — store a JSONB locale map on the column and reuse `LocaleTextMap`
 - `createId()` string PKs on tables
 - Shared column helper objects (Sequelize copied `primaryKey` onto the next table; `sessions` got `id` instead of `token_hash`)
 - Editing a migration that already ran on Neon

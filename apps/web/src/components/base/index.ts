@@ -53,3 +53,4 @@ export {
   BaseAuthStage,
   BasePanelRow,
 } from '@/components/base/composites'
+export { BaseLocaleTextFields } from '@/components/base/LocaleTextFields'

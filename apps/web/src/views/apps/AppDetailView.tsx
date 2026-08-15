@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server'
-import { localizedSolutionName, type Solution } from '@aumet-help/shared'
+import { localizedText, type Solution } from '@aumet-help/shared'
 import { BaseButton, BaseLink } from '@/components/base'
 import { PublisherAddButton } from '@/views/publisher'
 import { AppDetailActions } from './AppDetailActions'
@@ -9,7 +9,7 @@ export async function AppDetailView({ app }: { app: Solution }) {
   const t = await getTranslations()
   const locale = await getLocale()
   const logoSrc = app.logoUrl ? resolveMediaSrc(app.logoUrl) : ''
-  const name = localizedSolutionName(app.names, locale, app.name)
+  const name = localizedText(app.names, locale, app.name)
 
   return (
     <div className="app-stack">

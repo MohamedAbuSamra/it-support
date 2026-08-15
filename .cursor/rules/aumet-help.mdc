@@ -8,7 +8,7 @@ alwaysApply: true
 N-tier TypeScript help center (Fastify + Sequelize/PostgreSQL + Next.js). **Canonical text for all agents:** root [`AGENTS.md`](../../AGENTS.md). Apply `aumet-help-engineering`. Read the `AGENTS.md` in the folder you edit.
 
 - **Feature folders:** nest by domain inside each n-tier layer (`auth/`, `catalog/`, `uploads/`, …) with a barrel `index.ts` — never dump new modules flat at the layer root. See skill `reference.md`.
-- Migrations own schema. Never edit an applied migration. Never JSON/TEXT arrays for tags, steps, outcomes, or highlights.
+- Migrations own schema. Never edit an applied migration. Never JSON/TEXT arrays for tags, steps, outcomes, or highlights. Translatable copy is JSONB `{ en, ar, fr }` (`LocaleTextMap` in `@aumet-help/shared`) — reuse helpers + `BaseLocaleTextFields`; not a child table per language.
 - Table `id` is SERIAL. `created_at`/`updated_at` DB defaults. Soft-delete with `deleted_at` (paranoid). Live unique indexes.
 - `solutions.categoryId` is an FK. Content `solutionId` comes from the parent module.
 - Share column defs between models and migrations (clone each call). Paginate lists `{ data, meta }`.

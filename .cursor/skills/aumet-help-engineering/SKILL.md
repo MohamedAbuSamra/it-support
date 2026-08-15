@@ -13,12 +13,12 @@ description: >-
 
 This is the **user-level** skill (`~/.cursor/skills/aumet-help-engineering`). Apply it **before writing code**, in any Cursor project — do not wait for a repo `.cursor/skills` copy. In the aumet-help repo, also follow root `AGENTS.md`. Also apply `database-data-modeling`, `testing-patterns`, `security-best-practices`, `api-design-restful`, `dry-solid-principles`, `error-handling-logging`, `validation-input-sanitization`, and `master-engineering-standards`.
 
-A migrations folder is not a data model. Do not ship JSON blobs, duplicated Feature/Guide/Video schemas, or `findAll()` with no limit.
+A migrations folder is not a data model. Do not ship JSON arrays for tags/steps/outcomes, duplicated Feature/Guide/Video schemas, or `findAll()` with no limit. Translatable copy is JSONB `{ en, ar, fr }` (`LocaleTextMap`), not a child table.
 
 ## Non-negotiables
 
 1. **Schema lives in versioned Sequelize + Umzug migrations** with `up` and `down`. Never edit a migration that already ran; add a new file.
-2. **1NF:** no arrays in TEXT/JSON columns. Tags, steps, outcomes, highlights are child tables.
+2. **1NF:** no arrays in TEXT/JSON columns. Tags, steps, outcomes, highlights are child tables. Translatable copy is the exception: JSONB `{ en, ar, fr }` via `LocaleTextMap` helpers + `BaseLocaleTextFields` — do not add `*_translations` tables.
 3. **Real FKs.** `solutions.categoryId` → `categories`. Content `solutionId` is taken from the parent module, not trusted from the client.
 4. **Define columns once** in `persistence/shared/columns.ts` (or `persistence/columns.ts` on older trees). Models and migrations import them. Helpers must return a **new object** each call (Sequelize mutates defs).
 5. **Repositories are async**, use transactions for multi-table writes, eager-load or batch-load children (no N+1).

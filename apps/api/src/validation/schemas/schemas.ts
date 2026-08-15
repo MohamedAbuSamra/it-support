@@ -1,4 +1,4 @@
-import { defaultPageSize, maxPageSize } from '@aumet-help/shared'
+import { defaultPageSize, hasLocaleText, maxPageSize } from '@aumet-help/shared'
 import { z } from 'zod'
 
 export const difficultySchema = z.enum(['beginner', 'intermediate', 'advanced'])
@@ -40,14 +40,16 @@ export const mediaUrlSchema = z
     { message: 'Must be an http(s) URL or /v1/media path' },
   )
 
-export const localeNameMapSchema = z
-  .record(z.string().regex(/^[a-z]{2}(?:-[a-z]{2})?$/), z.string().trim().max(120))
-  .default({})
+export function localeTextMapSchema(max = 120) {
+  return z
+    .record(z.string().regex(/^[a-z]{2}(?:-[a-z]{2})?$/), z.string().trim().max(max))
+    .default({})
+}
 
 export const solutionBody = z
   .object({
     name: z.string().trim().max(120).optional().default(''),
-    names: localeNameMapSchema,
+    names: localeTextMapSchema(120),
     slug: slugSchema,
     shortName: z.string().trim().min(1).max(40),
     tagline: z.string().trim().min(1).max(200),
@@ -57,7 +59,7 @@ export const solutionBody = z
     categoryId: idSchema,
   })
   .superRefine((value, ctx) => {
-    const hasLocalized = Object.values(value.names).some((name) => name.trim())
+    const hasLocalized = hasLocaleText(value.names)
     if (!hasLocalized && !value.name.trim()) {
       ctx.addIssue({
         code: 'custom',

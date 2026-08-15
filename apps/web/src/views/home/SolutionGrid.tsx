@@ -1,10 +1,9 @@
 'use client'
 
-import type { Solution } from '@aumet-help/shared'
-import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
+import { ArrowRight } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { localizedSolutionName } from '@aumet-help/shared'
+import { localizedText, type Solution } from '@aumet-help/shared'
 import { BaseLink } from '@/components/base'
 import { AppCardActions } from '@/views/apps/AppCardActions'
 import { resolveMediaSrc } from '@/utils/media'
@@ -39,7 +38,7 @@ export function SolutionGrid({ solutions }: { solutions: Solution[] }) {
   return (
     <div className="app-grid-cards">
       {solutions.map((item) => {
-        const name = localizedSolutionName(item.names, locale, item.name)
+        const name = localizedText(item.names, locale, item.name)
         return (
         <article key={item.id} className="app-app-card">
           <BaseLink

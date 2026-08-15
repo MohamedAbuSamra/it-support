@@ -1,6 +1,7 @@
 import {
-  canonicalSolutionName,
-  parseLocaleNameMap,
+  canonicalLocaleText,
+  localeTextMapFromWrite,
+  parseLocaleTextMap,
   type Solution,
   type SolutionWrite,
 } from '@aumet-help/shared'
@@ -8,11 +9,7 @@ import { Category, Solution as SolutionModel } from '../../persistence/models/in
 import { createSequelizeCrudRepository } from '../shared/crud.js'
 
 function namesFromWrite(input: SolutionWrite): Record<string, string> {
-  const names = parseLocaleNameMap(input.names)
-  if (Object.keys(names).length === 0 && input.name.trim()) {
-    return { en: input.name.trim() }
-  }
-  return names
+  return localeTextMapFromWrite(input.names, input.name)
 }
 
 export function createSolutionRepository() {
@@ -22,10 +19,10 @@ export function createSolutionRepository() {
     include: [{ model: Category, as: 'categoryRow' }],
     searchFields: ['name', 'slug', 'shortName', 'tagline', 'description'],
     toEntity: (row) => {
-      const names = parseLocaleNameMap(row.names)
+      const names = parseLocaleTextMap(row.names)
       return {
         id: row.id,
-        name: canonicalSolutionName(names, row.name),
+        name: canonicalLocaleText(names, row.name),
         names,
         slug: row.slug,
         shortName: row.shortName,
@@ -40,7 +37,7 @@ export function createSolutionRepository() {
     toValues: (input) => {
       const names = namesFromWrite(input)
       return {
-        name: canonicalSolutionName(names, input.name),
+        name: canonicalLocaleText(names, input.name),
         names,
         slug: input.slug,
         shortName: input.shortName,
