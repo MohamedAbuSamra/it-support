@@ -153,12 +153,76 @@
     @apply border-t border-sidebar-border p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))];
   }
 
-  .app-staff-summary {
-    @apply flex cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors duration-200 hover:text-foreground;
+  .app-admin-card {
+    @apply rounded-2xl border border-sky-100 bg-sky-50/70 p-3;
   }
 
-  .app-nav-logout {
-    @apply h-auto w-full justify-start gap-2 rounded-xl px-2.5 py-2 text-sm font-medium;
+  .app-admin-card-signed {
+    @apply border-emerald-100 bg-emerald-50/60;
+  }
+
+  .app-admin-card-top {
+    @apply mb-3 flex items-center justify-between gap-2;
+  }
+
+  .app-admin-card-title {
+    @apply inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-foreground;
+  }
+
+  .app-admin-card-hint {
+    @apply mb-3 text-xs leading-relaxed text-muted-foreground;
+  }
+
+  .app-admin-actions {
+    @apply flex flex-col gap-2;
+  }
+
+  .app-admin-login {
+    @apply w-full justify-center gap-2;
+  }
+
+  .app-admin-publish {
+    @apply inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground shadow-soft transition-all duration-200 hover:bg-primary-dark hover:shadow-lift;
+  }
+
+  .app-admin-logout {
+    @apply h-9 w-full justify-center gap-2 text-muted-foreground hover:text-destructive;
+  }
+
+  .app-spot-dot {
+    @apply h-1.5 w-1.5 shrink-0 rounded-full;
+  }
+
+  .app-spot-dot-admin {
+    @apply bg-sky-400/80;
+  }
+
+  .app-spot-dot-online {
+    @apply bg-emerald-500;
+  }
+
+  .app-spot-chip {
+    @apply inline-flex shrink-0 items-center rounded-lg px-1.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wide;
+  }
+
+  .app-spot-chip-sky {
+    @apply bg-sky-50 text-sky-700;
+  }
+
+  .app-spot-chip-emerald {
+    @apply bg-emerald-50 text-emerald-700;
+  }
+
+  .app-spot-chip-violet {
+    @apply bg-violet-50 text-violet-700;
+  }
+
+  .app-spot-chip-amber {
+    @apply bg-amber-50 text-amber-700;
+  }
+
+  .app-spot-chip-muted {
+    @apply bg-muted text-muted-foreground;
   }
 
   /* ——— interactive / surfaces ——— */

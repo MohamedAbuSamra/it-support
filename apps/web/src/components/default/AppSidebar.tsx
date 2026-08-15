@@ -2,7 +2,6 @@
 
 import {
   BookOpen,
-  ChevronDown,
   Clapperboard,
   Home,
   Lock,
@@ -13,6 +12,7 @@ import {
   X,
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import { useState } from 'react'
 import {
   BaseButton,
   BaseLink,
@@ -21,6 +21,8 @@ import { sessionController } from '@/controllers/session.controller'
 import { useAuth } from '@/providers/AuthProvider'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { cn } from '@/utils/utils'
+import { AdminLoginDialog } from '@/views/auth/AdminLoginDialog'
+import { LogoutConfirmDialog } from '@/views/auth/LogoutConfirmDialog'
 
 const coreItems = [
   { href: '/', key: 'home', icon: Home, exact: true },
@@ -35,18 +37,19 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
   const pathname = usePathname()
   const router = useRouter()
   const { isPublisher } = useAuth()
-
-  const staffLinks = isPublisher
-    ? [{ href: '/admin', key: 'publish' as const, muted: false }]
-    : [
-        { href: '/login', key: 'staffSignIn' as const, muted: false },
-        { href: '/join/admin', key: 'firstAdmin' as const, muted: true },
-      ]
+  const [loginOpen, setLoginOpen] = useState(false)
+  const [logoutOpen, setLogoutOpen] = useState(false)
 
   const onLogout = async () => {
     await sessionController.delete()
     onClose()
     router.push('/')
+    router.refresh()
+  }
+
+  const onLoginSuccess = async () => {
+    onClose()
+    router.push('/admin')
     router.refresh()
   }
 
@@ -100,37 +103,72 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
           </div>
         </nav>
 
-        <details className="app-staff-panel">
-          <summary className="app-staff-summary">
-            {t('staff')}
-            <ChevronDown className="h-3.5 w-3.5 opacity-70" />
-          </summary>
-          <div className="mt-2 space-y-0.5">
-            {staffLinks.map((item) => (
-              <BaseLink
-                key={item.href}
-                href={item.href}
-                onClick={onClose}
-                className={cn(item.muted ? 'app-nav-muted' : 'app-nav-item')}
+        <div className="app-staff-panel">
+          <div className={cn('app-admin-card', isPublisher && 'app-admin-card-signed')}>
+            <div className="app-admin-card-top">
+              <div className="app-admin-card-title">
+                <span
+                  className={cn('app-spot-dot', isPublisher ? 'app-spot-dot-online' : 'app-spot-dot-admin')}
+                  aria-hidden
+                />
+                <span className="truncate">{t('staff')}</span>
+              </div>
+              <span
+                className={cn(
+                  'app-spot-chip',
+                  isPublisher ? 'app-spot-chip-emerald' : 'app-spot-chip-sky',
+                )}
               >
-                {item.muted ? null : <Lock className="app-icon" />}
-                {t(item.key)}
-              </BaseLink>
-            ))}
-            {isPublisher ? (
-              <BaseButton
-                type="button"
-                variant="ghost"
-                className="app-nav-logout"
-                onClick={() => void onLogout()}
-              >
-                <LogOut className="app-icon" />
-                {t('logOut')}
-              </BaseButton>
-            ) : null}
+                {isPublisher ? t('adminSignedIn') : t('adminChip')}
+              </span>
+            </div>
+
+            <p className="app-admin-card-hint">
+              {isPublisher ? t('adminSignedInHint') : t('adminLoginHint')}
+            </p>
+
+            <div className="app-admin-actions">
+              {isPublisher ? (
+                <>
+                  <BaseLink href="/admin" onClick={onClose} className="app-admin-publish">
+                    <Lock className="h-4 w-4" aria-hidden />
+                    {t('publish')}
+                  </BaseLink>
+                  <BaseButton
+                    type="button"
+                    variant="ghost"
+                    className="app-admin-logout"
+                    onClick={() => setLogoutOpen(true)}
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden />
+                    {t('logOut')}
+                  </BaseButton>
+                </>
+              ) : (
+                <BaseButton
+                  type="button"
+                  className="app-admin-login"
+                  onClick={() => setLoginOpen(true)}
+                >
+                  <Lock className="h-4 w-4" aria-hidden />
+                  {t('staffSignIn')}
+                </BaseButton>
+              )}
+            </div>
           </div>
-        </details>
+        </div>
       </aside>
+
+      <AdminLoginDialog
+        open={loginOpen}
+        onOpenChange={setLoginOpen}
+        onSuccess={onLoginSuccess}
+      />
+      <LogoutConfirmDialog
+        open={logoutOpen}
+        onOpenChange={setLogoutOpen}
+        onConfirm={onLogout}
+      />
     </>
   )
 }

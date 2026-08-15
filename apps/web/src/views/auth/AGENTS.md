@@ -1,3 +1,3 @@
 # Auth views
 
-Login + register. No public signup CTAs on home/nav. Staff join stays quiet.
+Login + register. Drawer opens admin login popup; logout asks for confirm. `/login` stays as a fallback page.

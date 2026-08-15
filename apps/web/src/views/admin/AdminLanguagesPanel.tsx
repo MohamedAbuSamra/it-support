@@ -6,6 +6,7 @@ import type { Language } from '@aumet-help/shared'
 import { languagesController } from '@/controllers/languages.controller'
 import { ApiError } from '@/models/http'
 import {
+  BaseBadge,
   BaseButton,
   BaseCard,
   BaseCardContent,
@@ -13,6 +14,17 @@ import {
   BaseCardTitle,
   BasePanelRow,
 } from '@/components/base'
+import { cn } from '@/utils/utils'
+
+const languageChipClass = [
+  { match: 'en', chip: 'app-spot-chip-sky' },
+  { match: 'ar', chip: 'app-spot-chip-emerald' },
+  { match: 'fr', chip: 'app-spot-chip-violet' },
+] as const
+
+function chipClassForCode(code: string): string {
+  return languageChipClass.find((item) => item.match === code)?.chip ?? 'app-spot-chip-amber'
+}
 
 export function AdminLanguagesPanel() {
   const t = useTranslations('admin')
@@ -60,20 +72,30 @@ export function AdminLanguagesPanel() {
         <ul className="space-y-2">
           {languages.map((language) => (
             <BasePanelRow key={language.id} className="flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <div className="font-medium">{language.label}</div>
-                <div className="app-muted">
-                  {language.code} · {language.direction}
+              <div className="flex min-w-0 items-center gap-3">
+                <span className={cn('app-spot-chip uppercase', chipClassForCode(language.code))}>
+                  {language.code}
+                </span>
+                <div className="min-w-0">
+                  <div className="font-medium">{language.label}</div>
+                  <div className="app-muted">{language.direction}</div>
                 </div>
               </div>
-              <BaseButton
-                type="button"
-                variant={language.enabled ? 'default' : 'secondary'}
-                loading={savingId === language.id}
-                onClick={() => void onToggle(language)}
-              >
-                {language.enabled ? t('languageOn') : t('languageOff')}
-              </BaseButton>
+              <div className="flex shrink-0 items-center gap-2">
+                <BaseButton
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="h-auto p-0 hover:bg-transparent"
+                  loading={savingId === language.id}
+                  onClick={() => void onToggle(language)}
+                  aria-pressed={language.enabled}
+                >
+                  <BaseBadge variant={language.enabled ? 'success' : 'muted'}>
+                    {language.enabled ? t('languageOn') : t('languageOff')}
+                  </BaseBadge>
+                </BaseButton>
+              </div>
             </BasePanelRow>
           ))}
         </ul>
