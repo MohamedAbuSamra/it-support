@@ -12,9 +12,16 @@ import {
 import { createResourceController } from './crud.controller'
 
 export const solutionsController = createResourceController(solutionsClient)
-export const modulesController = createResourceController(modulesClient)
+export const modulesController = {
+  ...createResourceController(modulesClient),
+  listBySolution: (solutionId: number) => modulesClient.list(1, maxPageSize, { solutionId }),
+}
 export const featuresController = createResourceController(featuresClient)
-export const guidesController = createResourceController(guidesClient)
+export const guidesController = {
+  ...createResourceController(guidesClient),
+  list: (filters?: { solutionId?: number }) => guidesClient.list(1, maxPageSize, filters),
+  listBySolution: (solutionId: number) => guidesClient.list(1, maxPageSize, { solutionId }),
+}
 export const videosController = createResourceController(videosClient)
 export const releaseNotesController = createResourceController(releaseNotesClient)
 export const categoriesController = createResourceController(categoriesClient)

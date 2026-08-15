@@ -2,12 +2,24 @@ import type { Guide, GuideWrite } from '@aumet-help/shared'
 import { invalidBody } from '../../infrastructure/http/index.js'
 import { toIsoDate } from '../../infrastructure/time/index.js'
 import { CatalogModule, Guide as GuideModel } from '../../persistence/models/index.js'
-import { deleteChildren, loadSteps, loadTags, replaceSteps, replaceTags } from '../shared/content-children.js'
+import {
+  deleteChildren,
+  loadBlocks,
+  loadSteps,
+  loadTags,
+  replaceBlocks,
+  replaceSteps,
+  replaceTags,
+} from '../shared/content-children.js'
 import { createSequelizeCrudRepository } from '../shared/crud.js'
 
 async function toGuides(rows: GuideModel[]): Promise<Guide[]> {
   const ids = rows.map((row) => row.id)
-  const [tags, steps] = await Promise.all([loadTags('guide', ids), loadSteps('guide', ids)])
+  const [tags, steps, blocks] = await Promise.all([
+    loadTags('guide', ids),
+    loadSteps('guide', ids),
+    loadBlocks('guide', ids),
+  ])
   return rows.map((row) => ({
     id: row.id,
     slug: row.slug,
@@ -18,6 +30,7 @@ async function toGuides(rows: GuideModel[]): Promise<Guide[]> {
     content: row.content,
     steps: steps.get(row.id) ?? [],
     tags: tags.get(row.id) ?? [],
+    blocks: blocks.get(row.id) ?? [],
     estimatedMinutes: row.estimatedMinutes,
     difficulty: row.difficulty as Guide['difficulty'],
     updatedAt: toIsoDate(row.updatedAt),
@@ -35,6 +48,8 @@ export function createGuideRepository() {
     model: GuideModel,
     order: [['title', 'ASC']],
     searchFields: ['title', 'description', 'content', 'slug'],
+    whereFromQuery: (query) =>
+      query.solutionId ? { solutionId: query.solutionId } : undefined,
     toEntity: toGuide,
     toList: toGuides,
     toValues: (input) => ({
@@ -54,6 +69,7 @@ export function createGuideRepository() {
     async afterWrite(id, input, transaction) {
       await replaceTags('guide', id, input.tags, transaction)
       await replaceSteps('guide', id, input.steps, transaction)
+      if (input.blocks) await replaceBlocks('guide', id, input.blocks, transaction)
     },
     async beforeRemove(id, transaction) {
       await deleteChildren('guide', id, transaction)

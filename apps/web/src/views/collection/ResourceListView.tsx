@@ -1,9 +1,10 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { BaseCardLink, BasePageHeader } from '@/components/base'
+import { BasePageHeader } from '@/components/base'
 import { EmptyCollectionView, type CollectionKey } from './EmptyCollectionView'
 import { PublisherAddButton, type PublisherAddSection } from '@/views/publisher'
+import { TopicCardList } from './TopicCardList'
 
 export interface ResourceListItem {
   id: number
@@ -52,16 +53,13 @@ export function ResourceListView({
           />
         }
       />
-      <ul className="app-list">
-        {items.map((item) => (
-          <li key={item.id}>
-            <BaseCardLink href={item.href ?? `${hrefPrefix}/${item.slug}`}>
-              <h2 className="font-semibold">{item.title}</h2>
-              <p className="mt-1 app-muted">{item.description}</p>
-            </BaseCardLink>
-          </li>
-        ))}
-      </ul>
+      <TopicCardList
+        items={items}
+        hrefPrefix={hrefPrefix}
+        deleteKind={
+          collection === 'gettingStarted' || collection === 'guides' ? collection : undefined
+        }
+      />
     </div>
   )
 }

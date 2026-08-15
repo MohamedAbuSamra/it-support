@@ -3,6 +3,7 @@ import { localizedText, type GettingStarted } from '@aumet-help/shared'
 import { BasePageHeader } from '@/components/base'
 import { GettingStartedBlocks } from './GettingStartedBlocks'
 import { GettingStartedEditButton } from './GettingStartedEditButton'
+import { DeleteContentButton } from '@/views/publisher'
 
 export async function GettingStartedDetailView({ article }: { article: GettingStarted }) {
   const locale = await getLocale()
@@ -13,7 +14,17 @@ export async function GettingStartedDetailView({ article }: { article: GettingSt
       <BasePageHeader
         title={title}
         description={article.solutionName}
-        actions={<GettingStartedEditButton article={article} />}
+        actions={
+          <div className="app-page-header-actions">
+            <GettingStartedEditButton article={article} />
+            <DeleteContentButton
+              kind="gettingStarted"
+              id={article.id}
+              name={title}
+              afterHref={`/apps/${article.solutionSlug}`}
+            />
+          </div>
+        }
       />
       <GettingStartedBlocks blocks={article.blocks} />
     </div>

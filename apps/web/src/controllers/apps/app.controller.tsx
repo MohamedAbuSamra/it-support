@@ -4,8 +4,8 @@ import { EmptyCollectionView, ResourceListView } from '@/views/collection'
 import { AppDetailView } from '@/views/apps'
 import { GettingStartedDetailView } from '@/views/getting-started/GettingStartedDetailView'
 import { appGettingStartedPath } from '@/config/apps'
-import { gettingStartedController, solutionsController } from '@/controllers/shared'
-import { gettingStartedBlurb } from '@/controllers/collection'
+import { gettingStartedController, guidesController, solutionsController } from '@/controllers/shared'
+import { gettingStartedBlurb, guideBlurb } from '@/controllers/collection'
 
 async function loadApp(slug: string): Promise<Solution | undefined> {
   const page = await solutionsController.get()
@@ -26,11 +26,21 @@ export async function appController(slug: string) {
   const locale = await getLocale()
   const app = await loadApp(slug)
   if (!app) return <EmptyCollectionView collection="gettingStarted" />
-  const articles = await gettingStartedController.listBySolution(app.id)
+  const [articles, guides] = await Promise.all([
+    gettingStartedController.listBySolution(app.id),
+    guidesController.listBySolution(app.id),
+  ])
   return (
     <AppDetailView
       app={app}
       topics={articles.data.map((item) => toTopic(item, locale, app.slug))}
+      guides={guides.data.map((item) => ({
+        id: item.id,
+        slug: item.slug,
+        title: item.title,
+        description: guideBlurb(item, locale),
+        href: `/guides/${item.slug}`,
+      }))}
     />
   )
 }

@@ -7,6 +7,8 @@ export function createModuleRepository() {
     model: CatalogModule,
     order: [['sortOrder', 'ASC']],
     searchFields: ['title', 'description', 'slug'],
+    whereFromQuery: (query) =>
+      query.solutionId ? { solutionId: query.solutionId } : undefined,
     toEntity: (row) => ({
       id: row.id,
       slug: row.slug,

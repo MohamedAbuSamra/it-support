@@ -7,6 +7,7 @@ import { BaseButton } from '@/components/base'
 import { useAuth } from '@/providers/auth'
 import { AppFormDialog } from '@/views/apps/AppFormDialog'
 import { GettingStartedFormDialog } from '@/views/getting-started'
+import { GuideFormDialog } from '@/views/guides'
 import { QuickAddDialog } from './QuickAddDialog'
 
 export type PublisherAddSection =
@@ -57,6 +58,14 @@ export function PublisherAddButton({
         <AppFormDialog mode="create" open={open} onOpenChange={setOpen} />
       ) : section === 'gettingStarted' ? (
         <GettingStartedFormDialog
+          mode="create"
+          open={open}
+          onOpenChange={setOpen}
+          solutionId={solutionId}
+          appSlug={appSlug}
+        />
+      ) : section === 'guides' ? (
+        <GuideFormDialog
           mode="create"
           open={open}
           onOpenChange={setOpen}

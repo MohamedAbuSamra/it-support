@@ -17,7 +17,9 @@ import {
   type CollectionKey,
   type ResourceListItem,
 } from '@/views/collection'
+import { GuideDetailView } from '@/views/guides/GuideDetailView'
 import { gettingStartedBlurb } from './getting-started-copy'
+import { guideBlurb } from './guide-copy'
 
 function toListItems<T extends { id: number; slug: string; title: string }>(
   items: T[],
@@ -38,12 +40,13 @@ const collectionRoutes: Partial<
 > = {
   guides: {
     hrefPrefix: '/guides',
-    list: async () =>
-      toListItems(
-        (await guidesController.get()).data,
-        (item) => item.description,
-        (item) => item.content,
-      ),
+    list: async () => {
+      const locale = await getLocale()
+      return toListItems(
+        (await guidesController.list()).data,
+        (item) => guideBlurb(item, locale),
+      )
+    },
   },
   videos: {
     hrefPrefix: '/videos',
@@ -107,6 +110,12 @@ export async function CollectionRoute({
 
   const route = collectionRoutes[collection]
   if (!route) return <EmptyCollectionView collection={collection} />
+  if (collection === 'guides' && slug) {
+    const page = await guidesController.list()
+    const guide = page.data.find((item) => item.slug === slug)
+    if (!guide) return <EmptyCollectionView collection={collection} />
+    return <GuideDetailView guide={guide} />
+  }
   const items = await route.list()
   if (slug) {
     const item = items.find((entry) => entry.slug === slug)

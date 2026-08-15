@@ -219,6 +219,7 @@ export interface Guide {
   content: string
   steps: GuideStep[]
   tags: string[]
+  blocks: ContentBlock[]
   estimatedMinutes: number
   difficulty: Difficulty
   updatedAt: string
@@ -333,8 +334,9 @@ export type CategoryWrite = Omit<Category, 'id'>
 export type FeatureWrite = Omit<Feature, 'id' | 'updatedAt' | 'solutionId' | 'steps'> & {
   steps: Array<Omit<GuideStep, 'id'> & { id?: EntityId }>
 }
-export type GuideWrite = Omit<Guide, 'id' | 'updatedAt' | 'solutionId' | 'steps'> & {
+export type GuideWrite = Omit<Guide, 'id' | 'updatedAt' | 'solutionId' | 'steps' | 'blocks'> & {
   steps: Array<Omit<GuideStep, 'id'> & { id?: EntityId }>
+  blocks?: ContentBlockWrite[]
 }
 export type VideoWrite = Omit<Video, 'id' | 'updatedAt' | 'solutionId'>
 export type ReleaseNoteWrite = Omit<ReleaseNote, 'id'>

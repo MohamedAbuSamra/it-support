@@ -107,18 +107,6 @@ export const featureBody = z.object({
   difficulty: difficultySchema,
 })
 
-export const guideBody = z.object({
-  slug: slugSchema,
-  moduleId: idSchema,
-  title: z.string().trim().min(1).max(120),
-  description: z.string().trim().min(1).max(2000),
-  content: z.string().trim().min(1).max(20000),
-  steps: z.array(guideStepSchema).default([]),
-  tags: z.array(z.string().trim().min(1)).default([]),
-  estimatedMinutes: z.number().int().min(0),
-  difficulty: difficultySchema,
-})
-
 export const videoBody = z.object({
   slug: slugSchema,
   moduleId: idSchema,
@@ -234,6 +222,19 @@ export const gettingStartedBody = z
       })
     }
   })
+
+export const guideBody = z.object({
+  slug: slugSchema,
+  moduleId: idSchema,
+  title: z.string().trim().min(1).max(120),
+  description: z.string().trim().min(1).max(2000),
+  content: z.string().trim().min(1).max(20000),
+  steps: z.array(guideStepSchema).default([]),
+  tags: z.array(z.string().trim().min(1)).default([]),
+  blocks: z.array(contentBlockSchema).optional(),
+  estimatedMinutes: z.number().int().min(0),
+  difficulty: difficultySchema,
+})
 
 export const searchQuery = z.object({
   q: z.string().default(''),

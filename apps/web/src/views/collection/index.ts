@@ -4,3 +4,4 @@ export {
   ResourceListView,
   type ResourceListItem,
 } from './ResourceListView'
+export { TopicCardList } from './TopicCardList'

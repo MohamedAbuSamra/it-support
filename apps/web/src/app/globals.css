@@ -370,6 +370,66 @@
     @apply space-y-3;
   }
 
+  .app-content-section {
+    @apply space-y-4;
+  }
+
+  .app-content-section-head {
+    @apply flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between;
+  }
+
+  .app-topic-grid {
+    @apply grid grid-cols-1 gap-3 sm:grid-cols-2;
+  }
+
+  .app-topic-item {
+    @apply flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-all duration-200;
+  }
+
+  .app-topic-item:hover {
+    @apply border-primary/25 shadow-lift;
+  }
+
+  .app-topic-card {
+    @apply flex min-h-28 items-start gap-3 p-4;
+  }
+
+  .app-topic-index {
+    @apply mt-0.5 shrink-0 font-mono text-xs font-semibold text-primary;
+  }
+
+  .app-topic-copy {
+    @apply min-w-0 flex-1;
+  }
+
+  .app-topic-title {
+    @apply block text-base font-semibold tracking-tight;
+  }
+
+  .app-topic-blurb {
+    @apply mt-1 line-clamp-2 text-sm text-muted-foreground;
+  }
+
+  .app-topic-arrow {
+    @apply mt-1 h-4 w-4 shrink-0 text-muted-foreground rtl:rotate-180;
+  }
+
+  .app-topic-manage {
+    @apply flex justify-end border-t border-border p-2;
+  }
+
+  .app-topic-manage-btn {
+    @apply h-9 gap-1.5 text-destructive hover:border-destructive/40 hover:bg-destructive/10 hover:text-destructive;
+  }
+
+  .app-topic-empty {
+    @apply rounded-2xl border border-dashed border-border bg-card px-4 py-8 text-center;
+  }
+
+  .app-page-header-actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
   .app-stack {
     @apply space-y-10;
   }
