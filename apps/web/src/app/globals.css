@@ -440,6 +440,26 @@
     @apply flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between;
   }
 
+  .app-release-upcoming {
+    @apply space-y-3;
+  }
+
+  .app-release-upcoming-grid {
+    @apply grid grid-cols-1 gap-3 sm:grid-cols-2;
+  }
+
+  .app-release-upcoming-card {
+    @apply flex cursor-pointer flex-col gap-1 rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lift;
+  }
+
+  .app-release-stamp {
+    @apply text-sm text-muted-foreground;
+  }
+
+  .app-release-meta-fields {
+    @apply grid grid-cols-1 gap-3 sm:grid-cols-2;
+  }
+
   .app-topic-grid {
     @apply grid grid-cols-1 gap-3 sm:grid-cols-2;
   }
@@ -470,6 +490,10 @@
 
   .app-topic-blurb {
     @apply mt-1 line-clamp-2 text-sm text-muted-foreground;
+  }
+
+  .app-topic-meta {
+    @apply mt-1 block text-xs text-muted-foreground;
   }
 
   .app-topic-arrow {

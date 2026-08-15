@@ -12,10 +12,10 @@ import {
   BaseDialogHeader,
   BaseDialogTitle,
 } from '@/components/base'
-import { gettingStartedController, guidesController } from '@/controllers/shared'
+import { gettingStartedController, guidesController, releaseNotesController } from '@/controllers/shared'
 import { useAuth } from '@/providers/auth'
 
-export type DeletableContent = 'gettingStarted' | 'guides'
+export type DeletableContent = 'gettingStarted' | 'guides' | 'releaseNotes'
 
 const copyKeys = {
   gettingStarted: {
@@ -32,11 +32,19 @@ const copyKeys = {
     confirm: 'deleteGuideConfirm',
     error: 'deleteGuideError',
   },
+  releaseNotes: {
+    action: 'deleteReleaseNote',
+    title: 'deleteReleaseNoteConfirmTitle',
+    body: 'deleteReleaseNoteConfirmBody',
+    confirm: 'deleteReleaseNoteConfirm',
+    error: 'deleteReleaseNoteError',
+  },
 } as const
 
 const removers: Record<DeletableContent, (id: number) => Promise<void>> = {
   gettingStarted: (id) => gettingStartedController.delete(id),
   guides: (id) => guidesController.delete(id),
+  releaseNotes: (id) => releaseNotesController.delete(id),
 }
 
 export function DeleteContentButton({

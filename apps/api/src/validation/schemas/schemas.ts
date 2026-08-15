@@ -119,19 +119,6 @@ export const videoBody = z.object({
   tags: z.array(z.string().trim().min(1)).default([]),
 })
 
-export const releaseNoteBody = z.object({
-  slug: slugSchema,
-  solutionId: idSchema,
-  version: z.string().trim().min(1).max(40),
-  title: z.string().trim().min(1).max(120),
-  summary: z.string().trim().min(1).max(2000),
-  highlights: z.array(z.string().trim().min(1)).default([]),
-  body: z.string().trim().min(1).max(20000),
-  tags: z.array(z.string().trim().min(1)).default([]),
-  estimatedMinutes: z.number().int().min(0),
-  publishedAt: z.string().trim().min(1).max(40),
-})
-
 export const emailBody = z.object({
   email: z.string().trim().email(),
 })
@@ -234,6 +221,23 @@ export const guideBody = z.object({
   blocks: z.array(contentBlockSchema).optional(),
   estimatedMinutes: z.number().int().min(0),
   difficulty: difficultySchema,
+})
+
+export const releaseNoteBody = z.object({
+  slug: slugSchema,
+  solutionId: idSchema,
+  title: z.string().trim().min(1).max(120),
+  summary: z.string().trim().min(1).max(2000),
+  highlights: z.array(z.string().trim().min(1)).default([]),
+  body: z.string().trim().min(1).max(20000),
+  tags: z.array(z.string().trim().min(1)).default([]),
+  blocks: z.array(contentBlockSchema).optional(),
+  estimatedMinutes: z.number().int().min(0),
+  publishedAt: z.string().trim().min(1).max(40),
+  nextReleaseAt: z
+    .union([z.string().trim().max(40), z.null()])
+    .optional()
+    .transform((value) => (value ? value : null)),
 })
 
 export const searchQuery = z.object({

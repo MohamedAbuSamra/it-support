@@ -25,7 +25,7 @@ Also: `domain/access/`, `validation/schemas/`.
 | --- | --- |
 | `controllers/` | `apps/`, `auth/`, `collection/`, `home/`, `languages/`, `layout/`, `search/`, `settings/`, `shared/`, `theme/` |
 | `models/` | `auth/`, `catalog/`, `languages/`, `theme/`, `uploads/`, `shared/` |
-| `views/` | `apps/`, `auth/`, `collection/`, `getting-started/`, `guides/`, `home/`, `publisher/`, `search/`, `settings/` |
+| `views/` | `apps/`, `auth/`, `collection/`, `getting-started/`, `guides/`, `home/`, `publisher/`, `search/`, `settings/`, `release-notes/` |
 | `config/` | `access/`, `apps/`, `routes/` |
 | `providers/` | `auth/`, `app/`, `languages/`, `theme/` |
 | `i18n/` | `routing/`, `navigation/`, `request/` |
@@ -74,6 +74,7 @@ Uniqueness (email, slugs, tag names, parent+slug) is a **partial unique index** 
 | any tagged content | `tags` + `taggings` (parentType, parentId, tagId) |
 | feature, guide | `content_steps` (parentType, parentId, title, description, sortOrder) |
 | feature | `feature_outcomes` (featureId, body, sortOrder) |
+| feature, guide, getting started, release note | `content_blocks` (parentType, parentId, kind, titles, body, media) |
 | release note | `release_highlights` (releaseNoteId, body, sortOrder) |
 
 `solutions.categoryId` FK → `categories.id`. Read DTO may include `category` as the name from the join.

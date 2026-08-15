@@ -23,7 +23,11 @@ export const guidesController = {
   listBySolution: (solutionId: number) => guidesClient.list(1, maxPageSize, { solutionId }),
 }
 export const videosController = createResourceController(videosClient)
-export const releaseNotesController = createResourceController(releaseNotesClient)
+export const releaseNotesController = {
+  ...createResourceController(releaseNotesClient),
+  list: (filters?: { solutionId?: number }) => releaseNotesClient.list(1, maxPageSize, filters),
+  listBySolution: (solutionId: number) => releaseNotesClient.list(1, maxPageSize, { solutionId }),
+}
 export const categoriesController = createResourceController(categoriesClient)
 export const gettingStartedController = {
   ...createResourceController(gettingStartedClient),

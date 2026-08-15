@@ -1,1 +1,1 @@
-export { toIsoDate, toTimestamp } from './time.js'
+export { toIsoDate, toIsoDateTime, toTimestamp } from './time.js'

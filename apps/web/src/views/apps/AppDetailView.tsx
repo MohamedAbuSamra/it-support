@@ -5,16 +5,27 @@ import { PublisherAddButton } from '@/views/publisher'
 import { TopicCardList } from '@/views/collection/TopicCardList'
 import { AppDetailActions } from './AppDetailActions'
 
-type AppTopic = { id: number; slug: string; title: string; description: string; href: string }
+type AppTopic = {
+  id: number
+  slug: string
+  title: string
+  description: string
+  href: string
+  meta?: string
+}
 
 export async function AppDetailView({
   app,
   topics,
   guides,
+  releaseNotes,
+  nextReleaseStamp,
 }: {
   app: Solution
   topics: AppTopic[]
   guides: AppTopic[]
+  releaseNotes: AppTopic[]
+  nextReleaseStamp: string
 }) {
   const t = await getTranslations()
   const locale = await getLocale()
@@ -35,6 +46,16 @@ export async function AppDetailView({
       empty: t('nav.guidesEmpty'),
       addSection: 'guides' as const,
       items: guides,
+    },
+    {
+      key: 'releaseNotes',
+      title: t('nav.releaseNotes'),
+      hint: nextReleaseStamp
+        ? t('nav.releaseNotesNextHint', { date: nextReleaseStamp })
+        : t('nav.releaseNotesSectionHint'),
+      empty: t('nav.releaseNotesEmpty'),
+      addSection: 'releaseNotes' as const,
+      items: releaseNotes,
     },
   ]
 

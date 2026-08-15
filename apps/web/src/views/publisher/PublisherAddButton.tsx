@@ -8,6 +8,7 @@ import { useAuth } from '@/providers/auth'
 import { AppFormDialog } from '@/views/apps/AppFormDialog'
 import { GettingStartedFormDialog } from '@/views/getting-started'
 import { GuideFormDialog } from '@/views/guides'
+import { ReleaseNoteFormDialog } from '@/views/release-notes'
 import { QuickAddDialog } from './QuickAddDialog'
 
 export type PublisherAddSection =
@@ -66,6 +67,14 @@ export function PublisherAddButton({
         />
       ) : section === 'guides' ? (
         <GuideFormDialog
+          mode="create"
+          open={open}
+          onOpenChange={setOpen}
+          solutionId={solutionId}
+          appSlug={appSlug}
+        />
+      ) : section === 'releaseNotes' ? (
+        <ReleaseNoteFormDialog
           mode="create"
           open={open}
           onOpenChange={setOpen}

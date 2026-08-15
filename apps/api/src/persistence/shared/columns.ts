@@ -74,6 +74,13 @@ export function deletedAtColumn(): ModelAttributeColumnOptions {
   })
 }
 
+export function optionalDate(): ModelAttributeColumnOptions {
+  return cloneColumn({
+    type: DataTypes.DATE,
+    allowNull: true,
+  })
+}
+
 export function timestampFields(): {
   createdAt: ModelAttributeColumnOptions
   updatedAt: ModelAttributeColumnOptions

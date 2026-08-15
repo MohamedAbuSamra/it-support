@@ -10,7 +10,14 @@ export function TopicCardList({
   hrefPrefix,
   deleteKind,
 }: {
-  items: Array<{ id: number; slug: string; title: string; description: string; href?: string }>
+  items: Array<{
+    id: number
+    slug: string
+    title: string
+    description: string
+    href?: string
+    meta?: string
+  }>
   hrefPrefix?: string
   deleteKind?: DeletableContent
 }) {
@@ -30,6 +37,7 @@ export function TopicCardList({
               <span className="app-topic-copy">
                 <span className="app-topic-title">{item.title}</span>
                 {item.description ? <span className="app-topic-blurb">{item.description}</span> : null}
+                {item.meta ? <span className="app-topic-meta">{item.meta}</span> : null}
               </span>
               <ArrowRight className="app-topic-arrow" aria-hidden />
             </BaseLink>

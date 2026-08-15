@@ -7,7 +7,7 @@ import { useTheme } from '@/providers/theme'
 
 export function ThemeToggle() {
   const t = useTranslations('nav')
-  const { mode, toggleTheme } = useTheme()
+  const { toggleTheme } = useTheme()
 
   return (
     <BaseButton
@@ -16,7 +16,7 @@ export function ThemeToggle() {
       size="icon"
       className="app-theme-toggle"
       onClick={toggleTheme}
-      aria-label={mode === 'dark' ? t('themeToLight') : t('themeToDark')}
+      aria-label={t('themeToggle')}
     >
       <Sun className="hidden dark:block" aria-hidden />
       <Moon className="dark:hidden" aria-hidden />

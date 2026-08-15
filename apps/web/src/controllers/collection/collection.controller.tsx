@@ -1,4 +1,4 @@
-import { getLocale } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { localizedText } from '@aumet-help/shared'
 import { redirect } from '@/i18n/navigation'
 import { appGettingStartedPath } from '@/config/apps'
@@ -8,6 +8,7 @@ import {
   guidesController,
   modulesController,
   releaseNotesController,
+  solutionsController,
   videosController,
 } from '@/controllers/shared'
 import {
@@ -18,20 +19,27 @@ import {
   type ResourceListItem,
 } from '@/views/collection'
 import { GuideDetailView } from '@/views/guides/GuideDetailView'
+import { ReleaseNoteDetailView } from '@/views/release-notes/ReleaseNoteDetailView'
+import { ReleaseNotesUpcoming } from '@/views/release-notes/ReleaseNotesUpcoming'
 import { gettingStartedBlurb } from './getting-started-copy'
 import { guideBlurb } from './guide-copy'
+import { formatReleaseStamp, latestNextReleaseAt, releaseNoteBlurb } from './release-note-copy'
 
 function toListItems<T extends { id: number; slug: string; title: string }>(
   items: T[],
   description: (item: T) => string,
-  body?: (item: T) => string | undefined,
+  extra?: {
+    body?: (item: T) => string | undefined
+    meta?: (item: T) => string | undefined
+  },
 ): ResourceListItem[] {
   return items.map((item) => ({
     id: item.id,
     slug: item.slug,
     title: item.title,
     description: description(item),
-    body: body?.(item),
+    body: extra?.body?.(item),
+    meta: extra?.meta?.(item),
   }))
 }
 
@@ -62,16 +70,7 @@ const collectionRoutes: Partial<
       toListItems(
         (await featuresController.get()).data,
         (item) => item.shortDescription,
-        (item) => item.overview,
-      ),
-  },
-  releaseNotes: {
-    hrefPrefix: '/release-notes',
-    list: async () =>
-      toListItems(
-        (await releaseNotesController.get()).data,
-        (item) => item.summary,
-        (item) => item.body,
+        { body: (item) => item.overview },
       ),
   },
 }
@@ -105,6 +104,58 @@ export async function CollectionRoute({
         }))}
         hrefPrefix="/getting-started"
       />
+    )
+  }
+
+  if (collection === 'releaseNotes') {
+    const locale = await getLocale()
+    const t = await getTranslations('nav')
+    const [notesPage, solutionsPage] = await Promise.all([
+      releaseNotesController.list(),
+      solutionsController.get(),
+    ])
+    const notes = notesPage.data
+    if (slug) {
+      const note = notes.find((item) => item.slug === slug)
+      if (!note) return <EmptyCollectionView collection={collection} />
+      return <ReleaseNoteDetailView note={note} />
+    }
+    if (notes.length === 0) return <EmptyCollectionView collection={collection} />
+    const upcoming = solutionsPage.data
+      .map((app) => {
+        const nextAt = latestNextReleaseAt(
+          notes.filter((note) => note.solutionId === app.id),
+        )
+        if (!nextAt) return null
+        return {
+          appName: localizedText(app.names, locale, app.name),
+          href: `/apps/${app.slug}`,
+          stamp: formatReleaseStamp(nextAt, locale),
+        }
+      })
+      .filter((item): item is { appName: string; href: string; stamp: string } => item !== null)
+    return (
+      <div className="app-stack">
+        <ReleaseNotesUpcoming items={upcoming} />
+        <ResourceListView
+          collection={collection}
+          hrefPrefix="/release-notes"
+          items={notes.map((item) => ({
+            id: item.id,
+            slug: item.slug,
+            title: item.title,
+            description: releaseNoteBlurb(item, locale),
+            meta: [
+              t('releasedAt', { date: formatReleaseStamp(item.publishedAt, locale) }),
+              item.nextReleaseAt
+                ? t('nextReleaseAt', { date: formatReleaseStamp(item.nextReleaseAt, locale) })
+                : '',
+            ]
+              .filter(Boolean)
+              .join(' · '),
+          }))}
+        />
+      </div>
     )
   }
 

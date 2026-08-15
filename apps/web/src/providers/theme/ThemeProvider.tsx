@@ -22,14 +22,9 @@ const ThemeContext = createContext<ThemeContextValue>({
   toggleTheme: () => undefined,
 })
 
-function readDomTheme(): ThemeMode {
-  if (typeof document === 'undefined') return 'light'
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
-}
-
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const storedRef = useRef<ThemeMode | null>(null)
-  const [mode, setMode] = useState<ThemeMode>(readDomTheme)
+  const [mode, setMode] = useState<ThemeMode>('light')
 
   const apply = useCallback((next: ThemeMode) => {
     themeController.apply(next)

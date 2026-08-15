@@ -244,14 +244,15 @@ export interface ReleaseNote {
   id: EntityId
   slug: string
   solutionId: EntityId
-  version: string
   title: string
   summary: string
   highlights: string[]
   body: string
   tags: string[]
+  blocks: ContentBlock[]
   estimatedMinutes: number
   publishedAt: string
+  nextReleaseAt: string | null
 }
 
 export interface Category {
@@ -339,7 +340,9 @@ export type GuideWrite = Omit<Guide, 'id' | 'updatedAt' | 'solutionId' | 'steps'
   blocks?: ContentBlockWrite[]
 }
 export type VideoWrite = Omit<Video, 'id' | 'updatedAt' | 'solutionId'>
-export type ReleaseNoteWrite = Omit<ReleaseNote, 'id'>
+export type ReleaseNoteWrite = Omit<ReleaseNote, 'id' | 'blocks'> & {
+  blocks?: ContentBlockWrite[]
+}
 export type GettingStartedWrite = Omit<
   GettingStarted,
   'id' | 'solutionName' | 'solutionSlug' | 'blocks'

@@ -4,8 +4,13 @@ import { EmptyCollectionView, ResourceListView } from '@/views/collection'
 import { AppDetailView } from '@/views/apps'
 import { GettingStartedDetailView } from '@/views/getting-started/GettingStartedDetailView'
 import { appGettingStartedPath } from '@/config/apps'
-import { gettingStartedController, guidesController, solutionsController } from '@/controllers/shared'
-import { gettingStartedBlurb, guideBlurb } from '@/controllers/collection'
+import {
+  gettingStartedController,
+  guidesController,
+  releaseNotesController,
+  solutionsController,
+} from '@/controllers/shared'
+import { formatReleaseStamp, gettingStartedBlurb, guideBlurb, latestNextReleaseAt, releaseNoteBlurb } from '@/controllers/collection'
 
 async function loadApp(slug: string): Promise<Solution | undefined> {
   const page = await solutionsController.get()
@@ -26,13 +31,16 @@ export async function appController(slug: string) {
   const locale = await getLocale()
   const app = await loadApp(slug)
   if (!app) return <EmptyCollectionView collection="gettingStarted" />
-  const [articles, guides] = await Promise.all([
+  const [articles, guides, notes] = await Promise.all([
     gettingStartedController.listBySolution(app.id),
     guidesController.listBySolution(app.id),
+    releaseNotesController.listBySolution(app.id),
   ])
+  const nextReleaseAt = latestNextReleaseAt(notes.data)
   return (
     <AppDetailView
       app={app}
+      nextReleaseStamp={formatReleaseStamp(nextReleaseAt, locale)}
       topics={articles.data.map((item) => toTopic(item, locale, app.slug))}
       guides={guides.data.map((item) => ({
         id: item.id,
@@ -40,6 +48,14 @@ export async function appController(slug: string) {
         title: item.title,
         description: guideBlurb(item, locale),
         href: `/guides/${item.slug}`,
+      }))}
+      releaseNotes={notes.data.map((item) => ({
+        id: item.id,
+        slug: item.slug,
+        title: item.title,
+        description: releaseNoteBlurb(item, locale),
+        href: `/release-notes/${item.slug}`,
+        meta: formatReleaseStamp(item.publishedAt, locale),
       }))}
     />
   )

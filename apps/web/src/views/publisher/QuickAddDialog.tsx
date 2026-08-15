@@ -5,9 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import {
   featuresController,
-  guidesController,
   modulesController,
-  releaseNotesController,
   solutionsController,
   videosController,
 } from '@/controllers/shared'
@@ -32,7 +30,7 @@ import {
 import { MediaField } from './MediaField'
 import type { PublisherAddSection } from './PublisherAddButton'
 
-type QuickAddSection = Exclude<PublisherAddSection, 'apps' | 'gettingStarted'>
+type QuickAddSection = Exclude<PublisherAddSection, 'apps' | 'gettingStarted' | 'guides' | 'releaseNotes'>
 
 function slugify(value: string): string {
   return value
@@ -51,13 +49,8 @@ function formString(form: FormData, name: string): string {
 
 const sectionCopy: Record<QuickAddSection, { titleKey: string; hintKey: string }> = {
   modules: { titleKey: 'addModule', hintKey: 'quickAddModuleHint' },
-  guides: { titleKey: 'addGuide', hintKey: 'quickAddGuideHint' },
   features: { titleKey: 'addFeature', hintKey: 'quickAddFeatureHint' },
   videos: { titleKey: 'addVideo', hintKey: 'quickAddVideoHint' },
-  releaseNotes: {
-    titleKey: 'addReleaseNote',
-    hintKey: 'quickAddReleaseHint',
-  },
 }
 
 export function QuickAddDialog({
@@ -134,18 +127,6 @@ export function QuickAddDialog({
           solutionId: Number(solutionId),
           order: Number(formString(form, 'order') || 0),
         })
-      } else if (section === 'guides') {
-        await guidesController.post({
-          slug: slug || slugify(title),
-          moduleId: Number(moduleId),
-          title: title || formString(form, 'title'),
-          description: formString(form, 'description'),
-          content: formString(form, 'content'),
-          steps: [],
-          tags: [],
-          estimatedMinutes: Number(formString(form, 'minutes') || 5),
-          difficulty: 'beginner',
-        })
       } else if (section === 'features') {
         await featuresController.post({
           slug: slug || slugify(title),
@@ -177,19 +158,6 @@ export function QuickAddDialog({
           difficulty: 'beginner',
           tags: [],
         })
-      } else if (section === 'releaseNotes') {
-        await releaseNotesController.post({
-          slug: slug || slugify(title),
-          solutionId: Number(solutionId),
-          version: formString(form, 'version') || '1.0.0',
-          title: title || formString(form, 'title'),
-          summary: formString(form, 'summary'),
-          highlights: [],
-          body: formString(form, 'body'),
-          tags: [],
-          estimatedMinutes: Number(formString(form, 'minutes') || 3),
-          publishedAt: new Date().toISOString(),
-        })
       }
       onOpenChange(false)
       router.refresh()
@@ -200,9 +168,8 @@ export function QuickAddDialog({
     }
   }
 
-  const needsSolution = section === 'modules' || section === 'releaseNotes'
-  const needsModule =
-    section === 'guides' || section === 'features' || section === 'videos'
+  const needsSolution = section === 'modules'
+  const needsModule = section === 'features' || section === 'videos'
   const selectedModule = modules.find((item) => String(item.id) === moduleId)
   const mediaAppSlug =
     solutions.find((item) => item.id === selectedModule?.solutionId)?.slug ??
@@ -280,41 +247,6 @@ export function QuickAddDialog({
               </BaseField>
               <BaseField htmlFor="quick-order" label={t('order')}>
                 <BaseInput id="quick-order" name="order" type="number" defaultValue="0" />
-              </BaseField>
-            </>
-          ) : null}
-
-          {section === 'guides' ? (
-            <>
-              <BaseField htmlFor="quick-title" label={t('titleLabel')}>
-                <BaseInput
-                  id="quick-title"
-                  name="title"
-                  value={title}
-                  onChange={(event) => onTitleChange(event.target.value)}
-                  required
-                />
-              </BaseField>
-              <BaseField htmlFor="quick-slug" label={t('slug')}>
-                <BaseInput
-                  id="quick-slug"
-                  name="slug"
-                  value={slug}
-                  onChange={(event) => {
-                    setSlugTouched(true)
-                    setSlug(event.target.value)
-                  }}
-                  required
-                />
-              </BaseField>
-              <BaseField htmlFor="quick-description" label={t('description')}>
-                <BaseTextarea id="quick-description" name="description" required rows={2} />
-              </BaseField>
-              <BaseField htmlFor="quick-content" label={t('content')}>
-                <BaseTextarea id="quick-content" name="content" required rows={4} />
-              </BaseField>
-              <BaseField htmlFor="quick-minutes" label={t('minutes')}>
-                <BaseInput id="quick-minutes" name="minutes" type="number" defaultValue="5" />
               </BaseField>
             </>
           ) : null}
@@ -399,44 +331,6 @@ export function QuickAddDialog({
               />
               <BaseField htmlFor="quick-minutes" label={t('minutes')}>
                 <BaseInput id="quick-minutes" name="minutes" type="number" defaultValue="5" />
-              </BaseField>
-            </>
-          ) : null}
-
-          {section === 'releaseNotes' ? (
-            <>
-              <BaseField htmlFor="quick-title" label={t('titleLabel')}>
-                <BaseInput
-                  id="quick-title"
-                  name="title"
-                  value={title}
-                  onChange={(event) => onTitleChange(event.target.value)}
-                  required
-                />
-              </BaseField>
-              <BaseField htmlFor="quick-slug" label={t('slug')}>
-                <BaseInput
-                  id="quick-slug"
-                  name="slug"
-                  value={slug}
-                  onChange={(event) => {
-                    setSlugTouched(true)
-                    setSlug(event.target.value)
-                  }}
-                  required
-                />
-              </BaseField>
-              <BaseField htmlFor="quick-version" label={t('version')}>
-                <BaseInput id="quick-version" name="version" defaultValue="1.0.0" required />
-              </BaseField>
-              <BaseField htmlFor="quick-summary" label={t('summary')}>
-                <BaseTextarea id="quick-summary" name="summary" required rows={2} />
-              </BaseField>
-              <BaseField htmlFor="quick-body" label={t('content')}>
-                <BaseTextarea id="quick-body" name="body" required rows={4} />
-              </BaseField>
-              <BaseField htmlFor="quick-minutes" label={t('minutes')}>
-                <BaseInput id="quick-minutes" name="minutes" type="number" defaultValue="3" />
               </BaseField>
             </>
           ) : null}

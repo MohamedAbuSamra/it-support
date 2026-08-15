@@ -13,6 +13,7 @@ export interface ResourceListItem {
   description: string
   body?: string
   href?: string
+  meta?: string
 }
 
 function addSectionFor(collection: CollectionKey): PublisherAddSection {
@@ -57,7 +58,9 @@ export function ResourceListView({
         items={items}
         hrefPrefix={hrefPrefix}
         deleteKind={
-          collection === 'gettingStarted' || collection === 'guides' ? collection : undefined
+          collection === 'gettingStarted' || collection === 'guides' || collection === 'releaseNotes'
+            ? collection
+            : undefined
         }
       />
     </div>
