@@ -1,5 +1,6 @@
 'use client'
 
+import { ImagePlus } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import type { UploadKind } from '@aumet-help/shared'
@@ -114,14 +115,64 @@ export function MediaField({
   const previewSrc =
     kind === 'image' ? localPreview || (value ? resolveMediaSrc(value) : '') : ''
 
+  const filePicker = (
+    <>
+      <BaseButton type="button" variant="outline" size="sm" asChild>
+        <label
+          htmlFor={fileId}
+          className={
+            uploading || !canUploadFile ? 'pointer-events-none opacity-50' : 'cursor-pointer'
+          }
+        >
+          {t('chooseFile')}
+        </label>
+      </BaseButton>
+      <input
+        id={fileId}
+        type="file"
+        accept={accept}
+        disabled={uploading || !canUploadFile}
+        className="sr-only"
+        onChange={(event) => {
+          void onFileChange(event.target.files?.[0] ?? null)
+          event.target.value = ''
+        }}
+      />
+      {uploading ? (
+        <BaseButton type="button" variant="outline" size="sm" disabled loading>
+          {t('uploading')}
+        </BaseButton>
+      ) : null}
+    </>
+  )
+
   return (
     <BaseField htmlFor={urlId} label={label}>
       <input type="hidden" name={name} value={value} required={required} />
       <div className="space-y-3">
-        {previewSrc ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={previewSrc} alt="" className="app-media-preview" />
-        ) : null}
+        {kind === 'image' ? (
+          <div className="app-media-row">
+            <div className="app-media-thumb" aria-hidden={!previewSrc}>
+              {previewSrc ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={previewSrc} alt="" className="app-media-thumb-img" />
+              ) : (
+                <div className="app-media-thumb-empty">
+                  <ImagePlus className="h-5 w-5" aria-hidden />
+                </div>
+              )}
+            </div>
+            <div className="app-media-controls">
+              <div className="flex flex-wrap items-center gap-2">{filePicker}</div>
+              <p className="app-media-hint">
+                {!canUploadFile ? t('uploadNeedAppSlug') : t('uploadImageHintShort')}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">{filePicker}</div>
+        )}
+
         {value && kind === 'video' ? (
           <p className="truncate font-mono text-xs text-muted-foreground">{value}</p>
         ) : null}
@@ -130,7 +181,7 @@ export function MediaField({
           id={urlId}
           type="url"
           value={urlDraft}
-          placeholder="https:// or /v1/media/…"
+          placeholder={t('mediaUrlPlaceholder')}
           onChange={(event) => setUrlDraft(event.target.value)}
           onBlur={applyUrl}
           onKeyDown={(event) => {
@@ -140,46 +191,13 @@ export function MediaField({
             }
           }}
         />
-
-        <div className="flex flex-wrap items-center gap-3">
-          <BaseButton type="button" variant="outline" size="sm" asChild>
-            <label
-              htmlFor={fileId}
-              className={
-                uploading || !canUploadFile
-                  ? 'pointer-events-none opacity-50'
-                  : 'cursor-pointer'
-              }
-            >
-              {t('chooseFile')}
-            </label>
-          </BaseButton>
-          <input
-            id={fileId}
-            type="file"
-            accept={accept}
-            disabled={uploading || !canUploadFile}
-            className="sr-only"
-            onChange={(event) => {
-              void onFileChange(event.target.files?.[0] ?? null)
-              event.target.value = ''
-            }}
-          />
-          {uploading ? (
-            <BaseButton type="button" variant="outline" disabled loading>
-              {t('uploading')}
-            </BaseButton>
-          ) : null}
-        </div>
       </div>
       {error ? <p className="mt-1.5 text-xs text-destructive">{error}</p> : null}
-      <p className="mt-1.5 text-xs text-muted-foreground">
-        {!canUploadFile
-          ? t('uploadNeedAppSlug')
-          : kind === 'image'
-            ? t('uploadImageHint')
-            : t('uploadVideoHint')}
-      </p>
+      {kind === 'video' ? (
+        <p className="mt-1.5 text-xs text-muted-foreground">
+          {!canUploadFile ? t('uploadNeedAppSlug') : t('uploadVideoHint')}
+        </p>
+      ) : null}
     </BaseField>
   )
 }

@@ -129,6 +129,8 @@
     "uploadFailed": "Upload failed",
     "uploadLogoHint": "JPEG, PNG, WebP, or GIF — max 2 MB",
     "uploadImageHint": "Paste a photo URL or upload a file (JPEG, PNG, WebP, GIF — max 2 MB).",
+    "uploadImageHintShort": "JPEG, PNG, WebP, or GIF — max 2 MB",
+    "mediaUrlPlaceholder": "Or paste an image URL",
     "uploadVideoHint": "Paste a video URL or upload a file (MP4, WebM, MOV — max 100 MB).",
     "uploadNeedAppSlug": "Set the app access slug first so files upload under aumet-help/{app-slug}/image|video.",
     "invalidMediaUrl": "Enter a valid http(s) URL",
