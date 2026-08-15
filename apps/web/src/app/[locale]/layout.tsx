@@ -60,7 +60,7 @@ export default async function LocaleLayout({
       data-scroll-behavior="smooth"
     >
       <body className={isArabic ? 'font-arabic' : 'font-latin'}>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <AppProviders role={role} languages={languages}>
             {children}
           </AppProviders>

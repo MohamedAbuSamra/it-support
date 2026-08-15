@@ -7,6 +7,7 @@ import {
 } from 'sequelize'
 import {
   optionalForeignKey,
+  requiredJsonObject,
   requiredString,
   requiredText,
   serialId,
@@ -19,6 +20,7 @@ import { tableOptions } from '../shared/options.js'
 export class Solution extends Model<InferAttributes<Solution>, InferCreationAttributes<Solution>> {
   declare id: CreationOptional<number>
   declare name: string
+  declare names: Record<string, string>
   declare slug: string
   declare shortName: string
   declare tagline: string
@@ -37,6 +39,7 @@ export function initSolution(sequelize: Sequelize): typeof Solution {
     {
       id: serialId(),
       name: requiredString(120),
+      names: requiredJsonObject(),
       slug: { ...slugColumn(), validate: { is: /^[a-z0-9]+(?:-[a-z0-9]+)*$/ } },
       shortName: requiredString(40),
       tagline: requiredString(200),

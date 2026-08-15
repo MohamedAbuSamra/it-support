@@ -3,7 +3,12 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
 import { usePathname, useRouter } from '@/i18n/navigation'
-import type { Solution } from '@aumet-help/shared'
+import {
+  canonicalSolutionName,
+  parseLocaleNameMap,
+  type Language,
+  type Solution,
+} from '@aumet-help/shared'
 import {
   BaseButton,
   BaseDialog,
@@ -15,6 +20,7 @@ import {
   BaseInput,
 } from '@/components/base'
 import { APP_ACCESS_PREFIX } from '@/config/apps'
+import { languagesController } from '@/controllers/languages'
 import { categoriesController, solutionsController } from '@/controllers/shared'
 import { ApiError } from '@/models/shared'
 import { ImageUploadField } from '@/views/publisher/MediaField'
@@ -28,6 +34,10 @@ function slugify(value: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 80)
+}
+
+function defaultLanguageCode(languages: Language[]): string {
+  return languages.find((item) => item.code === 'en')?.code ?? languages[0]?.code ?? 'en'
 }
 
 export function AppFormDialog({
@@ -47,7 +57,8 @@ export function AppFormDialog({
   const pathname = usePathname()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [name, setName] = useState('')
+  const [languages, setLanguages] = useState<Language[]>([])
+  const [names, setNames] = useState<Record<string, string>>({})
   const [slug, setSlug] = useState('')
   const [slugTouched, setSlugTouched] = useState(false)
   const [logoUrl, setLogoUrl] = useState('')
@@ -56,21 +67,34 @@ export function AppFormDialog({
     if (!open) return
     setError('')
     setLoading(false)
-    if (mode === 'edit' && app) {
-      setName(app.name)
-      setSlug(app.slug)
-      setSlugTouched(true)
-      setLogoUrl(app.logoUrl)
-      return
-    }
-    setName('')
-    setSlug('')
-    setSlugTouched(false)
-    setLogoUrl('')
-  }, [open, mode, app])
+    setSlugTouched(mode === 'edit')
+    void (async () => {
+      try {
+        const enabled = await languagesController.listEnabled()
+        setLanguages(enabled)
+        if (mode === 'edit' && app) {
+          const existing = parseLocaleNameMap(app.names)
+          if (!existing.en && app.name) existing.en = app.name
+          setNames(
+            Object.fromEntries(enabled.map((item) => [item.code, existing[item.code] ?? ''])),
+          )
+          setSlug(app.slug)
+          setLogoUrl(app.logoUrl)
+          return
+        }
+        setNames(Object.fromEntries(enabled.map((item) => [item.code, ''])))
+        setSlug('')
+        setLogoUrl('')
+      } catch (caught) {
+        setError(caught instanceof ApiError ? caught.message : t('loadFailed'))
+      }
+    })()
+  }, [open, mode, app, t])
 
-  const onNameChange = (value: string) => {
-    setName(value)
+  const primaryCode = defaultLanguageCode(languages)
+
+  const onPrimaryNameChange = (value: string) => {
+    setNames((current) => ({ ...current, [primaryCode]: value }))
     if (!slugTouched) setSlug(slugify(value))
   }
 
@@ -79,7 +103,13 @@ export function AppFormDialog({
     setError('')
     setLoading(true)
     try {
-      const appName = name.trim()
+      const nextNames = parseLocaleNameMap(names)
+      const appName = canonicalSolutionName(nextNames)
+      if (!appName) {
+        setError(tNav('appNameRequired'))
+        setLoading(false)
+        return
+      }
       const appSlug = slug || slugify(appName)
       const nextLogoUrl = logoUrl.trim()
       if (!nextLogoUrl) {
@@ -104,6 +134,7 @@ export function AppFormDialog({
         }
         await solutionsController.put(app.id, {
           name: appName,
+          names: nextNames,
           slug: appSlug,
           shortName: app.shortName || appName.slice(0, 40) || 'App',
           tagline: app.tagline || appName,
@@ -130,6 +161,7 @@ export function AppFormDialog({
         }))
       await solutionsController.post({
         name: appName,
+        names: nextNames,
         slug: appSlug,
         shortName: appName.slice(0, 40) || 'App',
         tagline: appName,
@@ -160,15 +192,35 @@ export function AppFormDialog({
         </BaseDialogHeader>
 
         <form className="mt-4 space-y-3" onSubmit={(event) => void onSubmit(event)}>
-          <BaseField htmlFor="app-form-name" label={t('name')}>
-            <BaseInput
-              id="app-form-name"
-              name="name"
-              value={name}
-              onChange={(event) => onNameChange(event.target.value)}
-              required
-            />
-          </BaseField>
+          {languages.map((language) => {
+            const fieldId = `app-form-name-${language.code}`
+            const isPrimary = language.code === primaryCode
+            return (
+              <BaseField
+                key={language.id}
+                htmlFor={fieldId}
+                label={tNav('appNameInLanguage', { language: language.label })}
+              >
+                <BaseInput
+                  id={fieldId}
+                  name={`names.${language.code}`}
+                  value={names[language.code] ?? ''}
+                  dir={language.direction}
+                  required={isPrimary}
+                  onChange={(event) => {
+                    if (isPrimary) onPrimaryNameChange(event.target.value)
+                    else {
+                      setNames((current) => ({
+                        ...current,
+                        [language.code]: event.target.value,
+                      }))
+                    }
+                  }}
+                />
+              </BaseField>
+            )
+          })}
+          <p className="app-muted">{tNav('appNamesHint')}</p>
           <BaseField htmlFor="app-form-slug" label={t('accessSlug')}>
             <div className="flex overflow-hidden rounded-xl border border-input bg-card shadow-sm focus-within:ring-2 focus-within:ring-ring">
               <span className="inline-flex shrink-0 items-center border-e border-input bg-muted px-3 text-sm text-muted-foreground">

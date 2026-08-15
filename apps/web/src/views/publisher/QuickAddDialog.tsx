@@ -155,6 +155,7 @@ export function QuickAddDialog({
         }
         await solutionsController.post({
           name: appName,
+          names: { en: appName },
           slug: appSlug,
           shortName: appName.slice(0, 40) || 'App',
           tagline: appName,

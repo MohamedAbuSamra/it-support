@@ -40,16 +40,32 @@ export const mediaUrlSchema = z
     { message: 'Must be an http(s) URL or /v1/media path' },
   )
 
-export const solutionBody = z.object({
-  name: z.string().trim().min(1).max(120),
-  slug: slugSchema,
-  shortName: z.string().trim().min(1).max(40),
-  tagline: z.string().trim().min(1).max(200),
-  description: z.string().trim().min(1).max(2000),
-  accent: z.string().trim().min(1).max(32),
-  logoUrl: mediaUrlSchema,
-  categoryId: idSchema,
-})
+export const localeNameMapSchema = z
+  .record(z.string().regex(/^[a-z]{2}(?:-[a-z]{2})?$/), z.string().trim().max(120))
+  .default({})
+
+export const solutionBody = z
+  .object({
+    name: z.string().trim().max(120).optional().default(''),
+    names: localeNameMapSchema,
+    slug: slugSchema,
+    shortName: z.string().trim().min(1).max(40),
+    tagline: z.string().trim().min(1).max(200),
+    description: z.string().trim().min(1).max(2000),
+    accent: z.string().trim().min(1).max(32),
+    logoUrl: mediaUrlSchema,
+    categoryId: idSchema,
+  })
+  .superRefine((value, ctx) => {
+    const hasLocalized = Object.values(value.names).some((name) => name.trim())
+    if (!hasLocalized && !value.name.trim()) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['names'],
+        message: 'Add the app name in at least one language',
+      })
+    }
+  })
 
 export const moduleBody = z.object({
   slug: slugSchema,

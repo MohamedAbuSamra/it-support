@@ -44,11 +44,13 @@ describe.skipIf(!databaseUrl)('normalized catalog persistence', () => {
       tagline: 'Ops hub',
       description: 'Internal ops',
       accent: '#04bca6',
+      names: { en: 'Pulse' },
       logoUrl: 'https://placehold.co/80x80',
       categoryId: category.id,
     })
     expect(solution.categoryId).toBe(category.id)
     expect(solution.category).toBe('Commerce')
+    expect(solution.names).toEqual({ en: 'Pulse' })
     const page = await solutions.list({ page: 1, limit: 20 })
     expect(page.meta.total).toBeGreaterThanOrEqual(1)
     expect(page.data.some((row) => row.id === solution.id)).toBe(true)

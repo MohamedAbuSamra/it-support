@@ -276,6 +276,7 @@ export function AdminCatalogPanel() {
       const name = formString(form, 'name')
       await solutionsController.post({
         name,
+        names: { en: name },
         slug: formString(form, 'slug') || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
         shortName: formString(form, 'shortName') || name.slice(0, 40),
         tagline: formString(form, 'tagline') || name,

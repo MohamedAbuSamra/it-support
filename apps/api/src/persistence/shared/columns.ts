@@ -113,3 +113,11 @@ export function slugColumn(): ModelAttributeColumnOptions {
     allowNull: false,
   }
 }
+
+export function requiredJsonObject(): ModelAttributeColumnOptions {
+  return {
+    type: DataTypes.JSONB,
+    allowNull: false,
+    defaultValue: {},
+  }
+}

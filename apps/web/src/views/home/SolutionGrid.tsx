@@ -3,7 +3,8 @@
 import type { Solution } from '@aumet-help/shared'
 import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
+import { localizedSolutionName } from '@aumet-help/shared'
 import { BaseLink } from '@/components/base'
 import { AppCardActions } from '@/views/apps/AppCardActions'
 import { resolveMediaSrc } from '@/utils/media'
@@ -33,21 +34,24 @@ function AppLogo({ app }: { app: Solution }) {
 
 export function SolutionGrid({ solutions }: { solutions: Solution[] }) {
   const t = useTranslations('nav')
+  const locale = useLocale()
 
   return (
     <div className="app-grid-cards">
-      {solutions.map((item) => (
+      {solutions.map((item) => {
+        const name = localizedSolutionName(item.names, locale, item.name)
+        return (
         <article key={item.id} className="app-app-card">
           <BaseLink
             href={`/apps/${item.slug}`}
             className="app-app-media"
-            aria-label={item.name}
+            aria-label={name}
           >
             <AppLogo app={item} />
           </BaseLink>
           <div className="app-app-body">
             <BaseLink href={`/apps/${item.slug}`} className="app-app-content">
-              <h3 className="app-app-name">{item.name}</h3>
+              <h3 className="app-app-name">{name}</h3>
               <span className="app-app-open">
                 {t('openAppHelp')}
                 <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden />
@@ -56,7 +60,8 @@ export function SolutionGrid({ solutions }: { solutions: Solution[] }) {
             <AppCardActions app={item} />
           </div>
         </article>
-      ))}
+        )
+      })}
     </div>
   )
 }

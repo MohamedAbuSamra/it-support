@@ -62,6 +62,7 @@ export interface Page<T> {
 export interface Solution {
   id: EntityId
   name: string
+  names: Record<string, string>
   slug: string
   shortName: string
   tagline: string
@@ -70,6 +71,32 @@ export interface Solution {
   logoUrl: string
   categoryId: EntityId | null
   category: string
+}
+
+/** Locale code → translated string, e.g. `{ en: "Pulse", ar: "نبض", fr: "Pulse" }`. */
+export function parseLocaleNameMap(value: unknown): Record<string, string> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  const next: Record<string, string> = {}
+  for (const [code, name] of Object.entries(value as Record<string, unknown>)) {
+    if (typeof name !== 'string') continue
+    const trimmed = name.trim()
+    if (!trimmed) continue
+    next[code] = trimmed
+  }
+  return next
+}
+
+export function canonicalSolutionName(names: Record<string, string>, fallback = ''): string {
+  return names.en?.trim() || Object.values(names).find(Boolean) || fallback
+}
+
+export function localizedSolutionName(
+  names: Record<string, string> | undefined,
+  locale: string,
+  fallback = '',
+): string {
+  const map = names ?? {}
+  return map[locale]?.trim() || canonicalSolutionName(map, fallback)
 }
 
 export interface Module {

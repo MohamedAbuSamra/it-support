@@ -2,8 +2,9 @@
 
 import { Trash2 } from 'lucide-react'
 import { useRouter } from '@/i18n/navigation'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useState, type MouseEvent } from 'react'
+import { localizedSolutionName } from '@aumet-help/shared'
 import {
   BaseButton,
   BaseDialog,
@@ -19,15 +20,17 @@ export function DeleteAppButton({
   app,
   variant = 'button',
 }: {
-  app: { id: number; name: string }
+  app: { id: number; name: string; names?: Record<string, string> }
   variant?: 'button' | 'icon' | 'card' | 'badge' | 'footer'
 }) {
   const { isPublisher } = useAuth()
   const t = useTranslations('nav')
+  const locale = useLocale()
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const displayName = localizedSolutionName(app.names, locale, app.name)
 
   if (!isPublisher) return null
 
@@ -113,7 +116,7 @@ export function DeleteAppButton({
           <BaseDialogHeader>
             <BaseDialogTitle>{t('deleteAppConfirmTitle')}</BaseDialogTitle>
             <BaseDialogDescription>
-              {t('deleteAppConfirmBody', { name: app.name })}
+              {t('deleteAppConfirmBody', { name: displayName })}
             </BaseDialogDescription>
           </BaseDialogHeader>
           {error ? <p className="mt-2 text-sm text-destructive">{error}</p> : null}
