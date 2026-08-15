@@ -138,7 +138,7 @@
     "uploadImageHintShort": "JPEG أو PNG أو WebP أو GIF — بحد أقصى 2 ميجابايت",
     "mediaUrlPlaceholder": "أو الصق رابط الصورة",
     "uploadVideoHint": "الصق رابط فيديو أو ارفع ملفًا (MP4 أو WebM أو MOV — بحد أقصى 100 ميجابايت).",
-    "uploadNeedAppSlug": "حدّد معرّف الوصول للتطبيق أولاً ليُرفع الملف تحت aumet-help/{app-slug}/image|video.",
+    "uploadNeedAppSlug": "حدّد معرّف الوصول أولاً، ثم اختر ملفًا.",
     "invalidMediaUrl": "أدخل رابط http(s) صالحًا",
     "logoRequired": "أضف رابط شعار أو ارفع شعارًا قبل الحفظ",
     "videoRequired": "أضف رابط فيديو أو ارفع فيديو قبل الحفظ",

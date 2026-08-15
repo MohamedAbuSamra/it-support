@@ -138,7 +138,7 @@
     "uploadImageHintShort": "JPEG, PNG, WebP ou GIF — 2 Mo max",
     "mediaUrlPlaceholder": "Ou collez une URL d'image",
     "uploadVideoHint": "Collez une URL de vidéo ou téléversez un fichier (MP4, WebM, MOV — 100 Mo max).",
-    "uploadNeedAppSlug": "Définissez d'abord l'identifiant d'accès de l'app pour téléverser sous aumet-help/{app-slug}/image|video.",
+    "uploadNeedAppSlug": "Définissez d'abord l'identifiant d'accès, puis choisissez un fichier.",
     "invalidMediaUrl": "Saisissez une URL http(s) valide",
     "logoRequired": "Ajoutez une URL de logo ou téléversez un logo avant d'enregistrer",
     "videoRequired": "Ajoutez une URL de vidéo ou téléversez une vidéo avant d'enregistrer",
