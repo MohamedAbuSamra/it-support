@@ -23,6 +23,7 @@
     "adminLogin": "Connexion",
     "staff": "Admin",
     "staffSignIn": "Connexion admin",
+    "settings": "Paramètres",
     "logOut": "Déconnexion",
     "logOutConfirmTitle": "Se déconnecter ?",
     "logOutConfirmBody": "Vous devrez vous reconnecter pour publier du contenu.",
@@ -205,5 +206,15 @@
     "summary": "Résumé",
     "loadFailed": "Impossible de charger le catalogue.",
     "saveFailed": "Enregistrement impossible. Vérifiez les champs et réessayez."
+  },
+  "settings": {
+    "title": "Paramètres",
+    "signedInAs": "Connecté en tant que {name}",
+    "languages": "Langues",
+    "languagesHint": "Activez ou désactivez une langue dans la barre de navigation publique. Au moins une doit rester active.",
+    "languageOn": "Activée",
+    "languageOff": "Désactivée",
+    "loadFailed": "Impossible de charger les langues.",
+    "saveFailed": "Enregistrement impossible. Réessayez."
   }
 }

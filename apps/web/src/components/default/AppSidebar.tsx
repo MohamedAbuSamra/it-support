@@ -8,6 +8,7 @@ import {
   LogOut,
   Newspaper,
   Rocket,
+  Settings,
   X,
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -126,15 +127,21 @@ export function AppSidebar({ open, onClose }: { open: boolean; onClose: () => vo
 
             <div className="app-admin-actions">
               {isPublisher ? (
-                <BaseButton
-                  type="button"
-                  variant="ghost"
-                  className="app-admin-logout"
-                  onClick={() => setLogoutOpen(true)}
-                >
-                  <LogOut className="h-4 w-4" aria-hidden />
-                  {t('logOut')}
-                </BaseButton>
+                <>
+                  <BaseLink href="/settings" onClick={onClose} className="app-admin-settings">
+                    <Settings className="h-4 w-4" aria-hidden />
+                    {t('settings')}
+                  </BaseLink>
+                  <BaseButton
+                    type="button"
+                    variant="ghost"
+                    className="app-admin-logout"
+                    onClick={() => setLogoutOpen(true)}
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden />
+                    {t('logOut')}
+                  </BaseButton>
+                </>
               ) : (
                 <BaseButton
                   type="button"

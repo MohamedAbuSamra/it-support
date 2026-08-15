@@ -23,6 +23,7 @@
     "adminLogin": "Sign in",
     "staff": "Admin",
     "staffSignIn": "Admin login",
+    "settings": "Settings",
     "logOut": "Log out",
     "logOutConfirmTitle": "Log out?",
     "logOutConfirmBody": "You will need to sign in again to publish content.",
@@ -205,5 +206,15 @@
     "summary": "Summary",
     "loadFailed": "Could not load catalog.",
     "saveFailed": "Could not save. Check the fields and try again."
+  },
+  "settings": {
+    "title": "Settings",
+    "signedInAs": "Signed in as {name}",
+    "languages": "Languages",
+    "languagesHint": "Turn a language on or off for the public navbar. At least one must stay on.",
+    "languageOn": "On",
+    "languageOff": "Off",
+    "loadFailed": "Could not load languages.",
+    "saveFailed": "Could not save. Try again."
   }
 }
