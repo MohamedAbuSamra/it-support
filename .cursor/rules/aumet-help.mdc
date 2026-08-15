@@ -12,7 +12,7 @@ N-tier TypeScript help center (Fastify + Sequelize/PostgreSQL + Next.js). **Cano
 - Table `id` is SERIAL. `created_at`/`updated_at` DB defaults. Soft-delete with `deleted_at` (paranoid). Live unique indexes.
 - `solutions.categoryId` is an FK. Nested content `solutionId` comes from the parent module. Getting-started articles belong to an app, so `solutionId` is the real FK on that write.
 - Share column defs between models and migrations (clone each call). Paginate lists `{ data, meta }`.
-- Validate with Zod. Hash session tokens. Rate-limit login. Content join at `/join`; first admin once at `/join/admin`. No `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
+- Validate with Zod. Hash session tokens. Rate-limit login. Content join at `/join`. Invite the first admin with a `users` row. No `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
 - Vitest when behavior changes. Do not `next build` while `next dev` is running.
 - Views: no copied `div`s. Typed arrays + `.map()`. `BaseField` for label+control. Photos: `BaseImage` only — never a raw `<img>`.
 - **CSS lengths: `rem` only — never `px` (including Tailwind `[Npx]`).** Prefer scale tokens (`p-4`, `text-sm`, `h-10`).

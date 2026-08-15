@@ -23,7 +23,6 @@
     "adminLogin": "Sign in",
     "staff": "Admin",
     "staffSignIn": "Admin login",
-    "firstAdmin": "Create workspace",
     "logOut": "Log out",
     "logOutConfirmTitle": "Log out?",
     "logOutConfirmBody": "You will need to sign in again to publish content.",
@@ -149,8 +148,6 @@
   "join": {
     "title": "Publisher access",
     "description": "For admins who publish documentation. This is not a public account.",
-    "adminTitle": "Create the workspace admin",
-    "adminDescription": "One-time owner setup. After this, admins sign in from the drawer — readers never need an account.",
     "name": "Name",
     "email": "Email",
     "password": "Password",

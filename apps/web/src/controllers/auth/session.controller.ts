@@ -5,7 +5,6 @@ import {
   logout,
   refreshSession,
   registerContent,
-  registerFirstAdmin,
 } from '@/models/auth'
 
 export const sessionChallengeController = {
@@ -21,5 +20,4 @@ export const sessionController = {
 
 export const registrationController = {
   postContent: registerContent,
-  postFirstAdmin: registerFirstAdmin,
 }

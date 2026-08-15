@@ -5,5 +5,4 @@ export {
   logout,
   refreshSession,
   registerContent,
-  registerFirstAdmin,
 } from './session.model'

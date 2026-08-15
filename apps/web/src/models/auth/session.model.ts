@@ -41,15 +41,3 @@ export async function registerContent(input: {
   })
   return payload.user
 }
-
-export async function registerFirstAdmin(input: {
-  name: string
-  email: string
-  password: string
-}): Promise<SessionUser> {
-  const payload = await apiRequest<SessionResponse>(apiPaths.adminRegistrations, {
-    method: 'POST',
-    body: input,
-  })
-  return payload.user
-}

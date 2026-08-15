@@ -23,7 +23,6 @@
     "adminLogin": "Connexion",
     "staff": "Admin",
     "staffSignIn": "Connexion admin",
-    "firstAdmin": "Créer l'espace",
     "logOut": "Déconnexion",
     "logOutConfirmTitle": "Se déconnecter ?",
     "logOutConfirmBody": "Vous devrez vous reconnecter pour publier du contenu.",
@@ -149,8 +148,6 @@
   "join": {
     "title": "Accès éditeur",
     "description": "Pour les admins qui publient de la documentation. Ce n'est pas un compte public.",
-    "adminTitle": "Créer l'admin de l'espace",
-    "adminDescription": "Configuration unique du propriétaire. Ensuite, les admins se connectent depuis le tiroir — les lecteurs n'ont pas besoin de compte.",
     "name": "Nom",
     "email": "E-mail",
     "password": "Mot de passe",

@@ -87,5 +87,5 @@ Every n-tier folder has `AGENTS.md` (and usually `README.md`). Cursor rules live
 
 **UI:** lengths in `rem` only (no `px`). Mobile-first responsive. Views use `@/components/base` only.
 
-Add a row to `users` (`name`, `email`, no password, no id), or open `/en/join/admin` once to create the first admin (not linked in the UI). Content writers join at `/en/join`. Readers do not need an account. Sign in at `/en/login`.
+Add a row to `users` (`name`, `email`, no password, no id) to invite the first admin. Content writers join at `/en/join`. Readers do not need an account. Sign in at `/en/login`.
 

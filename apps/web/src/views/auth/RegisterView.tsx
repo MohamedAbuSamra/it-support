@@ -18,11 +18,9 @@ import {
   BaseTextLink,
 } from '@/components/base'
 
-type RegisterKind = 'content' | 'admin'
-
 const fields = ['name', 'email', 'password'] as const
 
-export function RegisterView({ kind }: { kind: RegisterKind }) {
+export function RegisterView() {
   const t = useTranslations('join')
   const router = useRouter()
   const [name, setName] = useState('')
@@ -39,9 +37,7 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
     setError('')
     setLoading(true)
     try {
-      const input = { name, email, password }
-      if (kind === 'admin') await registrationController.postFirstAdmin(input)
-      else await registrationController.postContent(input)
+      await registrationController.postContent({ name, email, password })
       router.push('/')
       router.refresh()
     } catch (caught) {
@@ -55,10 +51,8 @@ export function RegisterView({ kind }: { kind: RegisterKind }) {
     <BaseAuthStage>
       <BaseCard className="app-auth-card">
         <BaseCardHeader className="text-center">
-          <BaseCardTitle>{kind === 'admin' ? t('adminTitle') : t('title')}</BaseCardTitle>
-          <BaseCardDescription>
-            {kind === 'admin' ? t('adminDescription') : t('description')}
-          </BaseCardDescription>
+          <BaseCardTitle>{t('title')}</BaseCardTitle>
+          <BaseCardDescription>{t('description')}</BaseCardDescription>
         </BaseCardHeader>
         <BaseCardContent>
           <form className="app-form-stack" onSubmit={(event) => void onSubmit(event)}>
