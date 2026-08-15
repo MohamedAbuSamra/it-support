@@ -9,7 +9,7 @@ alwaysApply: false
 - Lengths in **rem only**. Never `px` or Tailwind `[12px]`.
 - **RTL:** always logical `start` / `end` (`ps`/`pe`, `ms`/`me`, `text-start`). Never `left`/`right`/`pl`/`pr`/`text-left` for layout (see `web-rtl.mdc`). Exception: `left-1/2 -translate-x-1/2` for true centering; `rtl:` transform flips for drawers.
 - **App styles:** define shared patterns in `globals.css` `@layer components` as `app-*` classes. Do not copy long utility stacks in views.
-- Views use `@/components/base` only (`BaseCardLink`, `BaseAuthStage`, `BasePanelRow`, …). Never import `ui/` or `default/`.
+- Views use `@/components/base` only (`BaseCardLink`, `BaseAuthStage`, `BasePanelRow`, `BaseImage`, …). Never import `ui/` or `default/`. Photos always go through `BaseImage` so every aspect ratio fits without cropping.
 - Shell: `h-svh` + `overflow-hidden`; scroll only inside `main`. No `min-h-dvh` / `70dvh` inside the shell.
 - When splitting open/closed state into `app-*` classes, put **all breakpoint transforms on the state class** (e.g. `app-sidebar-closed` must include `lg:translate-x-0`). `cn()` cannot twMerge custom class names.
 - Clickable: `cursor-pointer` via `app-interactive` / Base links. Async: `BaseButton loading` / `BasePending`.

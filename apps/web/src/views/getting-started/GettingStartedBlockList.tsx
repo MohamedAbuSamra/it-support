@@ -9,6 +9,7 @@ import {
   type ContentBlockKind,
   type ContentBlockWrite,
 } from '@aumet-help/shared'
+import { BaseImage } from '@/components/base'
 import { resolveMediaSrc } from '@/utils/media'
 import { MediaSizeControl } from './MediaSizeControl'
 
@@ -155,8 +156,7 @@ function MediaPreview({
         data-editable={editable ? 'true' : undefined}
       >
         {kind === 'image' && src ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt="" className="app-block-media" />
+          <BaseImage src={src} alt="" layout="flow" />
         ) : null}
         {kind === 'video' && src ? (
           <video className="app-block-media" src={src} controls playsInline />

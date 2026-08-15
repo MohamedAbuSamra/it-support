@@ -6,8 +6,7 @@ import { useTranslations } from 'next-intl'
 import type { UploadKind } from '@aumet-help/shared'
 import { ApiError } from '@/models/shared'
 import { uploadMedia } from '@/models/uploads'
-import { BaseButton, BaseField, BaseInput } from '@/components/base'
-import { resolveMediaSrc } from '@/utils/media'
+import { BaseButton, BaseField, BaseImage, BaseInput } from '@/components/base'
 
 function isHttpUrl(value: string): boolean {
   try {
@@ -112,8 +111,7 @@ export function MediaField({
       ? 'image/jpeg,image/png,image/webp,image/gif'
       : 'video/mp4,video/webm,video/quicktime'
 
-  const previewSrc =
-    kind === 'image' ? localPreview || (value ? resolveMediaSrc(value) : '') : ''
+  const previewSrc = kind === 'image' ? localPreview || value : ''
 
   const filePicker = (
     <>
@@ -154,8 +152,7 @@ export function MediaField({
           <div className="app-media-row">
             <div className="app-media-thumb" aria-hidden={!previewSrc}>
               {previewSrc ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={previewSrc} alt="" className="app-media-thumb-img" />
+                <BaseImage src={previewSrc} alt="" />
               ) : (
                 <div className="app-media-thumb-empty">
                   <ImagePlus className="h-5 w-5" aria-hidden />

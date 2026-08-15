@@ -1,32 +1,23 @@
 'use client'
 
-import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { localizedText, type Solution } from '@aumet-help/shared'
-import { BaseLink } from '@/components/base'
+import { BaseImage, BaseLink } from '@/components/base'
 import { AppCardActions } from '@/views/apps/AppCardActions'
-import { resolveMediaSrc } from '@/utils/media'
 
 function AppLogo({ app }: { app: Solution }) {
-  const [failed, setFailed] = useState(false)
-  const src = app.logoUrl ? resolveMediaSrc(app.logoUrl) : ''
-
-  if (!src || failed) {
-    return (
-      <div className="app-app-logo-fallback" style={{ backgroundColor: app.accent }}>
-        {app.shortName.slice(0, 2).toUpperCase()}
-      </div>
-    )
-  }
+  const initials = (
+    <div className="app-app-logo-fallback" style={{ backgroundColor: app.accent }}>
+      {app.shortName.slice(0, 2).toUpperCase()}
+    </div>
+  )
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
+    <BaseImage
+      src={app.logoUrl}
       alt=""
-      className="app-app-logo"
-      onError={() => setFailed(true)}
+      fallback={initials}
     />
   )
 }

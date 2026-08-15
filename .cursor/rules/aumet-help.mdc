@@ -14,7 +14,7 @@ N-tier TypeScript help center (Fastify + Sequelize/PostgreSQL + Next.js). **Cano
 - Share column defs between models and migrations (clone each call). Paginate lists `{ data, meta }`.
 - Validate with Zod. Hash session tokens. Rate-limit login. Content join at `/join`; first admin once at `/join/admin`. No `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
 - Vitest when behavior changes. Do not `next build` while `next dev` is running.
-- Views: no copied `div`s. Typed arrays + `.map()`. `BaseField` for label+control.
+- Views: no copied `div`s. Typed arrays + `.map()`. `BaseField` for label+control. Photos: `BaseImage` only — never a raw `<img>`.
 - **CSS lengths: `rem` only — never `px` (including Tailwind `[Npx]`).** Prefer scale tokens (`p-4`, `text-sm`, `h-10`).
 - **RTL (EN/AR):** layout uses logical **`start` / `end`** only — never physical `left`/`right`/`pl`/`pr`/`text-left` in UI. See `web-rtl.mdc`.
 - **UI is mobile-first responsive** (phone → tablet → desktop), fluid root `rem`.

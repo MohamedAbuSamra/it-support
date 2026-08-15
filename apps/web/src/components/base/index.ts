@@ -54,3 +54,4 @@ export {
   BasePanelRow,
 } from '@/components/base/composites'
 export { BaseLocaleTextFields } from '@/components/base/LocaleTextFields'
+export { BaseImage } from '@/components/base/BaseImage'
