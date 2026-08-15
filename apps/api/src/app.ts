@@ -10,6 +10,7 @@ import {
   registerCatalogController,
   registerCategoryController,
   registerFeatureController,
+  registerGettingStartedController,
   registerGuideController,
   registerModuleController,
   registerReleaseNoteController,
@@ -64,6 +65,7 @@ export async function createApp(env: ApiEnv) {
   await registerGuideController(app)
   await registerVideoController(app)
   await registerReleaseNoteController(app)
+  await registerGettingStartedController(app)
   await registerCategoryController(app)
   await registerHealthController(app)
 

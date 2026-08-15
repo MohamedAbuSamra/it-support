@@ -4,6 +4,7 @@ import { registerCrudController } from '../shared/index.js'
 import {
   categoryBody,
   featureBody,
+  gettingStartedBody,
   guideBody,
   moduleBody,
   releaseNoteBody,
@@ -56,6 +57,14 @@ export async function registerReleaseNoteController(app: FastifyInstance): Promi
     basePath: apiPaths.releaseNotes,
     bodySchema: releaseNoteBody,
     service: app.services.releaseNotes,
+  })
+}
+
+export async function registerGettingStartedController(app: FastifyInstance): Promise<void> {
+  registerCrudController(app, {
+    basePath: apiPaths.gettingStarted,
+    bodySchema: gettingStartedBody,
+    service: app.services.gettingStarted,
   })
 }
 

@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { BaseButton } from '@/components/base'
 import { useAuth } from '@/providers/auth'
 import { AppFormDialog } from '@/views/apps/AppFormDialog'
+import { GettingStartedFormDialog } from '@/views/getting-started'
 import { QuickAddDialog } from './QuickAddDialog'
 
 export type PublisherAddSection =
@@ -27,7 +28,15 @@ const labelKeys: Record<PublisherAddSection, string> = {
   features: 'addFeature',
 }
 
-export function PublisherAddButton({ section }: { section: PublisherAddSection }) {
+export function PublisherAddButton({
+  section,
+  solutionId,
+  appSlug,
+}: {
+  section: PublisherAddSection
+  solutionId?: number
+  appSlug?: string
+}) {
   const { isPublisher } = useAuth()
   const t = useTranslations('nav')
   const [open, setOpen] = useState(false)
@@ -46,6 +55,14 @@ export function PublisherAddButton({ section }: { section: PublisherAddSection }
       </BaseButton>
       {section === 'apps' ? (
         <AppFormDialog mode="create" open={open} onOpenChange={setOpen} />
+      ) : section === 'gettingStarted' ? (
+        <GettingStartedFormDialog
+          mode="create"
+          open={open}
+          onOpenChange={setOpen}
+          solutionId={solutionId}
+          appSlug={appSlug}
+        />
       ) : (
         <QuickAddDialog section={section} open={open} onOpenChange={setOpen} />
       )}

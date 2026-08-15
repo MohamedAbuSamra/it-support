@@ -3,6 +3,8 @@ import type {
   CategoryWrite,
   Feature,
   FeatureWrite,
+  GettingStarted,
+  GettingStartedWrite,
   Guide,
   GuideWrite,
   Module,
@@ -23,6 +25,7 @@ import {
 } from '../repositories/catalog/index.js'
 import {
   createFeatureRepository,
+  createGettingStartedRepository,
   createGuideRepository,
   createReleaseNoteRepository,
   createVideoRepository,
@@ -43,6 +46,7 @@ export function createServices(env: ApiEnv) {
   const videos = createVideoRepository()
   const guides = createGuideRepository()
   const releaseNotes = createReleaseNoteRepository()
+  const gettingStarted = createGettingStartedRepository()
   const categories = createCategoryRepository()
   const languages = createLanguageRepository()
 
@@ -55,6 +59,7 @@ export function createServices(env: ApiEnv) {
       guides,
       videos,
       releaseNotes,
+      gettingStarted,
       categories,
     }),
     languages: createLanguageService(languages),
@@ -76,6 +81,9 @@ export function createServices(env: ApiEnv) {
     }),
     releaseNotes: createCrudService<ReleaseNote, ReleaseNoteWrite>(releaseNotes, {
       resourceName: 'Release note',
+    }),
+    gettingStarted: createCrudService<GettingStarted, GettingStartedWrite>(gettingStarted, {
+      resourceName: 'Getting started',
     }),
     categories: createCrudService<Category, CategoryWrite>(categories, {
       resourceName: 'Category',

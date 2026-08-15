@@ -6,6 +6,7 @@ import {
   releaseNotesClient,
   solutionsClient,
   videosClient,
+  gettingStartedClient,
 } from '@/models/catalog'
 import { createResourceController } from './crud.controller'
 
@@ -16,3 +17,4 @@ export const guidesController = createResourceController(guidesClient)
 export const videosController = createResourceController(videosClient)
 export const releaseNotesController = createResourceController(releaseNotesClient)
 export const categoriesController = createResourceController(categoriesClient)
+export const gettingStartedController = createResourceController(gettingStartedClient)

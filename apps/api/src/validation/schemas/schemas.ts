@@ -1,4 +1,4 @@
-import { defaultPageSize, hasLocaleText, maxPageSize } from '@aumet-help/shared'
+import { contentBlockKinds, defaultPageSize, hasLocaleText, maxPageSize } from '@aumet-help/shared'
 import { z } from 'zod'
 
 export const difficultySchema = z.enum(['beginner', 'intermediate', 'advanced'])
@@ -149,6 +149,75 @@ export const registerBody = z.object({
   email: z.string().trim().email(),
   password: z.string().min(8).max(200),
 })
+
+export const contentBlockKindSchema = z.enum(contentBlockKinds)
+
+export const contentBlockSchema = z
+  .object({
+    id: idSchema.optional(),
+    kind: contentBlockKindSchema,
+    titles: localeTextMapSchema(200),
+    body: localeTextMapSchema(8000),
+    mediaUrl: z.string().trim().max(500).optional().default(''),
+  })
+  .superRefine((value, ctx) => {
+    if (value.kind === 'text' && !hasLocaleText(value.body)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['body'],
+        message: 'Add text for this block',
+      })
+    }
+    if (value.kind === 'step' && !hasLocaleText(value.titles)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['titles'],
+        message: 'Add a step title',
+      })
+    }
+    if (value.kind === 'step' && !hasLocaleText(value.body)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['body'],
+        message: 'Add a step description',
+      })
+    }
+    if ((value.kind === 'image' || value.kind === 'video') && !value.mediaUrl.trim()) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['mediaUrl'],
+        message: 'Add a file or URL for this block',
+      })
+    }
+    if (value.mediaUrl && value.mediaUrl.trim()) {
+      const parsed = mediaUrlSchema.safeParse(value.mediaUrl)
+      if (!parsed.success) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['mediaUrl'],
+          message: 'Must be an http(s) URL or /v1/media path',
+        })
+      }
+    }
+  })
+
+export const gettingStartedBody = z
+  .object({
+    name: z.string().trim().max(120).optional().default(''),
+    names: localeTextMapSchema(120),
+    slug: slugSchema,
+    solutionId: idSchema,
+    blocks: z.array(contentBlockSchema).default([]),
+  })
+  .superRefine((value, ctx) => {
+    if (!hasLocaleText(value.names) && !value.name.trim()) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['names'],
+        message: 'Add the title in at least one language',
+      })
+    }
+  })
 
 export const searchQuery = z.object({
   q: z.string().default(''),

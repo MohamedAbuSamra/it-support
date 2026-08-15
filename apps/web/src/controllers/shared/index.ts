@@ -8,4 +8,5 @@ export {
   releaseNotesController,
   solutionsController,
   videosController,
+  gettingStartedController,
 } from './resources.controller'

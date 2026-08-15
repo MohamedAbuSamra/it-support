@@ -1,18 +1,22 @@
 import type { Sequelize } from 'sequelize'
 import { Category, initCategory, CatalogModule, initCatalogModule, Solution, initSolution } from './catalog/index.js'
 import {
+  ContentBlock,
   ContentStep,
   Feature,
   FeatureOutcome,
+  GettingStarted,
   Guide,
   ReleaseHighlight,
   ReleaseNote,
   Tag,
   Tagging,
   Video,
+  initContentBlock,
   initContentStep,
   initFeature,
   initFeatureOutcome,
+  initGettingStarted,
   initGuide,
   initReleaseHighlight,
   initReleaseNote,
@@ -34,9 +38,11 @@ export function initModels(sequelize: Sequelize): void {
   initGuide(sequelize)
   initVideo(sequelize)
   initReleaseNote(sequelize)
+  initGettingStarted(sequelize)
   initTag(sequelize)
   initTagging(sequelize)
   initContentStep(sequelize)
+  initContentBlock(sequelize)
   initFeatureOutcome(sequelize)
   initReleaseHighlight(sequelize)
   associateModels()
@@ -74,6 +80,9 @@ function associateModels(): void {
   ReleaseNote.hasMany(ReleaseHighlight, { foreignKey: 'releaseNoteId' })
   ReleaseHighlight.belongsTo(ReleaseNote, { foreignKey: 'releaseNoteId' })
 
+  Solution.hasMany(GettingStarted, { foreignKey: 'solutionId' })
+  GettingStarted.belongsTo(Solution, { foreignKey: 'solutionId', as: 'solution' })
+
   Tag.hasMany(Tagging, { foreignKey: 'tagId' })
   Tagging.belongsTo(Tag, { foreignKey: 'tagId', as: 'tag' })
 }
@@ -81,9 +90,11 @@ function associateModels(): void {
 export {
   CatalogModule,
   Category,
+  ContentBlock,
   ContentStep,
   Feature,
   FeatureOutcome,
+  GettingStarted,
   Guide,
   Language,
   ReleaseHighlight,

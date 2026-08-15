@@ -1,6 +1,6 @@
 export type AccessLevel = 'public' | 'private' | 'admin'
 export type UserRole = 'admin' | 'content'
-export type ContentType = 'feature' | 'guide' | 'video' | 'module' | 'release'
+export type ContentType = 'feature' | 'guide' | 'video' | 'module' | 'release' | 'gettingStarted'
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced'
 
 export const SESSION_COOKIE = 'aumet_help_session'
@@ -19,6 +19,7 @@ export const apiPaths = {
   guides: '/v1/guides',
   videos: '/v1/videos',
   releaseNotes: '/v1/release-notes',
+  gettingStarted: '/v1/getting-started',
   categories: '/v1/categories',
   languages: '/v1/languages',
   uploads: '/v1/uploads',
@@ -133,6 +134,35 @@ export interface Module {
   order: number
 }
 
+export type ContentBlockKind = 'text' | 'step' | 'image' | 'video'
+
+export const contentBlockKinds = ['text', 'step', 'image', 'video'] as const
+
+export interface ContentBlock {
+  id: EntityId
+  kind: ContentBlockKind
+  titles: LocaleTextMap
+  body: LocaleTextMap
+  mediaUrl: string
+}
+
+export type ContentBlockWrite = Omit<ContentBlock, 'id'> & { id?: EntityId }
+
+export function emptyContentBlock(kind: ContentBlockKind): ContentBlockWrite {
+  return { kind, titles: {}, body: {}, mediaUrl: '' }
+}
+
+export interface GettingStarted {
+  id: EntityId
+  solutionId: EntityId
+  solutionName: string
+  solutionSlug: string
+  name: string
+  names: LocaleTextMap
+  slug: string
+  blocks: ContentBlock[]
+}
+
 export interface GuideStep {
   id: EntityId
   title: string
@@ -237,6 +267,7 @@ export interface Catalog {
   guides: Guide[]
   videos: Video[]
   releaseNotes: ReleaseNote[]
+  gettingStarted: GettingStarted[]
   categories: Category[]
 }
 
@@ -283,6 +314,12 @@ export type GuideWrite = Omit<Guide, 'id' | 'updatedAt' | 'solutionId' | 'steps'
 }
 export type VideoWrite = Omit<Video, 'id' | 'updatedAt' | 'solutionId'>
 export type ReleaseNoteWrite = Omit<ReleaseNote, 'id'>
+export type GettingStartedWrite = Omit<
+  GettingStarted,
+  'id' | 'solutionName' | 'solutionSlug' | 'blocks'
+> & {
+  blocks: ContentBlockWrite[]
+}
 
 export function emptyCatalog(): Catalog {
   return {
@@ -292,6 +329,7 @@ export function emptyCatalog(): Catalog {
     guides: [],
     videos: [],
     releaseNotes: [],
+    gettingStarted: [],
     categories: [],
   }
 }

@@ -10,7 +10,7 @@ Keep layers (`controllers` → `services` → `repositories` / web `controllers`
 | --- | --- | --- | --- | --- | --- |
 | `auth/` | auth | auth | user, session | user, session | cookies, crypto |
 | `catalog/` | catalog + resource CRUD | catalog | category, solution, module | same | — |
-| `content/` | (via catalog CRUD) | — | feature, guide, video, release-note | same + relations | — |
+| `content/` | (via catalog CRUD) | — | feature, guide, video, release-note, getting-started | same + relations | — |
 | `languages/` | languages | languages | language | language | — |
 | `uploads/` | uploads | uploads | — | — | s3 |
 | `health/` | health | — | — | — | — |
@@ -25,7 +25,7 @@ Also: `domain/access/`, `validation/schemas/`.
 | --- | --- |
 | `controllers/` | `admin/`, `apps/`, `auth/`, `collection/`, `home/`, `languages/`, `layout/`, `search/`, `shared/` |
 | `models/` | `auth/`, `catalog/`, `languages/`, `uploads/`, `shared/` |
-| `views/` | `admin/`, `apps/`, `auth/`, `collection/`, `home/`, `publisher/`, `search/` |
+| `views/` | `admin/`, `apps/`, `auth/`, `collection/`, `getting-started/`, `home/`, `publisher/`, `search/` |
 | `config/` | `access/`, `apps/`, `routes/` |
 | `providers/` | `auth/`, `app/`, `languages/` |
 | `i18n/` | `routing/`, `navigation/`, `request/` |

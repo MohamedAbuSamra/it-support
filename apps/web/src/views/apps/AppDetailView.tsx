@@ -30,7 +30,7 @@ export async function AppDetailView({ app }: { app: Solution }) {
           </div>
         </div>
         <div className="app-app-identity-actions">
-          <PublisherAddButton section="gettingStarted" />
+          <PublisherAddButton section="gettingStarted" solutionId={app.id} appSlug={app.slug} />
           <AppDetailActions app={app} />
         </div>
       </header>

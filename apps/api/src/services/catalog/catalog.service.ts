@@ -3,6 +3,7 @@ import type {
   Category,
   ContentType,
   Feature,
+  GettingStarted,
   Guide,
   Module,
   ReleaseNote,
@@ -25,18 +26,21 @@ export function createCatalogService(deps: {
   guides: ReadableRepository<Guide>
   videos: ReadableRepository<Video>
   releaseNotes: ReadableRepository<ReleaseNote>
+  gettingStarted: ReadableRepository<GettingStarted>
   categories: ReadableRepository<Category>
 }) {
   async function getCatalog(): Promise<Catalog> {
-    const [solutions, modules, features, guides, videos, releaseNotes, categories] = await Promise.all([
-      deps.solutions.list(catalogPage),
-      deps.modules.list(catalogPage),
-      deps.features.list(catalogPage),
-      deps.guides.list(catalogPage),
-      deps.videos.list(catalogPage),
-      deps.releaseNotes.list(catalogPage),
-      deps.categories.list(catalogPage),
-    ])
+    const [solutions, modules, features, guides, videos, releaseNotes, gettingStarted, categories] =
+      await Promise.all([
+        deps.solutions.list(catalogPage),
+        deps.modules.list(catalogPage),
+        deps.features.list(catalogPage),
+        deps.guides.list(catalogPage),
+        deps.videos.list(catalogPage),
+        deps.releaseNotes.list(catalogPage),
+        deps.gettingStarted.list(catalogPage),
+        deps.categories.list(catalogPage),
+      ])
     return {
       solutions: solutions.data,
       modules: modules.data,
@@ -44,6 +48,7 @@ export function createCatalogService(deps: {
       guides: guides.data,
       videos: videos.data,
       releaseNotes: releaseNotes.data,
+      gettingStarted: gettingStarted.data,
       categories: categories.data,
     }
   }
@@ -73,6 +78,17 @@ export function createCatalogService(deps: {
       if ((filter === 'all' || filter === 'releases') && deps.releaseNotes.search) {
         for (const note of await deps.releaseNotes.search(q)) {
           push(results, 'release', note, note.summary, `/release-notes/${note.slug}`)
+        }
+      }
+      if (filter === 'all' && deps.gettingStarted.search) {
+        for (const article of await deps.gettingStarted.search(q)) {
+          push(
+            results,
+            'gettingStarted',
+            { id: article.id, title: article.name, slug: article.slug },
+            article.solutionName,
+            `/getting-started/${article.slug}`,
+          )
         }
       }
       if (filter === 'all' && deps.modules.search) {

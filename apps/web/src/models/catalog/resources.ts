@@ -14,6 +14,8 @@ import {
   type SolutionWrite,
   type Video,
   type VideoWrite,
+  type GettingStarted,
+  type GettingStartedWrite,
 } from '@aumet-help/shared'
 import { createCrudClient } from '@/models/shared'
 
@@ -24,3 +26,6 @@ export const guidesClient = createCrudClient<Guide, GuideWrite>(apiPaths.guides)
 export const videosClient = createCrudClient<Video, VideoWrite>(apiPaths.videos)
 export const releaseNotesClient = createCrudClient<ReleaseNote, ReleaseNoteWrite>(apiPaths.releaseNotes)
 export const categoriesClient = createCrudClient<Category, CategoryWrite>(apiPaths.categories)
+export const gettingStartedClient = createCrudClient<GettingStarted, GettingStartedWrite>(
+  apiPaths.gettingStarted,
+)

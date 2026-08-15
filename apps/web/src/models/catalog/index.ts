@@ -7,4 +7,5 @@ export {
   releaseNotesClient,
   solutionsClient,
   videosClient,
+  gettingStartedClient,
 } from './resources'

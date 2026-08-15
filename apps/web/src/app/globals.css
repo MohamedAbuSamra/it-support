@@ -479,6 +479,123 @@
     @apply max-w-3xl whitespace-pre-wrap text-base leading-7 text-foreground;
   }
 
+  .app-block-canvas {
+    @apply flex flex-col gap-3;
+  }
+
+  .app-block-list {
+    @apply flex flex-col gap-3;
+  }
+
+  .app-block-toolbar {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  .app-block {
+    @apply flex flex-col gap-3 rounded-xl border border-border bg-card p-3 transition-transform duration-200;
+  }
+
+  .app-block-chrome {
+    @apply flex flex-wrap items-center justify-between gap-2;
+  }
+
+  .app-block-kind {
+    @apply min-w-0 flex-1 text-sm font-medium;
+  }
+
+  .app-block-order-control {
+    @apply inline-flex h-10 shrink-0 overflow-hidden rounded-xl border border-border bg-muted;
+  }
+
+  .app-block-drag {
+    @apply inline-flex h-10 w-9 shrink-0 cursor-grab touch-none items-center justify-center border-0 bg-transparent text-muted-foreground transition-colors duration-200 hover:bg-accent hover:text-foreground;
+  }
+
+  .app-block-drag:active,
+  html.app-block-reordering .app-block-drag {
+    @apply cursor-grabbing;
+  }
+
+  .app-block-order-input {
+    @apply h-10 w-12 rounded-none border-0 border-s border-border bg-transparent px-1 text-center shadow-none tabular-nums;
+  }
+
+  .app-block-order-input::-webkit-outer-spin-button,
+  .app-block-order-input::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  .app-block-order-input[type='number'] {
+    appearance: textfield;
+  }
+
+  .app-block-remove {
+    @apply h-10 w-10 shrink-0 rounded-xl bg-destructive/10 text-destructive hover:bg-destructive hover:text-destructive-foreground;
+  }
+
+  .app-block-placeholder {
+    @apply rounded-xl border-2 border-dashed border-primary bg-primary-50;
+  }
+
+  .app-block-ghost {
+    @apply pointer-events-none fixed left-0 top-0 z-[80] flex items-center gap-2 rounded-xl border border-primary bg-card px-3 py-2.5 shadow-lift;
+  }
+
+  html.app-block-reordering {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .app-block-read {
+    @apply space-y-6;
+  }
+
+  .app-block-media {
+    @apply w-full rounded-xl;
+  }
+
+  .app-block-media-slot {
+    @apply flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-muted text-muted-foreground;
+  }
+
+  .app-block-builder {
+    @apply flex min-h-0 flex-1 flex-col gap-4 lg:flex-row;
+  }
+
+  .app-block-builder-edit,
+  .app-block-builder-view {
+    @apply flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto;
+  }
+
+  .app-block-builder-view {
+    @apply rounded-xl border border-border bg-muted p-3 lg:rounded-none lg:border-0 lg:border-s lg:bg-transparent lg:ps-4;
+  }
+
+  .app-block-builder-label {
+    @apply text-sm font-medium text-muted-foreground;
+  }
+
+  .app-block-builder-langs {
+    @apply h-auto w-full flex-wrap justify-start;
+  }
+
+  .app-block-builder-footer {
+    @apply flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border pt-3;
+  }
+
+  .app-block-preview-title {
+    @apply text-balance text-xl font-semibold tracking-tight;
+  }
+
+  .app-step {
+    @apply space-y-1;
+  }
+
+  .app-step-index {
+    @apply text-sm font-semibold text-primary;
+  }
+
   /* ——— overlays / menus / dialogs / tabs ——— */
   .app-overlay {
     @apply fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm;
@@ -498,6 +615,10 @@
 
   .app-dialog {
     @apply fixed left-1/2 top-1/2 z-50 grid w-[min(32rem,calc(100vw-2rem))] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl border border-border bg-card p-4 shadow-lift sm:p-6;
+  }
+
+  .app-dialog.app-dialog-builder {
+    @apply inset-0 left-0 top-0 flex h-svh w-full max-h-none max-w-none translate-x-0 translate-y-0 flex-col overflow-hidden rounded-none p-4 sm:p-6;
   }
 
   .app-dialog-close {

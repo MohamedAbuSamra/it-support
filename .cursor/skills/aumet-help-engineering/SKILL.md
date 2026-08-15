@@ -18,7 +18,7 @@ A migrations folder is not a data model. Do not ship JSON arrays for tags/steps/
 ## Non-negotiables
 
 1. **Schema lives in versioned Sequelize + Umzug migrations** with `up` and `down`. Never edit a migration that already ran; add a new file.
-2. **1NF:** no arrays in TEXT/JSON columns. Tags, steps, outcomes, highlights are child tables. Translatable copy is the exception: JSONB `{ en, ar, fr }` via `LocaleTextMap` helpers + `BaseLocaleTextFields` — do not add `*_translations` tables.
+2. **1NF:** no arrays in TEXT/JSON columns. Tags, steps, outcomes, highlights, and WYSIWYG `content_blocks` (`text` / `step` / `image` / `video`) are child tables. Translatable copy is the exception: JSONB `{ en, ar, fr }` via `LocaleTextMap` helpers + `BaseLocaleTextFields` — do not add `*_translations` tables.
 3. **Real FKs.** `solutions.categoryId` → `categories`. Content `solutionId` is taken from the parent module, not trusted from the client.
 4. **Define columns once** in `persistence/shared/columns.ts` (or `persistence/columns.ts` on older trees). Models and migrations import them. Helpers must return a **new object** each call (Sequelize mutates defs).
 5. **Repositories are async**, use transactions for multi-table writes, eager-load or batch-load children (no N+1).

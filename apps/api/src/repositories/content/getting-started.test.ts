@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'vitest'
+import { emptyContentBlock } from '@aumet-help/shared'
+import { gettingStartedBody } from '../../validation/schemas/index.js'
+
+describe('getting started body', () => {
+  const base = {
+    name: 'Welcome',
+    names: { en: 'Welcome', ar: 'مرحبا' },
+    slug: 'welcome',
+    solutionId: 1,
+  }
+
+  it('accepts text, step, image, and video blocks', () => {
+    const parsed = gettingStartedBody.parse({
+      ...base,
+      blocks: [
+        { kind: 'text', body: { en: 'Install the app.' } },
+        { kind: 'step', titles: { en: 'Open Pulse' }, body: { en: 'Tap the icon.' } },
+        { kind: 'image', mediaUrl: 'https://example.com/shot.png' },
+        { kind: 'video', mediaUrl: '/v1/media/aumet-help/pulse/video/clip.mp4' },
+      ],
+    })
+    expect(parsed.blocks).toHaveLength(4)
+    expect(parsed.blocks[0]?.kind).toBe('text')
+  })
+
+  it('rejects a text block with no copy', () => {
+    const result = gettingStartedBody.safeParse({
+      ...base,
+      blocks: [{ kind: 'text', body: {} }],
+    })
+    expect(result.success).toBe(false)
+  })
+
+  it('rejects an image block without a URL', () => {
+    const result = gettingStartedBody.safeParse({
+      ...base,
+      blocks: [emptyContentBlock('image')],
+    })
+    expect(result.success).toBe(false)
+  })
+})

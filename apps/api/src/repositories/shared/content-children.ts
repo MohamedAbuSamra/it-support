@@ -1,6 +1,8 @@
 import type { Transaction } from 'sequelize'
-import type { EntityId, GuideStep } from '@aumet-help/shared'
+import type { ContentBlock as ContentBlockEntity, ContentBlockWrite, EntityId, GuideStep } from '@aumet-help/shared'
+import { parseLocaleTextMap } from '@aumet-help/shared'
 import {
+  ContentBlock,
   ContentStep,
   FeatureOutcome,
   ReleaseHighlight,
@@ -8,7 +10,7 @@ import {
   Tagging,
 } from '../../persistence/models/index.js'
 
-export type ParentType = 'feature' | 'guide' | 'video' | 'release_note'
+export type ParentType = 'feature' | 'guide' | 'video' | 'release_note' | 'gettingStarted'
 
 export async function replaceTags(
   parentType: ParentType,
@@ -150,4 +152,50 @@ export async function deleteChildren(
 ): Promise<void> {
   await Tagging.destroy({ where: { parentType, parentId }, transaction })
   await ContentStep.destroy({ where: { parentType, parentId }, transaction })
+  await ContentBlock.destroy({ where: { parentType, parentId }, transaction })
+}
+
+export async function replaceBlocks(
+  parentType: ParentType,
+  parentId: EntityId,
+  blocks: ContentBlockWrite[],
+  transaction: Transaction,
+): Promise<void> {
+  await ContentBlock.destroy({ where: { parentType, parentId }, transaction })
+  await ContentBlock.bulkCreate(
+    blocks.map((block, index) => ({
+      parentType,
+      parentId,
+      kind: block.kind,
+      sortOrder: index,
+      titles: parseLocaleTextMap(block.titles),
+      body: parseLocaleTextMap(block.body),
+      mediaUrl: block.mediaUrl?.trim() || null,
+    })),
+    { transaction },
+  )
+}
+
+export async function loadBlocks(
+  parentType: ParentType,
+  parentIds: EntityId[],
+): Promise<Map<EntityId, ContentBlockEntity[]>> {
+  const result = new Map<EntityId, ContentBlockEntity[]>()
+  if (parentIds.length === 0) return result
+  const rows = await ContentBlock.findAll({
+    where: { parentType, parentId: parentIds },
+    order: [['sortOrder', 'ASC']],
+  })
+  for (const row of rows) {
+    const list = result.get(row.parentId) ?? []
+    list.push({
+      id: row.id,
+      kind: row.kind as ContentBlockEntity['kind'],
+      titles: parseLocaleTextMap(row.titles),
+      body: parseLocaleTextMap(row.body),
+      mediaUrl: row.mediaUrl ?? '',
+    })
+    result.set(row.parentId, list)
+  }
+  return result
 }

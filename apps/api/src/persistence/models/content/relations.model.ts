@@ -6,7 +6,7 @@ import {
   type InferCreationAttributes,
   type Sequelize,
 } from 'sequelize'
-import { foreignKey, requiredInt, requiredString, serialId, timestampFields } from '../../shared/columns.js'
+import { foreignKey, optionalString, requiredInt, requiredJsonObject, requiredString, serialId, timestampFields } from '../../shared/columns.js'
 import { tableOptions } from '../shared/options.js'
 
 export class Tag extends Model<InferAttributes<Tag>, InferCreationAttributes<Tag>> {
@@ -143,4 +143,42 @@ export function initReleaseHighlight(sequelize: Sequelize): typeof ReleaseHighli
     tableOptions(sequelize, 'release_highlights'),
   )
   return ReleaseHighlight
+}
+
+export class ContentBlock extends Model<
+  InferAttributes<ContentBlock>,
+  InferCreationAttributes<ContentBlock>
+> {
+  declare id: CreationOptional<number>
+  declare parentType: string
+  declare parentId: number
+  declare kind: string
+  declare sortOrder: number
+  declare titles: Record<string, string>
+  declare body: Record<string, string>
+  declare mediaUrl: string | null
+  declare createdAt: CreationOptional<Date>
+  declare updatedAt: CreationOptional<Date>
+  declare deletedAt: CreationOptional<Date | null>
+}
+
+export function initContentBlock(sequelize: Sequelize): typeof ContentBlock {
+  ContentBlock.init(
+    {
+      id: serialId(),
+      parentType: requiredString(32),
+      parentId: requiredInt(),
+      kind: {
+        ...requiredString(16),
+        validate: { isIn: [['text', 'step', 'image', 'video']] },
+      },
+      sortOrder: requiredInt(),
+      titles: requiredJsonObject(),
+      body: requiredJsonObject(),
+      mediaUrl: optionalString(500),
+      ...timestampFields(),
+    },
+    tableOptions(sequelize, 'content_blocks'),
+  )
+  return ContentBlock
 }
