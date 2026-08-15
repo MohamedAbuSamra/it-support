@@ -138,18 +138,42 @@ export type ContentBlockKind = 'text' | 'step' | 'image' | 'video'
 
 export const contentBlockKinds = ['text', 'step', 'image', 'video'] as const
 
+export const contentBlockMediaWidthPresets = [25, 50, 75, 100] as const
+export const defaultContentBlockMediaWidth = 100
+export const minContentBlockMediaWidth = 20
+export const maxContentBlockMediaWidth = 100
+
+export function parseMediaWidth(value: unknown): number {
+  const parsed = typeof value === 'number' ? value : Number(value)
+  if (!Number.isFinite(parsed)) return defaultContentBlockMediaWidth
+  return Math.min(
+    maxContentBlockMediaWidth,
+    Math.max(minContentBlockMediaWidth, Math.round(parsed)),
+  )
+}
+
 export interface ContentBlock {
   id: EntityId
   kind: ContentBlockKind
   titles: LocaleTextMap
   body: LocaleTextMap
   mediaUrl: string
+  mediaWidth: number
 }
 
-export type ContentBlockWrite = Omit<ContentBlock, 'id'> & { id?: EntityId }
+export type ContentBlockWrite = Omit<ContentBlock, 'id' | 'mediaWidth'> & {
+  id?: EntityId
+  mediaWidth?: number
+}
 
 export function emptyContentBlock(kind: ContentBlockKind): ContentBlockWrite {
-  return { kind, titles: {}, body: {}, mediaUrl: '' }
+  return {
+    kind,
+    titles: {},
+    body: {},
+    mediaUrl: '',
+    mediaWidth: defaultContentBlockMediaWidth,
+  }
 }
 
 export interface GettingStarted {

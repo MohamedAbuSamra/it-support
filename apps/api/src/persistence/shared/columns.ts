@@ -37,6 +37,10 @@ export function requiredInt(): ModelAttributeColumnOptions {
   return { type: DataTypes.INTEGER, allowNull: false }
 }
 
+export function requiredIntDefault(defaultValue: number): ModelAttributeColumnOptions {
+  return { type: DataTypes.INTEGER, allowNull: false, defaultValue }
+}
+
 export function foreignKey(table: string): ModelAttributeColumnOptions {
   return {
     type: DataTypes.INTEGER,

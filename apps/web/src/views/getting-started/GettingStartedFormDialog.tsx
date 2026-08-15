@@ -56,6 +56,7 @@ function toCanvasBlocks(article: GettingStarted): CanvasBlock[] {
     titles: { ...block.titles },
     body: { ...block.body },
     mediaUrl: block.mediaUrl,
+    mediaWidth: block.mediaWidth,
   }))
 }
 
@@ -165,6 +166,7 @@ export function GettingStartedFormDialog({
           titles: block.titles,
           body: block.body,
           mediaUrl: block.mediaUrl,
+          mediaWidth: block.mediaWidth,
         })),
       }
       if (mode === 'edit' && article) {
@@ -263,6 +265,11 @@ export function GettingStartedFormDialog({
               blocks={blocks}
               locale={contentLocale}
               direction={contentDirection}
+              onMediaWidthChange={(key, mediaWidth) =>
+                setBlocks((current) =>
+                  current.map((block) => (block.key === key ? { ...block, mediaWidth } : block)),
+                )
+              }
             />
           </div>
           {error ? <p className="app-error">{error}</p> : null}

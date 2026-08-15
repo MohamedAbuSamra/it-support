@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import type { ContentBlockKind, ContentBlockWrite, LocaleDirection } from '@aumet-help/shared'
-import { emptyContentBlock } from '@aumet-help/shared'
+import { emptyContentBlock, parseMediaWidth } from '@aumet-help/shared'
 import { GripVertical, Plus, Trash2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import {
@@ -17,6 +17,7 @@ import {
   BaseTextarea,
 } from '@/components/base'
 import { MediaField } from '@/views/publisher'
+import { MediaSizeControl } from './MediaSizeControl'
 
 type CanvasBlock = ContentBlockWrite & { key: string }
 
@@ -360,25 +361,23 @@ export function BlockCanvas({
                   </BaseField>
                 </>
               ) : null}
-              {block.kind === 'image' ? (
-                <MediaField
-                  name={`block-image-${block.key}`}
-                  label={t('addBlockImage')}
-                  kind="image"
-                  appSlug={appSlug}
-                  value={block.mediaUrl}
-                  onChange={(mediaUrl) => patch(block.key, { mediaUrl })}
-                />
-              ) : null}
-              {block.kind === 'video' ? (
-                <MediaField
-                  name={`block-video-${block.key}`}
-                  label={t('addBlockVideo')}
-                  kind="video"
-                  appSlug={appSlug}
-                  value={block.mediaUrl}
-                  onChange={(mediaUrl) => patch(block.key, { mediaUrl })}
-                />
+              {block.kind === 'image' || block.kind === 'video' ? (
+                <>
+                  <MediaField
+                    name={`block-${block.kind}-${block.key}`}
+                    label={t(blockKindCopy[block.kind])}
+                    kind={block.kind}
+                    appSlug={appSlug}
+                    value={block.mediaUrl}
+                    onChange={(mediaUrl) => patch(block.key, { mediaUrl })}
+                  />
+                  <BaseField label={t('blockMediaSize')}>
+                    <MediaSizeControl
+                      value={parseMediaWidth(block.mediaWidth)}
+                      onChange={(mediaWidth) => patch(block.key, { mediaWidth })}
+                    />
+                  </BaseField>
+                </>
               ) : null}
             </article>
           )

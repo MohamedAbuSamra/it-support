@@ -1,4 +1,12 @@
-import { contentBlockKinds, defaultPageSize, hasLocaleText, maxPageSize } from '@aumet-help/shared'
+import {
+  contentBlockKinds,
+  defaultContentBlockMediaWidth,
+  defaultPageSize,
+  hasLocaleText,
+  maxContentBlockMediaWidth,
+  maxPageSize,
+  minContentBlockMediaWidth,
+} from '@aumet-help/shared'
 import { z } from 'zod'
 
 export const difficultySchema = z.enum(['beginner', 'intermediate', 'advanced'])
@@ -159,6 +167,13 @@ export const contentBlockSchema = z
     titles: localeTextMapSchema(200),
     body: localeTextMapSchema(8000),
     mediaUrl: z.string().trim().max(500).optional().default(''),
+    mediaWidth: z
+      .number()
+      .int()
+      .min(minContentBlockMediaWidth)
+      .max(maxContentBlockMediaWidth)
+      .optional()
+      .default(defaultContentBlockMediaWidth),
   })
   .superRefine((value, ctx) => {
     if (value.kind === 'text' && !hasLocaleText(value.body)) {

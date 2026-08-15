@@ -116,9 +116,10 @@ describe.skipIf(!databaseUrl)('normalized catalog persistence', () => {
       names: { en: 'Welcome' },
       slug: `welcome-${suffix}`,
       solutionId: solution.id,
-      blocks: [{ kind: 'image', titles: {}, body: {}, mediaUrl: 'https://example.com/a.png' }],
+      blocks: [{ kind: 'image', titles: {}, body: {}, mediaUrl: 'https://example.com/a.png', mediaWidth: 50 }],
     })
     expect(replaced?.blocks).toHaveLength(1)
     expect(replaced?.blocks[0]?.kind).toBe('image')
+    expect(replaced?.blocks[0]?.mediaWidth).toBe(50)
   })
 })

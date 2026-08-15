@@ -9,11 +9,13 @@ export function GettingStartedPreview({
   blocks,
   locale,
   direction,
+  onMediaWidthChange,
 }: {
   names: LocaleTextMap
   blocks: PreviewBlock[]
   locale: string
   direction: LocaleDirection
+  onMediaWidthChange: (key: string, mediaWidth: number) => void
 }) {
   const t = useTranslations('nav')
   const title = names[locale]?.trim() ?? ''
@@ -24,7 +26,12 @@ export function GettingStartedPreview({
       <p className="app-block-builder-label">{t('blockPreview')}</p>
       {title ? <h2 className="app-block-preview-title">{title}</h2> : null}
       {hasContent ? (
-        <GettingStartedBlockList blocks={blocks} locale={locale} fallback={false} />
+        <GettingStartedBlockList
+          blocks={blocks}
+          locale={locale}
+          fallback={false}
+          onMediaWidthChange={onMediaWidthChange}
+        />
       ) : (
         <p className="app-muted">{t('blockPreviewEmpty')}</p>
       )}

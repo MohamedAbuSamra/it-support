@@ -22,12 +22,29 @@ describe('getting started body', () => {
     })
     expect(parsed.blocks).toHaveLength(4)
     expect(parsed.blocks[0]?.kind).toBe('text')
+    expect(parsed.blocks[2]?.mediaWidth).toBe(100)
+  })
+
+  it('accepts a custom image width', () => {
+    const parsed = gettingStartedBody.parse({
+      ...base,
+      blocks: [{ kind: 'image', mediaUrl: 'https://example.com/shot.png', mediaWidth: 50 }],
+    })
+    expect(parsed.blocks[0]?.mediaWidth).toBe(50)
   })
 
   it('rejects a text block with no copy', () => {
     const result = gettingStartedBody.safeParse({
       ...base,
       blocks: [{ kind: 'text', body: {} }],
+    })
+    expect(result.success).toBe(false)
+  })
+
+  it('rejects an image width outside the allowed range', () => {
+    const result = gettingStartedBody.safeParse({
+      ...base,
+      blocks: [{ kind: 'image', mediaUrl: 'https://example.com/shot.png', mediaWidth: 10 }],
     })
     expect(result.success).toBe(false)
   })

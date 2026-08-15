@@ -551,12 +551,43 @@
     @apply space-y-6;
   }
 
+  .app-block-media-figure {
+    @apply flex flex-col items-center gap-2;
+  }
+
+  .app-block-media-frame {
+    @apply relative;
+  }
+
   .app-block-media {
     @apply w-full rounded-xl;
   }
 
   .app-block-media-slot {
     @apply flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-muted text-muted-foreground;
+  }
+
+  .app-block-media-resize {
+    @apply absolute inset-y-4 end-0 w-3 cursor-ew-resize touch-none rounded-full border-0 bg-primary/70;
+  }
+
+  .app-block-media-resize:hover,
+  .app-block-media-resize:focus-visible {
+    @apply bg-primary;
+  }
+
+  html.app-block-resizing {
+    cursor: ew-resize;
+    user-select: none;
+  }
+
+  .app-block-media-sizes {
+    @apply flex flex-wrap gap-1;
+  }
+
+  .app-block-media-size,
+  .app-block-media-size-active {
+    @apply min-w-8 px-2;
   }
 
   .app-block-builder {

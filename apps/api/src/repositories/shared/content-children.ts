@@ -1,6 +1,6 @@
 import type { Transaction } from 'sequelize'
 import type { ContentBlock as ContentBlockEntity, ContentBlockWrite, EntityId, GuideStep } from '@aumet-help/shared'
-import { parseLocaleTextMap } from '@aumet-help/shared'
+import { parseLocaleTextMap, parseMediaWidth } from '@aumet-help/shared'
 import {
   ContentBlock,
   ContentStep,
@@ -171,6 +171,7 @@ export async function replaceBlocks(
       titles: parseLocaleTextMap(block.titles),
       body: parseLocaleTextMap(block.body),
       mediaUrl: block.mediaUrl?.trim() || null,
+      mediaWidth: parseMediaWidth(block.mediaWidth),
     })),
     { transaction },
   )
@@ -194,6 +195,7 @@ export async function loadBlocks(
       titles: parseLocaleTextMap(row.titles),
       body: parseLocaleTextMap(row.body),
       mediaUrl: row.mediaUrl ?? '',
+      mediaWidth: parseMediaWidth(row.mediaWidth),
     })
     result.set(row.parentId, list)
   }

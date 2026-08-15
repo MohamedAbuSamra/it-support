@@ -6,7 +6,7 @@ import {
   type InferCreationAttributes,
   type Sequelize,
 } from 'sequelize'
-import { foreignKey, optionalString, requiredInt, requiredJsonObject, requiredString, serialId, timestampFields } from '../../shared/columns.js'
+import { foreignKey, optionalString, requiredInt, requiredIntDefault, requiredJsonObject, requiredString, serialId, timestampFields } from '../../shared/columns.js'
 import { tableOptions } from '../shared/options.js'
 
 export class Tag extends Model<InferAttributes<Tag>, InferCreationAttributes<Tag>> {
@@ -157,6 +157,7 @@ export class ContentBlock extends Model<
   declare titles: Record<string, string>
   declare body: Record<string, string>
   declare mediaUrl: string | null
+  declare mediaWidth: CreationOptional<number>
   declare createdAt: CreationOptional<Date>
   declare updatedAt: CreationOptional<Date>
   declare deletedAt: CreationOptional<Date | null>
@@ -176,6 +177,10 @@ export function initContentBlock(sequelize: Sequelize): typeof ContentBlock {
       titles: requiredJsonObject(),
       body: requiredJsonObject(),
       mediaUrl: optionalString(500),
+      mediaWidth: {
+        ...requiredIntDefault(100),
+        validate: { min: 20, max: 100 },
+      },
       ...timestampFields(),
     },
     tableOptions(sequelize, 'content_blocks'),
