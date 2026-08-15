@@ -13,7 +13,7 @@ services:
     plan: starter
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
-    healthCheckPath: /en
+    healthCheckPath: /en/
     envVars:
       - key: NODE_ENV
         value: production

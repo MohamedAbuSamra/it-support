@@ -19,3 +19,11 @@ export const localeLabels: Record<AppLocale, string> = {
   ar: 'العربية',
   fr: 'Français',
 }
+
+/** Public pathname for a locale: `/en/`, `/ar/guides/`. */
+export function localeHref(locale: string, path = '/'): string {
+  const normalized = !path || path === '/' ? '/' : path.startsWith('/') ? path : `/${path}`
+  const prefixed = normalized === '/' ? `/${locale}` : `/${locale}${normalized}`
+  return prefixed.endsWith('/') ? prefixed : `${prefixed}/`
+}
+

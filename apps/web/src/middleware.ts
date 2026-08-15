@@ -2,7 +2,7 @@ import createMiddleware from 'next-intl/middleware'
 import { NextRequest, NextResponse } from 'next/server'
 import { SESSION_COOKIE } from '@aumet-help/shared'
 import { getAccessForPath, stripLocale } from '@/config/routes'
-import { routing } from '@/i18n/routing'
+import { localeHref, routing } from '@/i18n/routing'
 
 const intlMiddleware = createMiddleware(routing)
 
@@ -12,7 +12,7 @@ function loginRedirect(request: NextRequest, path: string, reason: string) {
       (item) =>
         request.nextUrl.pathname === `/${item}` || request.nextUrl.pathname.startsWith(`/${item}/`),
     ) ?? routing.defaultLocale
-  const loginUrl = new URL(`/${locale}/login`, request.url)
+  const loginUrl = new URL(localeHref(locale, '/login'), request.url)
   loginUrl.searchParams.set('from', path)
   loginUrl.searchParams.set('reason', reason)
   return NextResponse.redirect(loginUrl)

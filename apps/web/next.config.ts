@@ -12,6 +12,7 @@ const lanDevOrigins = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  trailingSlash: true,
   transpilePackages: ['@aumet-help/shared'],
   allowedDevOrigins: lanDevOrigins,
   async rewrites() {

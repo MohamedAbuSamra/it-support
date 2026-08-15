@@ -64,8 +64,8 @@ npm run dev
 
 Boot also applies pending migrations. Confirm with `GET http://127.0.0.1:4000/health` → `{ "ok": true, "database": "up" }`.
 
-- Web: http://127.0.0.1:3000/en
-- Phone / iPad on the same Wi-Fi: `http://<your-mac-lan-ip>:3000/en` (Next prints this as Network after `npm run dev`)
+- Web: http://127.0.0.1:3000/en/
+- Phone / iPad on the same Wi-Fi: `http://<your-mac-lan-ip>:3000/en/` (Next prints this as Network after `npm run dev`)
 - API: http://127.0.0.1:4000/health
 
 The web app proxies `/v1/*` to the API so browser cookies stay same-origin.
@@ -87,5 +87,5 @@ Every n-tier folder has `AGENTS.md` (and usually `README.md`). Cursor rules live
 
 **UI:** lengths in `rem` only (no `px`). Mobile-first responsive. Views use `@/components/base` only.
 
-Add a row to `users` (`name`, `email`, no password, no id) to invite the first admin. Content writers join at `/en/join`. Readers do not need an account. Sign in at `/en/login`.
+Add a row to `users` (`name`, `email`, no password, no id) to invite the first admin. Content writers join at `/en/join/`. Readers do not need an account. Sign in at `/en/login/`.
 

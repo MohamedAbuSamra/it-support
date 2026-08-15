@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
-import { notFound, redirect } from 'next/navigation'
+import { redirect } from 'next/navigation'
 import { AppProviders } from '@/providers/app'
-import { localeDirection, routing, type AppLocale } from '@/i18n/routing'
+import { localeDirection, localeHref, routing, type AppLocale } from '@/i18n/routing'
 import { layoutController } from '@/controllers/layout'
 
 /** Latin (EN + FR accents) — same family as Arabic for visual rhythm. */
@@ -47,14 +47,14 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
-  if (!routing.locales.includes(locale as AppLocale)) notFound()
+  if (!routing.locales.includes(locale as AppLocale)) redirect(localeHref(routing.defaultLocale))
 
   setRequestLocale(locale)
   const [messages, { role, languages }] = await Promise.all([getMessages(), layoutController()])
 
   if (!languages.some((item) => item.code === locale)) {
     const fallback = languages[0]?.code ?? routing.defaultLocale
-    redirect(`/${fallback}`)
+    redirect(localeHref(fallback))
   }
 
   const dir = localeDirection[locale as AppLocale]

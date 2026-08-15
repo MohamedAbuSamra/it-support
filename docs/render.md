@@ -11,7 +11,7 @@ Do not create a Static Site. Do not set `output: 'export'`. Do not create a seco
 1. In [Render](https://dashboard.render.com), **New → Blueprint**.
 2. Connect `MohamedAbuSamra/aumet-help`.
 3. Apply `render.yaml`.
-4. Open `https://aumet-help.onrender.com/en`.
+4. Open `https://aumet-help.onrender.com/en/`.
 
 If you already use Neon, remove the `databases:` block and set `DATABASE_URL` plus `DATABASE_SSL=true` on the service.
 
@@ -21,7 +21,7 @@ If you already use Neon, remove the `databases:` block and set `DATABASE_URL` pl
 - **Branch:** `main`
 - **Build:** `npm ci --include=dev && npm run build`
 - **Start:** `npm start`
-- **Health check:** `/en`
+- **Health check:** `/en/`
 
 Env:
 
@@ -57,7 +57,7 @@ INSERT INTO users (name, email, role)
 VALUES ('Your Name', 'you@aumet.com', 'admin');
 ```
 
-Then open `/en/login` on the Render URL.
+Then open `/en/login/` on the Render URL.
 
 ## What not to do
 
@@ -68,6 +68,6 @@ Then open `/en/login` on the Render URL.
 
 ## Check
 
-- `GET https://<service>/en` → HTML
+- `GET https://<service>/en/` → HTML
 - `GET https://<service>/health` → `{ "ok": true, "database": "up" }`
 - `GET https://<service>/v1/solutions?page=1&limit=20` → JSON
