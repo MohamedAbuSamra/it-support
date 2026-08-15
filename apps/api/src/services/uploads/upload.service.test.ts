@@ -143,4 +143,35 @@ describe('upload service', () => {
       }),
     ).rejects.toMatchObject({ statusCode: 403, code: 'forbidden' })
   })
+
+  it('accepts an image larger than the old 2 MB cap', async () => {
+    const putObject = vi.fn(async () => undefined)
+    const service = createUploadService(testEnv(), { putObject })
+    const buffer = Buffer.alloc(5 * 1024 * 1024)
+
+    const result = await service.uploadMedia(publisher, {
+      kind: 'image',
+      appSlug: 'pulse',
+      buffer,
+      filename: 'photo.jpg',
+      mimetype: 'image/jpeg',
+    })
+
+    expect(result.size).toBe(buffer.byteLength)
+    expect(putObject).toHaveBeenCalledOnce()
+  })
+
+  it('rejects an image over 25 MB', async () => {
+    const service = createUploadService(testEnv(), { putObject: vi.fn() })
+
+    await expect(
+      service.uploadMedia(publisher, {
+        kind: 'image',
+        appSlug: 'pulse',
+        buffer: Buffer.alloc(25 * 1024 * 1024 + 1),
+        filename: 'photo.jpg',
+        mimetype: 'image/jpeg',
+      }),
+    ).rejects.toMatchObject({ statusCode: 400, code: 'invalid_body' })
+  })
 })

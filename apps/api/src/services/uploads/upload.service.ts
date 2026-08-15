@@ -6,9 +6,11 @@ import { resolveS3Config } from '../../infrastructure/env/index.js'
 import { invalidBody, serviceUnavailable } from '../../infrastructure/http/index.js'
 import { publicObjectUrl, putObjectToS3 } from '../../infrastructure/s3/index.js'
 
+const megabyte = 1024 * 1024
+
 const maxBytesByKind: Record<UploadKind, number> = {
-  image: 2 * 1024 * 1024,
-  video: 100 * 1024 * 1024,
+  image: 25 * megabyte,
+  video: 100 * megabyte,
 }
 
 const allowedTypesByKind: Record<UploadKind, Record<string, string>> = {
@@ -122,10 +124,9 @@ export function createUploadService(
 
       const maxBytes = maxBytesByKind[input.kind]
       if (input.buffer.byteLength > maxBytes) {
+        const maxMb = Math.round(maxBytes / megabyte)
         invalidBody('File too large', {
-          file: [
-            input.kind === 'image' ? 'Maximum size is 2 MB' : 'Maximum size is 100 MB',
-          ],
+          file: [`Maximum size is ${maxMb} MB`],
         })
       }
 

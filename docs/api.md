@@ -54,7 +54,7 @@ aumet-help/{appSlug}/features/{featureSlug}/image|video/{id}.{ext}   # optional 
 
 Returned `url` uses `S3_PUBLIC_BASE_URL` when set; otherwise `{WEB_ORIGIN}/v1/media/{key}` so logos load even if the bucket is private.
 
-- **image:** JPEG, PNG, WebP, GIF — max 2 MB
+- **image:** JPEG, PNG, WebP, GIF — max 25 MB
 - **video:** MP4, WebM, MOV — max 100 MB
 
 Requires S3 env vars. UI fields also accept a pasted http(s) URL without uploading.
