@@ -39,9 +39,25 @@ Cookie: `aumet_help_session` (httpOnly, SameSite=lax, `secure` in production). T
 
 | Method | Path | Auth | Result |
 |---|---|---|---|
-| POST | `/v1/uploads` | content/admin | `{ url, key, contentType, size }` |
+| POST | `/v1/uploads` | content/admin | `{ url, key, contentType, size, kind }` |
+| GET | `/v1/media/*` | public | streams the object (for private buckets) |
 
-Multipart field name: `file`. Allowed: JPEG, PNG, WebP, GIF (max 2 MB). Requires S3 env vars (`S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`; optional `S3_ENDPOINT`, `S3_PUBLIC_BASE_URL`, `S3_FORCE_PATH_STYLE`).
+Multipart: `file` required. Also send `kind` (`image` \| `video`), **`appSlug`** (required), optional `featureSlug`. Query params with the same names are accepted.
+
+Object keys:
+
+```
+aumet-help/{appSlug}/image/{id}.{ext}
+aumet-help/{appSlug}/video/{id}.{ext}
+aumet-help/{appSlug}/features/{featureSlug}/image|video/{id}.{ext}   # optional later
+```
+
+Returned `url` uses `S3_PUBLIC_BASE_URL` when set; otherwise `{WEB_ORIGIN}/v1/media/{key}` so logos load even if the bucket is private.
+
+- **image:** JPEG, PNG, WebP, GIF — max 2 MB
+- **video:** MP4, WebM, MOV — max 100 MB
+
+Requires S3 env vars. UI fields also accept a pasted http(s) URL without uploading.
 
 ## Resources (GET, POST, PUT, DELETE)
 

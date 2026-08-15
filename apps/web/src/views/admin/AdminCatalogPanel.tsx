@@ -11,7 +11,7 @@ import {
 } from '@/controllers/shared'
 import { ApiError } from '@/models/shared'
 import type { Category, Feature, Guide, Module, Solution } from '@aumet-help/shared'
-import { ImageUploadField } from '@/views/publisher'
+import { MediaField } from '@/views/publisher'
 import {
   BaseButton,
   BaseCard,
@@ -66,6 +66,8 @@ type TextField = {
   input: 'input' | 'textarea'
   type?: string
   defaultValue?: string
+  value?: string
+  onChange?: (value: string) => void
   wide?: boolean
 }
 
@@ -91,6 +93,8 @@ type UploadField = {
   label: AdminCopy
   value: string
   onChange: (url: string) => void
+  mediaKind?: 'image' | 'video'
+  appSlug: string
 }
 
 type CatalogField = TextField | SelectField | HiddenField | UploadField
@@ -120,9 +124,11 @@ function CatalogFieldControl({
   }
   if (field.kind === 'upload') {
     return (
-      <ImageUploadField
+      <MediaField
         name={field.name}
         label={t(field.label)}
+        kind={field.mediaKind ?? 'image'}
+        appSlug={field.appSlug}
         value={field.value}
         onChange={field.onChange}
       />
@@ -154,6 +160,15 @@ function CatalogFieldControl({
     >
       {field.input === 'textarea' ? (
         <BaseTextarea id={field.id} name={field.name} required />
+      ) : field.onChange ? (
+        <BaseInput
+          id={field.id}
+          name={field.name}
+          type={field.type}
+          value={field.value ?? ''}
+          onChange={(event) => field.onChange?.(event.target.value)}
+          required
+        />
       ) : (
         <BaseInput
           id={field.id}
@@ -180,6 +195,7 @@ export function AdminCatalogPanel() {
   const [solutionId, setSolutionId] = useState('')
   const [moduleId, setModuleId] = useState('')
   const [logoUrl, setLogoUrl] = useState('')
+  const [solutionSlug, setSolutionSlug] = useState('')
 
   async function reload() {
     const [categoryPage, solutionPage, modulePage, guidePage, featurePage] = await Promise.all([
@@ -270,6 +286,7 @@ export function AdminCatalogPanel() {
       })
       setCategoryId('')
       setLogoUrl('')
+      setSolutionSlug('')
     })
   }
 
@@ -350,12 +367,22 @@ export function AdminCatalogPanel() {
       onSubmit: onCreateSolution,
       fields: [
         { kind: 'text', id: 'solution-name', name: 'name', label: 'name', input: 'input' },
-        { kind: 'text', id: 'solution-slug', name: 'slug', label: 'accessSlug', input: 'input' },
+        {
+          kind: 'text',
+          id: 'solution-slug',
+          name: 'slug',
+          label: 'accessSlug',
+          input: 'input',
+          value: solutionSlug,
+          onChange: setSolutionSlug,
+        },
         {
           kind: 'upload',
           id: 'solution-logo',
           name: 'logoUrl',
           label: 'logo',
+          mediaKind: 'image',
+          appSlug: solutionSlug,
           value: logoUrl,
           onChange: setLogoUrl,
         },

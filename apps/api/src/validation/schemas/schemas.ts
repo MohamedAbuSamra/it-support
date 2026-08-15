@@ -23,6 +23,23 @@ export const guideStepSchema = z.object({
   description: z.string().trim().min(1).max(2000),
 })
 
+export const mediaUrlSchema = z
+  .string()
+  .trim()
+  .max(500)
+  .refine(
+    (value) => {
+      if (value.startsWith('/v1/media/')) return true
+      try {
+        const url = new URL(value)
+        return url.protocol === 'http:' || url.protocol === 'https:'
+      } catch {
+        return false
+      }
+    },
+    { message: 'Must be an http(s) URL or /v1/media path' },
+  )
+
 export const solutionBody = z.object({
   name: z.string().trim().min(1).max(120),
   slug: slugSchema,
@@ -30,7 +47,7 @@ export const solutionBody = z.object({
   tagline: z.string().trim().min(1).max(200),
   description: z.string().trim().min(1).max(2000),
   accent: z.string().trim().min(1).max(32),
-  logoUrl: z.string().trim().url().max(500),
+  logoUrl: mediaUrlSchema,
   categoryId: idSchema,
 })
 
@@ -80,8 +97,8 @@ export const videoBody = z.object({
   moduleId: idSchema,
   title: z.string().trim().min(1).max(120),
   description: z.string().trim().min(1).max(2000),
-  thumbnail: z.string().trim().url().max(500),
-  videoUrl: z.string().trim().url().max(500),
+  thumbnail: mediaUrlSchema,
+  videoUrl: mediaUrlSchema,
   durationMinutes: z.number().int().min(0),
   difficulty: difficultySchema,
   tags: z.array(z.string().trim().min(1)).default([]),

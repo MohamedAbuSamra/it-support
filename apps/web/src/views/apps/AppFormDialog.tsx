@@ -1,0 +1,212 @@
+'use client'
+
+import { useEffect, useState, type FormEvent } from 'react'
+import { useTranslations } from 'next-intl'
+import { usePathname, useRouter } from '@/i18n/navigation'
+import type { Solution } from '@aumet-help/shared'
+import {
+  BaseButton,
+  BaseDialog,
+  BaseDialogContent,
+  BaseDialogDescription,
+  BaseDialogHeader,
+  BaseDialogTitle,
+  BaseField,
+  BaseInput,
+} from '@/components/base'
+import { APP_ACCESS_PREFIX } from '@/config/apps'
+import { categoriesController, solutionsController } from '@/controllers/shared'
+import { ApiError } from '@/models/shared'
+import { ImageUploadField } from '@/views/publisher/MediaField'
+
+function slugify(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+}
+
+export function AppFormDialog({
+  mode,
+  app,
+  open,
+  onOpenChange,
+}: {
+  mode: 'create' | 'edit'
+  app?: Solution
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
+  const tNav = useTranslations('nav')
+  const t = useTranslations('admin')
+  const router = useRouter()
+  const pathname = usePathname()
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [name, setName] = useState('')
+  const [slug, setSlug] = useState('')
+  const [slugTouched, setSlugTouched] = useState(false)
+  const [logoUrl, setLogoUrl] = useState('')
+
+  useEffect(() => {
+    if (!open) return
+    setError('')
+    setLoading(false)
+    if (mode === 'edit' && app) {
+      setName(app.name)
+      setSlug(app.slug)
+      setSlugTouched(true)
+      setLogoUrl(app.logoUrl)
+      return
+    }
+    setName('')
+    setSlug('')
+    setSlugTouched(false)
+    setLogoUrl('')
+  }, [open, mode, app])
+
+  const onNameChange = (value: string) => {
+    setName(value)
+    if (!slugTouched) setSlug(slugify(value))
+  }
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setError('')
+    setLoading(true)
+    try {
+      const appName = name.trim()
+      const appSlug = slug || slugify(appName)
+      const nextLogoUrl = logoUrl.trim()
+      if (!nextLogoUrl) {
+        setError(t('logoRequired'))
+        setLoading(false)
+        return
+      }
+
+      if (mode === 'edit' && app) {
+        const previousSlug = app.slug
+        let categoryId = app.categoryId
+        if (!categoryId) {
+          const categories = await categoriesController.get()
+          const appsCategory =
+            categories.data.find((item) => item.slug === 'apps') ??
+            (await categoriesController.post({
+              name: 'Apps',
+              slug: 'apps',
+              description: 'Product apps in this help center.',
+            }))
+          categoryId = appsCategory.id
+        }
+        await solutionsController.put(app.id, {
+          name: appName,
+          slug: appSlug,
+          shortName: app.shortName || appName.slice(0, 40) || 'App',
+          tagline: app.tagline || appName,
+          description: app.description || appName,
+          accent: app.accent || '#04bca6',
+          logoUrl: nextLogoUrl,
+          categoryId,
+        })
+        onOpenChange(false)
+        if (previousSlug !== appSlug && pathname.includes(`/apps/${previousSlug}`)) {
+          router.push(`/apps/${appSlug}`)
+        }
+        router.refresh()
+        return
+      }
+
+      const categories = await categoriesController.get()
+      const appsCategory =
+        categories.data.find((item) => item.slug === 'apps') ??
+        (await categoriesController.post({
+          name: 'Apps',
+          slug: 'apps',
+          description: 'Product apps in this help center.',
+        }))
+      await solutionsController.post({
+        name: appName,
+        slug: appSlug,
+        shortName: appName.slice(0, 40) || 'App',
+        tagline: appName,
+        description: appName,
+        accent: '#04bca6',
+        logoUrl: nextLogoUrl,
+        categoryId: appsCategory.id,
+      })
+      onOpenChange(false)
+      router.refresh()
+    } catch (caught) {
+      setError(caught instanceof ApiError ? caught.message : t('saveFailed'))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <BaseDialog open={open} onOpenChange={onOpenChange}>
+      <BaseDialogContent className="max-h-[min(40rem,90svh)] overflow-y-auto sm:max-w-lg">
+        <BaseDialogHeader>
+          <BaseDialogTitle>
+            {mode === 'edit' ? tNav('editApp') : tNav('addApp')}
+          </BaseDialogTitle>
+          <BaseDialogDescription>
+            {mode === 'edit' ? tNav('editAppHint') : tNav('quickAddAppHint')}
+          </BaseDialogDescription>
+        </BaseDialogHeader>
+
+        <form className="mt-4 space-y-3" onSubmit={(event) => void onSubmit(event)}>
+          <BaseField htmlFor="app-form-name" label={t('name')}>
+            <BaseInput
+              id="app-form-name"
+              name="name"
+              value={name}
+              onChange={(event) => onNameChange(event.target.value)}
+              required
+            />
+          </BaseField>
+          <BaseField htmlFor="app-form-slug" label={t('accessSlug')}>
+            <div className="flex overflow-hidden rounded-xl border border-input bg-card shadow-sm focus-within:ring-2 focus-within:ring-ring">
+              <span className="inline-flex shrink-0 items-center border-e border-input bg-muted px-3 text-sm text-muted-foreground">
+                {APP_ACCESS_PREFIX}/
+              </span>
+              <BaseInput
+                id="app-form-slug"
+                name="slug"
+                value={slug}
+                onChange={(event) => {
+                  setSlugTouched(true)
+                  setSlug(slugify(event.target.value) || event.target.value)
+                }}
+                className="border-0 shadow-none focus-visible:ring-0"
+                placeholder="app-slug"
+                required
+              />
+            </div>
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              {tNav('appAccessHint', {
+                path: slug ? `${APP_ACCESS_PREFIX}/${slug}` : `${APP_ACCESS_PREFIX}/…`,
+              })}
+            </p>
+          </BaseField>
+          <ImageUploadField
+            name="logoUrl"
+            label={t('logo')}
+            appSlug={slug}
+            value={logoUrl}
+            onChange={setLogoUrl}
+          />
+          <p className="app-muted">{tNav('appCategoryAuto')}</p>
+          {error ? <p className="app-error">{error}</p> : null}
+          <BaseButton type="submit" className="w-full" loading={loading}>
+            {mode === 'edit' ? tNav('saveApp') : tNav('addApp')}
+          </BaseButton>
+        </form>
+      </BaseDialogContent>
+    </BaseDialog>
+  )
+}

@@ -366,6 +366,54 @@
     @apply flex h-10 w-10 items-center justify-center rounded-xl text-sm font-semibold text-white;
   }
 
+  .app-app-card {
+    @apply flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-all duration-200;
+  }
+
+  .app-app-card:hover {
+    @apply border-primary/25 shadow-lift;
+  }
+
+  .app-app-media {
+    @apply relative aspect-[16/10] w-full overflow-hidden bg-muted;
+  }
+
+  .app-app-logo {
+    @apply h-full w-full object-cover;
+  }
+
+  .app-app-logo-fallback {
+    @apply flex h-full w-full items-center justify-center text-2xl font-semibold tracking-tight text-white;
+  }
+
+  .app-app-body {
+    @apply flex min-w-0 flex-1 flex-col gap-3 p-4;
+  }
+
+  .app-app-content {
+    @apply min-w-0;
+  }
+
+  .app-app-name {
+    @apply truncate text-base font-semibold tracking-tight text-foreground;
+  }
+
+  .app-app-open {
+    @apply mt-1 inline-flex items-center gap-1 text-sm font-medium text-primary;
+  }
+
+  .app-app-manage {
+    @apply mt-auto flex gap-2 border-t border-border pt-3;
+  }
+
+  .app-app-manage-btn {
+    @apply h-9 flex-1 gap-1.5;
+  }
+
+  .app-media-preview {
+    @apply h-24 w-full rounded-xl border border-border object-cover sm:h-28;
+  }
+
   .app-prose-body {
     @apply max-w-3xl whitespace-pre-wrap text-base leading-7 text-foreground;
   }

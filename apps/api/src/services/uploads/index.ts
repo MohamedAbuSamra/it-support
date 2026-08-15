@@ -1,1 +1,1 @@
-export { createUploadService, type UploadImageInput } from './upload.service.js'
+export { buildUploadObjectKey, createUploadService, type UploadMediaInput } from './upload.service.js'

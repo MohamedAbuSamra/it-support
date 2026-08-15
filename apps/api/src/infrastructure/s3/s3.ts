@@ -1,4 +1,5 @@
-import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { mediaPath } from '@aumet-help/shared'
 import type { S3EnvConfig } from '../env/index.js'
 
 export function createS3Client(config: S3EnvConfig): S3Client {
@@ -21,10 +22,8 @@ export function publicObjectUrl(config: S3EnvConfig, key: string): string {
   if (config.publicBaseUrl) {
     return `${config.publicBaseUrl.replace(/\/$/, '')}/${key}`
   }
-  if (config.endpoint) {
-    return `${config.endpoint.replace(/\/$/, '')}/${config.bucket}/${key}`
-  }
-  return `https://${config.bucket}.s3.${config.region}.amazonaws.com/${key}`
+  // Private buckets cannot be hotlinked — serve through the API (Next proxies /v1).
+  return `${config.mediaBaseUrl.replace(/\/$/, '')}${mediaPath(key)}`
 }
 
 export async function putObjectToS3(
@@ -40,4 +39,27 @@ export async function putObjectToS3(
       ContentType: input.contentType,
     }),
   )
+}
+
+export async function getObjectFromS3(
+  config: S3EnvConfig,
+  key: string,
+): Promise<{ body: Buffer; contentType: string } | null> {
+  const client = createS3Client(config)
+  try {
+    const result = await client.send(
+      new GetObjectCommand({
+        Bucket: config.bucket,
+        Key: key,
+      }),
+    )
+    if (!result.Body) return null
+    const body = Buffer.from(await result.Body.transformToByteArray())
+    return {
+      body,
+      contentType: result.ContentType || 'application/octet-stream',
+    }
+  } catch {
+    return null
+  }
 }

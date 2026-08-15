@@ -1,14 +1,53 @@
 # Aumet Help reference
 
+## Feature folders (inside n-tier layers)
+
+Keep layers (`controllers` → `services` → `repositories` / web `controllers` → `models` → `views`). **Inside each layer, nest by domain** with a barrel `index.ts`. Do not add flat siblings at the layer root when a group already exists.
+
+### API groups
+
+| Group | Controllers | Services | Repositories | Persistence models | Infrastructure |
+| --- | --- | --- | --- | --- | --- |
+| `auth/` | auth | auth | user, session | user, session | cookies, crypto |
+| `catalog/` | catalog + resource CRUD | catalog | category, solution, module | same | — |
+| `content/` | (via catalog CRUD) | — | feature, guide, video, release-note | same + relations | — |
+| `languages/` | languages | languages | language | language | — |
+| `uploads/` | uploads | uploads | — | — | s3 |
+| `health/` | health | — | — | — | — |
+| `shared/` | crud registrar | crud factory | crud + content-children | options; columns under `persistence/shared/` | env, http, time |
+| other | — | — | — | — | capability folders (`cookies/`, `crypto/`, …) |
+
+Also: `domain/access/`, `validation/schemas/`.
+
+### Web groups
+
+| Layer | Feature folders |
+| --- | --- |
+| `controllers/` | `admin/`, `apps/`, `auth/`, `collection/`, `home/`, `languages/`, `layout/`, `search/`, `shared/` |
+| `models/` | `auth/`, `catalog/`, `languages/`, `uploads/`, `shared/` |
+| `views/` | `admin/`, `apps/`, `auth/`, `collection/`, `home/`, `publisher/`, `search/` |
+| `config/` | `access/`, `apps/`, `routes/` |
+| `providers/` | `auth/`, `app/` |
+| `i18n/` | `routing/`, `navigation/`, `request/` |
+| `utils/` | `cn/` |
+
+**Imports:** cross-feature → barrel (`@/views/publisher`, `../repositories/catalog`). Same folder → relative `./`. Framework entry files that must stay at a fixed path (`middleware.ts`, `app.ts`, `index.ts`) stay at the root.
+
+**New projects:** use this same layer + feature-folder layout from day one — do not start flat and reorganize later.
+
 ## Persistence layout
 
 ```
 apps/api/src/persistence/
-  columns.ts          shared column defs (migrations + models)
+  shared/
+    columns.ts        shared column defs (migrations + models)
+    postgres-url.ts
+    transaction.ts    withTransaction
   sequelize.ts        PostgreSQL connection via DATABASE_URL
   migrator.ts         Umzug
-  transaction.ts      withTransaction
-  models/             Sequelize models + associations
+  models/
+    auth/ catalog/ content/ languages/ shared/
+    index.ts          initModels + associations
   migrations/         [timestamp]-name.ts up/down
 ```
 
@@ -105,3 +144,4 @@ CSS lengths are **rem only** (never `px` / `[Npx]`). Prefer Tailwind scale token
 - Hardcoding layout without safe-area / `svh` so iPhone/iPad chrome clips sticky headers
 - Stacking safe-area `pt` on a fixed `h-*` navbar, or `min-h-dvh` / `70dvh` inside `AppShell` — causes phantom scroll on small screens while content still has empty space
 - Skipping the nearest folder `AGENTS.md` when jumping layers
+- Dumping new `.ts`/`.tsx` files flat in a layer root (`controllers/auth.controller.ts`) instead of the feature folder + barrel (`controllers/auth/`)

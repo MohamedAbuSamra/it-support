@@ -18,7 +18,7 @@ import {
 } from './controllers/catalog/index.js'
 import { registerHealthController } from './controllers/health/index.js'
 import { registerLanguageController } from './controllers/languages/index.js'
-import { registerUploadController } from './controllers/uploads/index.js'
+import { registerUploadController, registerMediaController } from './controllers/uploads/index.js'
 import { createId } from './infrastructure/crypto/index.js'
 import type { ApiEnv } from './infrastructure/env/index.js'
 import { HttpError, sendError, sequelizeValidationFields } from './infrastructure/http/index.js'
@@ -57,6 +57,7 @@ export async function createApp(env: ApiEnv) {
   await registerCatalogController(app)
   await registerLanguageController(app)
   await registerUploadController(app)
+  await registerMediaController(app)
   await registerSolutionController(app)
   await registerModuleController(app)
   await registerFeatureController(app)

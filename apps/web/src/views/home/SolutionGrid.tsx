@@ -1,16 +1,35 @@
 'use client'
 
 import type { Solution } from '@aumet-help/shared'
+import { ArrowRight } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { appAccessPath } from '@/config/apps'
-import {
-  BaseBadge,
-  BaseCard,
-  BaseCardDescription,
-  BaseCardHeader,
-  BaseCardTitle,
-  BaseLink,
-} from '@/components/base'
+import { BaseLink } from '@/components/base'
+import { AppCardActions } from '@/views/apps/AppCardActions'
+import { resolveMediaSrc } from '@/utils/media'
+
+function AppLogo({ app }: { app: Solution }) {
+  const [failed, setFailed] = useState(false)
+  const src = app.logoUrl ? resolveMediaSrc(app.logoUrl) : ''
+
+  if (!src || failed) {
+    return (
+      <div className="app-app-logo-fallback" style={{ backgroundColor: app.accent }}>
+        {app.shortName.slice(0, 2).toUpperCase()}
+      </div>
+    )
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      className="app-app-logo"
+      onError={() => setFailed(true)}
+    />
+  )
+}
 
 export function SolutionGrid({ solutions }: { solutions: Solution[] }) {
   const t = useTranslations('nav')
@@ -18,31 +37,25 @@ export function SolutionGrid({ solutions }: { solutions: Solution[] }) {
   return (
     <div className="app-grid-cards">
       {solutions.map((item) => (
-        <BaseLink key={item.id} href={`/apps/${item.slug}`} className="block">
-          <BaseCard className="app-card-hover h-full">
-            <BaseCardHeader>
-              <div className="mb-3 flex items-start justify-between gap-2">
-                {item.logoUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={item.logoUrl}
-                    alt=""
-                    className="h-10 w-10 rounded-xl object-cover"
-                  />
-                ) : (
-                  <div className="app-chip" style={{ backgroundColor: item.accent }}>
-                    {item.shortName.slice(0, 2).toUpperCase()}
-                  </div>
-                )}
-                <BaseBadge variant="secondary">{item.category || 'Apps'}</BaseBadge>
-              </div>
-              <BaseCardTitle>{item.name}</BaseCardTitle>
-              <p className="mt-1 font-mono text-xs text-muted-foreground">{appAccessPath(item.slug)}</p>
-              <BaseCardDescription>{item.tagline || item.description}</BaseCardDescription>
-              <span className="pt-2 text-sm font-medium text-primary">{t('openDocs')}</span>
-            </BaseCardHeader>
-          </BaseCard>
-        </BaseLink>
+        <article key={item.id} className="app-app-card">
+          <BaseLink
+            href={`/apps/${item.slug}`}
+            className="app-app-media"
+            aria-label={item.name}
+          >
+            <AppLogo app={item} />
+          </BaseLink>
+          <div className="app-app-body">
+            <BaseLink href={`/apps/${item.slug}`} className="app-app-content">
+              <h3 className="app-app-name">{item.name}</h3>
+              <span className="app-app-open">
+                {t('openAppHelp')}
+                <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden />
+              </span>
+            </BaseLink>
+            <AppCardActions app={item} />
+          </div>
+        </article>
       ))}
     </div>
   )

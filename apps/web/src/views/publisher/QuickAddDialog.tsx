@@ -31,7 +31,7 @@ import {
   BaseTextarea,
 } from '@/components/base'
 import { APP_ACCESS_PREFIX } from '@/config/apps'
-import { ImageUploadField } from './ImageUploadField'
+import { ImageUploadField, MediaField } from './MediaField'
 import type { PublisherAddSection } from './PublisherAddButton'
 
 function slugify(value: string): string {
@@ -91,6 +91,8 @@ export function QuickAddDialog({
   const [slug, setSlug] = useState('')
   const [slugTouched, setSlugTouched] = useState(false)
   const [logoUrl, setLogoUrl] = useState('')
+  const [videoUrl, setVideoUrl] = useState('')
+  const [thumbnailUrl, setThumbnailUrl] = useState('')
 
   const copy = sectionCopy[section]
 
@@ -102,6 +104,8 @@ export function QuickAddDialog({
     setSlug('')
     setSlugTouched(false)
     setLogoUrl('')
+    setVideoUrl('')
+    setThumbnailUrl('')
     setSolutionId('')
     setModuleId('')
     void (async () => {
@@ -195,13 +199,19 @@ export function QuickAddDialog({
           difficulty: 'beginner',
         })
       } else if (section === 'videos') {
+        const nextVideoUrl = videoUrl || formString(form, 'videoUrl')
+        if (!nextVideoUrl) {
+          setError(t('videoRequired'))
+          setLoading(false)
+          return
+        }
         await videosController.post({
           slug: slug || slugify(title),
           moduleId: Number(moduleId),
           title: title || formString(form, 'title'),
           description: formString(form, 'description'),
-          thumbnail: formString(form, 'thumbnail') || 'https://placehold.co/640x360',
-          videoUrl: formString(form, 'videoUrl'),
+          thumbnail: thumbnailUrl || formString(form, 'thumbnail') || 'https://placehold.co/640x360',
+          videoUrl: nextVideoUrl,
           durationMinutes: Number(formString(form, 'minutes') || 5),
           difficulty: 'beginner',
           tags: [],
@@ -232,6 +242,11 @@ export function QuickAddDialog({
   const needsSolution = section === 'gettingStarted' || section === 'modules' || section === 'releaseNotes'
   const needsModule =
     section === 'guides' || section === 'features' || section === 'videos'
+  const selectedModule = modules.find((item) => String(item.id) === moduleId)
+  const mediaAppSlug =
+    solutions.find((item) => item.id === selectedModule?.solutionId)?.slug ??
+    solutions.find((item) => String(item.id) === solutionId)?.slug ??
+    ''
 
   return (
     <BaseDialog open={open} onOpenChange={onOpenChange}>
@@ -287,12 +302,6 @@ export function QuickAddDialog({
                   required
                 />
               </BaseField>
-              <ImageUploadField
-                name="logoUrl"
-                label={t('logo')}
-                value={logoUrl}
-                onChange={setLogoUrl}
-              />
               <BaseField htmlFor="quick-slug" label={t('accessSlug')}>
                 <div className="flex overflow-hidden rounded-xl border border-input bg-card shadow-sm focus-within:ring-2 focus-within:ring-ring">
                   <span className="inline-flex shrink-0 items-center border-e border-input bg-muted px-3 text-sm text-muted-foreground">
@@ -317,6 +326,13 @@ export function QuickAddDialog({
                   })}
                 </p>
               </BaseField>
+              <ImageUploadField
+                name="logoUrl"
+                label={t('logo')}
+                appSlug={slug}
+                value={logoUrl}
+                onChange={setLogoUrl}
+              />
               <p className="app-muted">{tNav('appCategoryAuto')}</p>
             </>
           ) : null}
@@ -449,12 +465,23 @@ export function QuickAddDialog({
               <BaseField htmlFor="quick-description" label={t('description')}>
                 <BaseTextarea id="quick-description" name="description" required rows={2} />
               </BaseField>
-              <BaseField htmlFor="quick-video" label={t('videoUrl')}>
-                <BaseInput id="quick-video" name="videoUrl" type="url" required />
-              </BaseField>
-              <BaseField htmlFor="quick-thumb" label={t('thumbnail')}>
-                <BaseInput id="quick-thumb" name="thumbnail" type="url" />
-              </BaseField>
+              <MediaField
+                name="videoUrl"
+                label={t('videoUrl')}
+                kind="video"
+                appSlug={mediaAppSlug}
+                value={videoUrl}
+                onChange={setVideoUrl}
+              />
+              <MediaField
+                name="thumbnail"
+                label={t('thumbnail')}
+                kind="image"
+                appSlug={mediaAppSlug}
+                required={false}
+                value={thumbnailUrl}
+                onChange={setThumbnailUrl}
+              />
               <BaseField htmlFor="quick-minutes" label={t('minutes')}>
                 <BaseInput id="quick-minutes" name="minutes" type="number" defaultValue="5" />
               </BaseField>

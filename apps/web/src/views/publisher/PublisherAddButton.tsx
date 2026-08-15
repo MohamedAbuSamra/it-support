@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { BaseButton } from '@/components/base'
 import { useAuth } from '@/providers/auth'
+import { AppFormDialog } from '@/views/apps/AppFormDialog'
 import { QuickAddDialog } from './QuickAddDialog'
 
 export type PublisherAddSection =
@@ -43,7 +44,11 @@ export function PublisherAddButton({ section }: { section: PublisherAddSection }
         <Plus className="h-4 w-4" aria-hidden />
         {t(labelKeys[section])}
       </BaseButton>
-      <QuickAddDialog section={section} open={open} onOpenChange={setOpen} />
+      {section === 'apps' ? (
+        <AppFormDialog mode="create" open={open} onOpenChange={setOpen} />
+      ) : (
+        <QuickAddDialog section={section} open={open} onOpenChange={setOpen} />
+      )}
     </>
   )
 }

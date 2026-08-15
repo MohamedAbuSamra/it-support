@@ -65,6 +65,8 @@ export type S3EnvConfig = {
   secretAccessKey: string
   endpoint?: string
   publicBaseUrl?: string
+  /** Site origin used for /v1/media proxy URLs when the bucket is private. */
+  mediaBaseUrl: string
   forcePathStyle: boolean
 }
 
@@ -79,6 +81,7 @@ export function resolveS3Config(env: ApiEnv): S3EnvConfig | null {
     secretAccessKey: env.S3_SECRET_ACCESS_KEY,
     endpoint: env.S3_ENDPOINT,
     publicBaseUrl: env.S3_PUBLIC_BASE_URL,
+    mediaBaseUrl: env.WEB_ORIGIN,
     forcePathStyle: env.S3_FORCE_PATH_STYLE,
   }
 }

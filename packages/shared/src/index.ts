@@ -22,7 +22,14 @@ export const apiPaths = {
   categories: '/v1/categories',
   languages: '/v1/languages',
   uploads: '/v1/uploads',
+  media: '/v1/media',
 } as const
+
+/** Public path for an uploaded object key (proxied when the bucket is private). */
+export function mediaPath(key: string): string {
+  const normalized = key.replace(/^\/+/, '')
+  return `${apiPaths.media}/${normalized.split('/').map(encodeURIComponent).join('/')}`
+}
 
 export type EntityId = number
 
@@ -205,11 +212,14 @@ export interface ApiErrorBody {
   }
 }
 
+export type UploadKind = 'image' | 'video'
+
 export interface UploadResponse {
   url: string
   key: string
   contentType: string
   size: number
+  kind: UploadKind
 }
 
 export type SolutionWrite = Omit<Solution, 'id' | 'category'>

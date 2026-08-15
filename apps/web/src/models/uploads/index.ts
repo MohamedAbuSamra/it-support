@@ -1,1 +1,1 @@
-export { uploadImage } from './upload.model'
+export { uploadImage, uploadMedia } from './upload.model'

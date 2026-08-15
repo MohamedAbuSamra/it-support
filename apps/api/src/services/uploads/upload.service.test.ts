@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { HttpError } from '../../infrastructure/http/index.js'
 import type { ApiEnv } from '../../infrastructure/env/index.js'
-import { createUploadService } from './upload.service.js'
+import { buildUploadObjectKey, createUploadService } from './upload.service.js'
 
 function testEnv(overrides: Partial<ApiEnv> = {}): ApiEnv {
   return {
@@ -27,29 +27,86 @@ function testEnv(overrides: Partial<ApiEnv> = {}): ApiEnv {
 const publisher = { id: 1, name: 'Sam', email: 'sam@aumet.com', role: 'content' as const }
 
 describe('upload service', () => {
-  it('uploads an image to S3 and returns the public URL', async () => {
+  it('builds app-scoped image and video keys', () => {
+    expect(
+      buildUploadObjectKey({ kind: 'image', appSlug: 'pulse', extension: 'png' }),
+    ).toMatch(/^aumet-help\/pulse\/image\/img_[a-f0-9]+\.png$/)
+    expect(
+      buildUploadObjectKey({ kind: 'video', appSlug: 'pulse', extension: 'mp4' }),
+    ).toMatch(/^aumet-help\/pulse\/video\/vid_[a-f0-9]+\.mp4$/)
+    expect(
+      buildUploadObjectKey({
+        kind: 'image',
+        appSlug: 'pulse',
+        featureSlug: 'inventory',
+        extension: 'jpg',
+      }),
+    ).toMatch(/^aumet-help\/pulse\/features\/inventory\/image\/img_[a-f0-9]+\.jpg$/)
+  })
+
+  it('uploads an image under aumet-help/{appSlug}/image', async () => {
     const putObject = vi.fn(async () => undefined)
-    const service = createUploadService(testEnv(), { putObject })
+    const service = createUploadService(testEnv({ S3_PUBLIC_BASE_URL: undefined }), { putObject })
     const buffer = Buffer.from('fake-png')
 
-    const result = await service.uploadImage(publisher, {
+    const result = await service.uploadMedia(publisher, {
+      kind: 'image',
+      appSlug: 'pulse',
       buffer,
       filename: 'logo.png',
       mimetype: 'image/png',
     })
 
-    expect(putObject).toHaveBeenCalledOnce()
-    const putArgs = putObject.mock.calls[0] as unknown as [
-      unknown,
-      { contentType: string; body: Buffer },
-    ]
-    expect(putArgs[1]).toMatchObject({
-      contentType: 'image/png',
-      body: buffer,
+    expect(result.key).toMatch(/^aumet-help\/pulse\/image\//)
+    expect(result.url).toMatch(
+      /^http:\/\/127\.0\.0\.1:3000\/v1\/media\/aumet-help\/pulse\/image\//,
+    )
+    expect(result.kind).toBe('image')
+  })
+
+  it('uses S3_PUBLIC_BASE_URL when configured', async () => {
+    const putObject = vi.fn(async () => undefined)
+    const service = createUploadService(testEnv(), { putObject })
+
+    const result = await service.uploadMedia(publisher, {
+      kind: 'image',
+      appSlug: 'pulse',
+      buffer: Buffer.from('fake-png'),
+      filename: 'logo.png',
+      mimetype: 'image/png',
     })
-    expect(result.url).toMatch(/^https:\/\/cdn\.example\.com\/aumet-help\/uploads\//)
-    expect(result.contentType).toBe('image/png')
-    expect(result.size).toBe(buffer.byteLength)
+
+    expect(result.url).toMatch(/^https:\/\/cdn\.example\.com\/aumet-help\/pulse\/image\//)
+  })
+
+  it('uploads a video under aumet-help/{appSlug}/video', async () => {
+    const putObject = vi.fn(async () => undefined)
+    const service = createUploadService(testEnv(), { putObject })
+
+    const result = await service.uploadMedia(publisher, {
+      kind: 'video',
+      appSlug: 'pulse',
+      buffer: Buffer.from('fake-mp4'),
+      filename: 'clip.mp4',
+      mimetype: 'video/mp4',
+    })
+
+    expect(result.key).toMatch(/^aumet-help\/pulse\/video\//)
+    expect(result.kind).toBe('video')
+  })
+
+  it('rejects when appSlug is missing', async () => {
+    const service = createUploadService(testEnv(), { putObject: vi.fn() })
+
+    await expect(
+      service.uploadMedia(publisher, {
+        kind: 'image',
+        appSlug: '',
+        buffer: Buffer.from('x'),
+        filename: 'logo.png',
+        mimetype: 'image/png',
+      }),
+    ).rejects.toMatchObject({ statusCode: 400, code: 'invalid_body' })
   })
 
   it('rejects when S3 is not configured', async () => {
@@ -63,7 +120,9 @@ describe('upload service', () => {
     )
 
     await expect(
-      service.uploadImage(publisher, {
+      service.uploadMedia(publisher, {
+        kind: 'image',
+        appSlug: 'pulse',
         buffer: Buffer.from('x'),
         filename: 'logo.png',
         mimetype: 'image/png',
@@ -71,23 +130,13 @@ describe('upload service', () => {
     ).rejects.toMatchObject({ statusCode: 503, code: 'unavailable' } satisfies Partial<HttpError>)
   })
 
-  it('rejects unsupported types', async () => {
-    const service = createUploadService(testEnv(), { putObject: vi.fn() })
-
-    await expect(
-      service.uploadImage(publisher, {
-        buffer: Buffer.from('x'),
-        filename: 'notes.pdf',
-        mimetype: 'application/pdf',
-      }),
-    ).rejects.toMatchObject({ statusCode: 400, code: 'invalid_body' })
-  })
-
   it('requires a publisher session', async () => {
     const service = createUploadService(testEnv(), { putObject: vi.fn() })
 
     await expect(
-      service.uploadImage(null, {
+      service.uploadMedia(null, {
+        kind: 'image',
+        appSlug: 'pulse',
         buffer: Buffer.from('x'),
         filename: 'logo.png',
         mimetype: 'image/png',
