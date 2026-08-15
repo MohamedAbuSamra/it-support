@@ -17,12 +17,12 @@ import {
   BaseButton,
   BaseLink,
 } from '@/components/base'
-import { sessionController } from '@/controllers/session.controller'
-import { useAuth } from '@/providers/AuthProvider'
+import { sessionController } from '@/controllers/auth'
+import { useAuth } from '@/providers/auth'
 import { usePathname, useRouter } from '@/i18n/navigation'
-import { cn } from '@/utils/utils'
-import { AdminLoginDialog } from '@/views/auth/AdminLoginDialog'
-import { LogoutConfirmDialog } from '@/views/auth/LogoutConfirmDialog'
+import { cn } from '@/utils/cn'
+import { AdminLoginDialog } from '@/views/auth'
+import { LogoutConfirmDialog } from '@/views/auth'
 
 const coreItems = [
   { href: '/', key: 'home', icon: Home, exact: true },

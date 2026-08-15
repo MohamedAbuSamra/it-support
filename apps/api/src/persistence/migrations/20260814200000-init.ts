@@ -13,7 +13,7 @@ import {
   slugColumn,
   tokenHashPk,
   updatedAtColumn,
-} from '../columns.js'
+} from '../shared/columns.js'
 
 const tables = [
   'release_highlights',

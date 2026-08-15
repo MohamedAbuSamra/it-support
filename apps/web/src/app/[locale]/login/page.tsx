@@ -1,5 +1,5 @@
-import { loginController } from '@/controllers/auth.controller'
-import { renderLocalized } from '@/controllers/page'
+import { loginController } from '@/controllers/auth'
+import { renderLocalized } from '@/controllers/shared'
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   return renderLocalized(params, () => loginController())

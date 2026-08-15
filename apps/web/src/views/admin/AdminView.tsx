@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 import { BasePageHeader } from '@/components/base'
-import { AdminCatalogPanel } from '@/views/admin/AdminCatalogPanel'
-import { AdminLanguagesPanel } from '@/views/admin/AdminLanguagesPanel'
+import { AdminCatalogPanel } from './AdminCatalogPanel'
+import { AdminLanguagesPanel } from './AdminLanguagesPanel'
 
 export async function AdminView({ name }: { name: string }) {
   const t = await getTranslations('admin')

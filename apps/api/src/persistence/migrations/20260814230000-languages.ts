@@ -7,7 +7,7 @@ import {
   requiredString,
   serialId,
   updatedAtColumn,
-} from '../columns.js'
+} from '../shared/columns.js'
 
 export async function up(queryInterface: QueryInterface): Promise<void> {
   await queryInterface.createTable('languages', {

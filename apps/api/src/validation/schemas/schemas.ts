@@ -1,0 +1,121 @@
+import { defaultPageSize, maxPageSize } from '@aumet-help/shared'
+import { z } from 'zod'
+
+export const difficultySchema = z.enum(['beginner', 'intermediate', 'advanced'])
+
+export const slugSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(80)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+
+export const pageQuery = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(maxPageSize).default(defaultPageSize),
+})
+
+export const idSchema = z.coerce.number().int().positive()
+
+export const guideStepSchema = z.object({
+  id: idSchema.optional(),
+  title: z.string().trim().min(1).max(200),
+  description: z.string().trim().min(1).max(2000),
+})
+
+export const solutionBody = z.object({
+  name: z.string().trim().min(1).max(120),
+  slug: slugSchema,
+  shortName: z.string().trim().min(1).max(40),
+  tagline: z.string().trim().min(1).max(200),
+  description: z.string().trim().min(1).max(2000),
+  accent: z.string().trim().min(1).max(32),
+  logoUrl: z.string().trim().url().max(500),
+  categoryId: idSchema,
+})
+
+export const moduleBody = z.object({
+  slug: slugSchema,
+  title: z.string().trim().min(1).max(120),
+  description: z.string().trim().min(1).max(2000),
+  icon: z.string().trim().min(1).max(40),
+  color: z.string().trim().min(1).max(32),
+  solutionId: idSchema,
+  order: z.number().int().min(0),
+})
+
+export const categoryBody = z.object({
+  name: z.string().trim().min(1).max(120),
+  slug: slugSchema,
+  description: z.string().trim().min(1).max(2000),
+})
+
+export const featureBody = z.object({
+  slug: slugSchema,
+  moduleId: idSchema,
+  title: z.string().trim().min(1).max(120),
+  shortDescription: z.string().trim().min(1).max(400),
+  overview: z.string().trim().min(1).max(8000),
+  outcomes: z.array(z.string().trim().min(1)).default([]),
+  steps: z.array(guideStepSchema).default([]),
+  tags: z.array(z.string().trim().min(1)).default([]),
+  estimatedMinutes: z.number().int().min(0),
+  difficulty: difficultySchema,
+})
+
+export const guideBody = z.object({
+  slug: slugSchema,
+  moduleId: idSchema,
+  title: z.string().trim().min(1).max(120),
+  description: z.string().trim().min(1).max(2000),
+  content: z.string().trim().min(1).max(20000),
+  steps: z.array(guideStepSchema).default([]),
+  tags: z.array(z.string().trim().min(1)).default([]),
+  estimatedMinutes: z.number().int().min(0),
+  difficulty: difficultySchema,
+})
+
+export const videoBody = z.object({
+  slug: slugSchema,
+  moduleId: idSchema,
+  title: z.string().trim().min(1).max(120),
+  description: z.string().trim().min(1).max(2000),
+  thumbnail: z.string().trim().url().max(500),
+  videoUrl: z.string().trim().url().max(500),
+  durationMinutes: z.number().int().min(0),
+  difficulty: difficultySchema,
+  tags: z.array(z.string().trim().min(1)).default([]),
+})
+
+export const releaseNoteBody = z.object({
+  slug: slugSchema,
+  solutionId: idSchema,
+  version: z.string().trim().min(1).max(40),
+  title: z.string().trim().min(1).max(120),
+  summary: z.string().trim().min(1).max(2000),
+  highlights: z.array(z.string().trim().min(1)).default([]),
+  body: z.string().trim().min(1).max(20000),
+  tags: z.array(z.string().trim().min(1)).default([]),
+  estimatedMinutes: z.number().int().min(0),
+  publishedAt: z.string().trim().min(1).max(40),
+})
+
+export const emailBody = z.object({
+  email: z.string().trim().email(),
+})
+
+export const loginBody = z.object({
+  email: z.string().trim().email(),
+  password: z.string().min(8).max(200),
+})
+
+export const registerBody = z.object({
+  name: z.string().trim().min(1).max(120),
+  email: z.string().trim().email(),
+  password: z.string().min(8).max(200),
+})
+
+export const searchQuery = z.object({
+  q: z.string().default(''),
+  type: z.enum(['all', 'guides', 'videos', 'features', 'releases']).default('all'),
+})

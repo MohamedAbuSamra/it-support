@@ -5,11 +5,9 @@ import rateLimit from '@fastify/rate-limit'
 import Fastify from 'fastify'
 import { ValidationError } from 'sequelize'
 import { ZodError } from 'zod'
-import { registerAuthController } from './controllers/auth.controller.js'
-import { registerCatalogController } from './controllers/catalog.controller.js'
-import { registerHealthController } from './controllers/health.controller.js'
-import { registerLanguageController } from './controllers/language.controller.js'
+import { registerAuthController } from './controllers/auth/index.js'
 import {
+  registerCatalogController,
   registerCategoryController,
   registerFeatureController,
   registerGuideController,
@@ -17,10 +15,13 @@ import {
   registerReleaseNoteController,
   registerSolutionController,
   registerVideoController,
-} from './controllers/solutions.controller.js'
-import { createId } from './infrastructure/crypto.js'
-import type { ApiEnv } from './infrastructure/env.js'
-import { HttpError, sendError, sequelizeValidationFields } from './infrastructure/http.js'
+} from './controllers/catalog/index.js'
+import { registerHealthController } from './controllers/health/index.js'
+import { registerLanguageController } from './controllers/languages/index.js'
+import { registerUploadController } from './controllers/uploads/index.js'
+import { createId } from './infrastructure/crypto/index.js'
+import type { ApiEnv } from './infrastructure/env/index.js'
+import { HttpError, sendError, sequelizeValidationFields } from './infrastructure/http/index.js'
 import { createDatabase } from './persistence/sequelize.js'
 import { createServices, type AppServices } from './services/index.js'
 
@@ -39,7 +40,7 @@ export async function createApp(env: ApiEnv) {
   })
   await createDatabase(env)
   app.decorate('env', env)
-  app.decorate('services', createServices())
+  app.decorate('services', createServices(env))
 
   await app.register(helmet)
   await app.register(cookie)
@@ -55,6 +56,7 @@ export async function createApp(env: ApiEnv) {
   await registerAuthController(app)
   await registerCatalogController(app)
   await registerLanguageController(app)
+  await registerUploadController(app)
   await registerSolutionController(app)
   await registerModuleController(app)
   await registerFeatureController(app)

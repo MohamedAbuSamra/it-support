@@ -33,6 +33,11 @@ HOST=127.0.0.1
 DATABASE_URL=postgresql://...
 DATABASE_SSL=true
 WEB_ORIGIN=https://<this-service>.onrender.com
+S3_BUCKET=
+S3_REGION=
+S3_ACCESS_KEY_ID=
+S3_SECRET_ACCESS_KEY=
+# Optional: S3_ENDPOINT, S3_PUBLIC_BASE_URL, S3_FORCE_PATH_STYLE
 ```
 
 `HOST=127.0.0.1` keeps the API **private to the container** (only Next can call it). Render only publishes `$PORT` (Next). Do **not** create a second public API service.

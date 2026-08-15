@@ -1,0 +1,1 @@
+export { AppDetailView } from './AppDetailView'

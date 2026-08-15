@@ -1,9 +1,9 @@
 import { createRequire } from 'node:module'
 import { Sequelize } from 'sequelize'
-import type { ApiEnv } from '../infrastructure/env.js'
+import type { ApiEnv } from '../infrastructure/env/index.js'
 import { createMigrator } from './migrator.js'
 import { initModels } from './models/index.js'
-import { postgresConnectionString } from './postgres-url.js'
+import { postgresConnectionString } from './shared/postgres-url.js'
 
 const require = createRequire(import.meta.url)
 

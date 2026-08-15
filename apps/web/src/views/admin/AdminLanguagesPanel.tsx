@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import type { Language } from '@aumet-help/shared'
-import { languagesController } from '@/controllers/languages.controller'
-import { ApiError } from '@/models/http'
+import { languagesController } from '@/controllers/languages'
+import { ApiError } from '@/models/shared'
 import {
   BaseBadge,
   BaseButton,
@@ -14,7 +14,7 @@ import {
   BaseCardTitle,
   BasePanelRow,
 } from '@/components/base'
-import { cn } from '@/utils/utils'
+import { cn } from '@/utils/cn'
 
 const languageChipClass = [
   { match: 'en', chip: 'app-spot-chip-sky' },

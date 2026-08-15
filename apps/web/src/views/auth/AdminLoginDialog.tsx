@@ -7,7 +7,7 @@ import {
   BaseDialogHeader,
   BaseDialogTitle,
 } from '@/components/base'
-import { LoginForm } from '@/views/auth/LoginForm'
+import { LoginForm } from './LoginForm'
 import { useTranslations } from 'next-intl'
 
 export function AdminLoginDialog({

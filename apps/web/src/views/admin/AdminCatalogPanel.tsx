@@ -8,9 +8,10 @@ import {
   guidesController,
   modulesController,
   solutionsController,
-} from '@/controllers/resources.controller'
-import { ApiError } from '@/models/http'
+} from '@/controllers/shared'
+import { ApiError } from '@/models/shared'
 import type { Category, Feature, Guide, Module, Solution } from '@aumet-help/shared'
+import { ImageUploadField } from '@/views/publisher'
 import {
   BaseButton,
   BaseCard,
@@ -34,6 +35,8 @@ type AdminCopy =
   | 'modules'
   | 'name'
   | 'slug'
+  | 'logo'
+  | 'accessSlug'
   | 'description'
   | 'shortName'
   | 'tagline'
@@ -81,7 +84,16 @@ type HiddenField = {
   value: string
 }
 
-type CatalogField = TextField | SelectField | HiddenField
+type UploadField = {
+  kind: 'upload'
+  id: string
+  name: string
+  label: AdminCopy
+  value: string
+  onChange: (url: string) => void
+}
+
+type CatalogField = TextField | SelectField | HiddenField | UploadField
 
 type CatalogSection = {
   key: string
@@ -105,6 +117,16 @@ function CatalogFieldControl({
 }) {
   if (field.kind === 'hidden') {
     return <input type="hidden" name={field.name} value={field.value} />
+  }
+  if (field.kind === 'upload') {
+    return (
+      <ImageUploadField
+        name={field.name}
+        label={t(field.label)}
+        value={field.value}
+        onChange={field.onChange}
+      />
+    )
   }
   if (field.kind === 'select') {
     return (
@@ -157,6 +179,7 @@ export function AdminCatalogPanel() {
   const [categoryId, setCategoryId] = useState('')
   const [solutionId, setSolutionId] = useState('')
   const [moduleId, setModuleId] = useState('')
+  const [logoUrl, setLogoUrl] = useState('')
 
   async function reload() {
     const [categoryPage, solutionPage, modulePage, guidePage, featurePage] = await Promise.all([
@@ -178,6 +201,14 @@ export function AdminCatalogPanel() {
       setError(caught instanceof ApiError ? caught.message : t('loadFailed'))
     })
   }, [t])
+
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, '')
+    if (!hash) return
+    requestAnimationFrame(() => {
+      document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }, [categories, solutions, modules, guides, features])
 
   async function runCreate(
     key: string,
@@ -212,15 +243,33 @@ export function AdminCatalogPanel() {
 
   async function onCreateSolution(event: FormEvent<HTMLFormElement>) {
     await runCreate('solutions', event, async (form) => {
+      let nextCategoryId = Number(categoryId)
+      if (!nextCategoryId) {
+        const existing = categories.find((item) => item.slug === 'apps')
+        if (existing) {
+          nextCategoryId = existing.id
+        } else {
+          const created = await categoriesController.post({
+            name: 'Apps',
+            slug: 'apps',
+            description: 'Product apps in this help center.',
+          })
+          nextCategoryId = created.id
+        }
+      }
+      const name = formString(form, 'name')
       await solutionsController.post({
-        name: formString(form, 'name'),
-        shortName: formString(form, 'shortName'),
-        tagline: formString(form, 'tagline'),
-        description: formString(form, 'description'),
+        name,
+        slug: formString(form, 'slug') || name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        shortName: formString(form, 'shortName') || name.slice(0, 40),
+        tagline: formString(form, 'tagline') || name,
+        description: formString(form, 'description') || name,
         accent: formString(form, 'accent') || '#04bca6',
-        categoryId: Number(categoryId),
+        logoUrl: formString(form, 'logoUrl') || logoUrl,
+        categoryId: nextCategoryId,
       })
       setCategoryId('')
+      setLogoUrl('')
     })
   }
 
@@ -301,22 +350,14 @@ export function AdminCatalogPanel() {
       onSubmit: onCreateSolution,
       fields: [
         { kind: 'text', id: 'solution-name', name: 'name', label: 'name', input: 'input' },
-        { kind: 'text', id: 'solution-short', name: 'shortName', label: 'shortName', input: 'input' },
+        { kind: 'text', id: 'solution-slug', name: 'slug', label: 'accessSlug', input: 'input' },
         {
-          kind: 'text',
-          id: 'solution-tagline',
-          name: 'tagline',
-          label: 'tagline',
-          input: 'input',
-          wide: true,
-        },
-        {
-          kind: 'text',
-          id: 'solution-description',
-          name: 'description',
-          label: 'description',
-          input: 'textarea',
-          wide: true,
+          kind: 'upload',
+          id: 'solution-logo',
+          name: 'logoUrl',
+          label: 'logo',
+          value: logoUrl,
+          onChange: setLogoUrl,
         },
         {
           kind: 'text',
@@ -335,7 +376,7 @@ export function AdminCatalogPanel() {
           options: categories,
         },
       ],
-      items: solutions.map((item) => ({ id: item.id, text: `${item.name} — ${item.category}` })),
+      items: solutions.map((item) => ({ id: item.id, text: `${item.name} — aumet-help/${item.slug}` })),
     },
     {
       key: 'modules',
@@ -469,7 +510,7 @@ export function AdminCatalogPanel() {
     <div className="space-y-8">
       {error ? <p className="app-error">{error}</p> : null}
       {sections.map((section) => (
-        <BaseCard key={section.key}>
+        <BaseCard key={section.key} id={section.key} className="scroll-mt-24">
           <BaseCardHeader>
             <BaseCardTitle>{t(section.title)}</BaseCardTitle>
           </BaseCardHeader>

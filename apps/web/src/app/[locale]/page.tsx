@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import { homeController } from '@/controllers/home.controller'
-import { renderLocalized } from '@/controllers/page'
+import { homeController } from '@/controllers/home'
+import { renderLocalized } from '@/controllers/shared'
 
 export async function generateMetadata({
   params,

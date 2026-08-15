@@ -1,5 +1,6 @@
 # Models agents
 
-- Import columns from `../columns.ts`. Named `timestampFields()`.
-- Associations in `relations.model.ts`. `CatalogModule` is the modules class.
-- Model validators for email, enums, length.
+- Import columns from `../../shared/columns.ts`. Named `timestampFields()`.
+- Domain folders + barrels: `auth/`, `catalog/`, `content/` (includes relations), `languages/`, `shared/` (tableOptions).
+- Composition root: `models/index.ts` (`initModels` + associations).
+- Model validators for email, enums, length. `CatalogModule` is the modules class.

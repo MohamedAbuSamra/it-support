@@ -2,8 +2,8 @@
 
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
-import { sessionChallengeController, sessionController } from '@/controllers/session.controller'
-import { ApiError } from '@/models/http'
+import { sessionChallengeController, sessionController } from '@/controllers/auth'
+import { ApiError } from '@/models/shared'
 import {
   BaseButton,
   BaseField,

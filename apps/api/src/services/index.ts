@@ -14,22 +14,27 @@ import type {
   Video,
   VideoWrite,
 } from '@aumet-help/shared'
-import { createCategoryRepository } from '../repositories/category.repository.js'
-import { createFeatureRepository } from '../repositories/feature.repository.js'
-import { createGuideRepository } from '../repositories/guide.repository.js'
-import { createLanguageRepository } from '../repositories/language.repository.js'
-import { createModuleRepository } from '../repositories/module.repository.js'
-import { createReleaseNoteRepository } from '../repositories/release-note.repository.js'
-import { createSessionRepository } from '../repositories/session.repository.js'
-import { createSolutionRepository } from '../repositories/solution.repository.js'
-import { createUserRepository } from '../repositories/user.repository.js'
-import { createVideoRepository } from '../repositories/video.repository.js'
-import { createAuthService } from './auth.service.js'
-import { createCatalogService } from './catalog.service.js'
-import { createCrudService } from './crud.service.js'
-import { createLanguageService } from './language.service.js'
+import type { ApiEnv } from '../infrastructure/env/index.js'
+import { createSessionRepository, createUserRepository } from '../repositories/auth/index.js'
+import {
+  createCategoryRepository,
+  createModuleRepository,
+  createSolutionRepository,
+} from '../repositories/catalog/index.js'
+import {
+  createFeatureRepository,
+  createGuideRepository,
+  createReleaseNoteRepository,
+  createVideoRepository,
+} from '../repositories/content/index.js'
+import { createLanguageRepository } from '../repositories/languages/index.js'
+import { createAuthService } from './auth/index.js'
+import { createCatalogService } from './catalog/index.js'
+import { createLanguageService } from './languages/index.js'
+import { createCrudService } from './shared/index.js'
+import { createUploadService } from './uploads/index.js'
 
-export function createServices() {
+export function createServices(env: ApiEnv) {
   const users = createUserRepository()
   const sessions = createSessionRepository()
   const solutions = createSolutionRepository()
@@ -53,6 +58,7 @@ export function createServices() {
       categories,
     }),
     languages: createLanguageService(languages),
+    uploads: createUploadService(env),
     solutions: createCrudService<Solution, SolutionWrite>(solutions, {
       resourceName: 'Solution',
     }),

@@ -2,9 +2,9 @@
 
 import { useState, type FormEvent } from 'react'
 import { useTranslations } from 'next-intl'
-import { registrationController } from '@/controllers/session.controller'
+import { registrationController } from '@/controllers/auth'
 import { useRouter } from '@/i18n/navigation'
-import { ApiError } from '@/models/http'
+import { ApiError } from '@/models/shared'
 import {
   BaseButton,
   BaseCard,

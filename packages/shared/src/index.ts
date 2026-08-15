@@ -21,6 +21,7 @@ export const apiPaths = {
   releaseNotes: '/v1/release-notes',
   categories: '/v1/categories',
   languages: '/v1/languages',
+  uploads: '/v1/uploads',
 } as const
 
 export type EntityId = number
@@ -54,10 +55,12 @@ export interface Page<T> {
 export interface Solution {
   id: EntityId
   name: string
+  slug: string
   shortName: string
   tagline: string
   description: string
   accent: string
+  logoUrl: string
   categoryId: EntityId | null
   category: string
 }
@@ -200,6 +203,13 @@ export interface ApiErrorBody {
     fields?: Record<string, string[]>
     requestId?: string
   }
+}
+
+export interface UploadResponse {
+  url: string
+  key: string
+  contentType: string
+  size: number
 }
 
 export type SolutionWrite = Omit<Solution, 'id' | 'category'>

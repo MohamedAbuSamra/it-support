@@ -1,4 +1,4 @@
-import { loadEnv } from '../infrastructure/env.js'
+import { loadEnv } from '../infrastructure/env/index.js'
 import { createMigrator } from './migrator.js'
 import { initModels } from './models/index.js'
 import { createSequelize } from './sequelize.js'

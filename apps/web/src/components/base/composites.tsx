@@ -1,7 +1,7 @@
 'use client'
 
 import { Loader2 } from 'lucide-react'
-import { cn } from '@/utils/utils'
+import { cn } from '@/utils/cn'
 import { Link } from '@/i18n/navigation'
 import { Label } from '@/components/ui/label'
 import type { ComponentProps, ReactNode } from 'react'

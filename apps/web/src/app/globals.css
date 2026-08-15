@@ -1,36 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-jakarta), var(--font-arabic-plex), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex), var(--font-plex-arabic), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plex), var(--font-plex-arabic), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-background: #f8f9fa;
-  --color-foreground: #3c495a;
+  /* Darker text + stronger borders for readability across EN / AR / FR */
+  --color-background: #f4f6f8;
+  --color-foreground: #243041;
   --color-card: #ffffff;
-  --color-card-foreground: #3c495a;
-  --color-muted: #f5f5f5;
-  --color-muted-foreground: #808894;
-  --color-border: #e9ecef;
-  --color-input: #e9ecef;
+  --color-card-foreground: #243041;
+  --color-muted: #eef1f4;
+  --color-muted-foreground: #5b6775;
+  --color-border: #cfd6de;
+  --color-input: #c5ced8;
   --color-ring: #04bca6;
   --color-primary: #04bca6;
   --color-primary-foreground: #ffffff;
   --color-primary-dark: #008e7d;
   --color-primary-50: #e0f7f4;
-  --color-secondary: #f5f5f5;
-  --color-secondary-foreground: #3c495a;
+  --color-secondary: #eef1f4;
+  --color-secondary-foreground: #243041;
   --color-accent: #e0f7f4;
   --color-accent-foreground: #008e7d;
-  --color-destructive: #ef4444;
+  --color-destructive: #dc2626;
   --color-destructive-foreground: #fef2f2;
-  --color-success: #22c55e;
-  --color-warning: #eab308;
-  --color-info: #3b82f6;
+  --color-success: #16a34a;
+  --color-warning: #ca8a04;
+  --color-info: #2563eb;
   --color-sidebar: #ffffff;
-  --color-sidebar-border: #e9ecef;
+  --color-sidebar-border: #cfd6de;
   --color-sidebar-active: #e0f7f4;
-  --color-sidebar-active-fg: #008e7d;
+  --color-sidebar-active-fg: #007a6c;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -39,11 +40,11 @@
   --radius-2xl: 1.5rem;
 
   --shadow-soft:
-    0 0.0625rem 0.125rem rgba(60, 73, 90, 0.04),
-    0 0.25rem 0.75rem rgba(60, 73, 90, 0.04);
+    0 0.0625rem 0.125rem rgba(36, 48, 65, 0.06),
+    0 0.25rem 0.75rem rgba(36, 48, 65, 0.05);
   --shadow-lift:
-    0 0.0625rem 0.125rem rgba(60, 73, 90, 0.05),
-    0 0.5rem 1.5rem rgba(4, 188, 166, 0.08);
+    0 0.0625rem 0.125rem rgba(36, 48, 65, 0.06),
+    0 0.5rem 1.5rem rgba(4, 188, 166, 0.1);
 }
 
 @layer base {
@@ -56,6 +57,7 @@
     font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.0625rem);
     height: 100%;
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -63,10 +65,39 @@
     margin: 0;
     height: 100%;
     overflow: hidden;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
   }
 
+  /* EN + FR share IBM Plex Sans (latin-ext covers French accents). */
+  .font-latin {
+    font-family: var(--font-plex), var(--font-plex-arabic), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.55;
+  }
+
+  /* Arabic needs more vertical rhythm; same Plex family keeps weight match. */
   .font-arabic {
-    font-family: var(--font-arabic-plex), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-plex-arabic), var(--font-plex), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  .app-page-title,
+  .app-section-title {
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .font-arabic h1,
+  .font-arabic h2,
+  .font-arabic h3,
+  .font-arabic .app-page-title,
+  .font-arabic .app-section-title {
+    line-height: 1.45;
+    letter-spacing: 0;
   }
 }
 
@@ -101,7 +132,7 @@
   }
 
   .app-select-trigger {
-    @apply inline-flex h-10 shrink-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-input bg-card px-3 py-2 text-sm shadow-sm transition-colors duration-200 hover:border-primary/30 focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-10 shrink-0 cursor-pointer items-center justify-between gap-2 rounded-xl border border-input bg-card px-3 py-2 text-sm shadow-sm transition-colors duration-200 hover:border-primary/40 focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .app-locale-trigger {
@@ -154,11 +185,11 @@
   }
 
   .app-admin-card {
-    @apply rounded-2xl border border-sky-100 bg-sky-50/70 p-3;
+    @apply rounded-2xl border border-sky-200/90 bg-sky-50/80 p-3;
   }
 
   .app-admin-card-signed {
-    @apply border-emerald-100 bg-emerald-50/60;
+    @apply border-emerald-200/90 bg-emerald-50/70;
   }
 
   .app-admin-card-top {
@@ -206,23 +237,23 @@
   }
 
   .app-spot-chip-sky {
-    @apply bg-sky-50 text-sky-700;
+    @apply border border-sky-200 bg-sky-50 text-sky-800;
   }
 
   .app-spot-chip-emerald {
-    @apply bg-emerald-50 text-emerald-700;
+    @apply border border-emerald-200 bg-emerald-50 text-emerald-800;
   }
 
   .app-spot-chip-violet {
-    @apply bg-violet-50 text-violet-700;
+    @apply border border-violet-200 bg-violet-50 text-violet-800;
   }
 
   .app-spot-chip-amber {
-    @apply bg-amber-50 text-amber-700;
+    @apply border border-amber-200 bg-amber-50 text-amber-800;
   }
 
   .app-spot-chip-muted {
-    @apply bg-muted text-muted-foreground;
+    @apply border border-border bg-muted text-muted-foreground;
   }
 
   /* ——— interactive / surfaces ——— */
@@ -235,7 +266,7 @@
   }
 
   .app-control {
-    @apply flex w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors duration-200 placeholder:text-muted-foreground hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
+    @apply flex w-full rounded-xl border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors duration-200 placeholder:text-muted-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   /* After .app-control so ps-9 wins over px-3 */
@@ -264,7 +295,7 @@
   }
 
   .app-empty {
-    @apply rounded-2xl border border-dashed border-border bg-card px-4 py-12 text-center transition-colors duration-200 hover:border-primary/20 sm:px-6 sm:py-16;
+    @apply rounded-2xl border border-dashed border-border bg-card px-4 py-12 text-center transition-colors duration-200 hover:border-primary/30 sm:px-6 sm:py-16;
   }
 
   .app-page-header {

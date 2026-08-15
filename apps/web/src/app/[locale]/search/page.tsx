@@ -1,5 +1,5 @@
-import { renderLocalized } from '@/controllers/page'
-import { searchController } from '@/controllers/search.controller'
+import { renderLocalized } from '@/controllers/shared'
+import { searchController } from '@/controllers/search'
 
 export default async function Page({
   params,

@@ -1,26 +1,27 @@
 import type { Sequelize } from 'sequelize'
-import { Category, initCategory } from './category.model.js'
-import { Feature, initFeature } from './feature.model.js'
-import { Guide, initGuide } from './guide.model.js'
-import { Language, initLanguage } from './language.model.js'
-import { CatalogModule, initCatalogModule } from './module.model.js'
-import { ReleaseNote, initReleaseNote } from './release-note.model.js'
+import { Category, initCategory, CatalogModule, initCatalogModule, Solution, initSolution } from './catalog/index.js'
 import {
   ContentStep,
+  Feature,
   FeatureOutcome,
+  Guide,
   ReleaseHighlight,
+  ReleaseNote,
   Tag,
   Tagging,
+  Video,
   initContentStep,
+  initFeature,
   initFeatureOutcome,
+  initGuide,
   initReleaseHighlight,
+  initReleaseNote,
   initTag,
   initTagging,
-} from './relations.model.js'
-import { Session, initSession } from './session.model.js'
-import { Solution, initSolution } from './solution.model.js'
-import { User, initUser } from './user.model.js'
-import { Video, initVideo } from './video.model.js'
+  initVideo,
+} from './content/index.js'
+import { Language, initLanguage } from './languages/index.js'
+import { Session, initSession, User, initUser } from './auth/index.js'
 
 export function initModels(sequelize: Sequelize): void {
   initUser(sequelize)

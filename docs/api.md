@@ -35,6 +35,14 @@ Cookie: `aumet_help_session` (httpOnly, SameSite=lax, `secure` in production). T
 
 `type` is `all` \| `guides` \| `videos` \| `features` \| `releases`.
 
+## Uploads
+
+| Method | Path | Auth | Result |
+|---|---|---|---|
+| POST | `/v1/uploads` | content/admin | `{ url, key, contentType, size }` |
+
+Multipart field name: `file`. Allowed: JPEG, PNG, WebP, GIF (max 2 MB). Requires S3 env vars (`S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`; optional `S3_ENDPOINT`, `S3_PUBLIC_BASE_URL`, `S3_FORCE_PATH_STYLE`).
+
 ## Resources (GET, POST, PUT, DELETE)
 
 Each resource supports:

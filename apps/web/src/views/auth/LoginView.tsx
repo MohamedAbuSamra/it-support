@@ -8,7 +8,7 @@ import {
   BaseCardContent,
   BaseTextLink,
 } from '@/components/base'
-import { LoginForm } from '@/views/auth/LoginForm'
+import { LoginForm } from './LoginForm'
 
 export function LoginView() {
   const t = useTranslations('login')

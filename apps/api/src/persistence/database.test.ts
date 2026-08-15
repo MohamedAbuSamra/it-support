@@ -1,9 +1,9 @@
 import { randomBytes } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import type { ApiEnv } from '../infrastructure/env.js'
+import type { ApiEnv } from '../infrastructure/env/index.js'
 import { closeDatabase, createDatabase } from './sequelize.js'
-import { createCategoryRepository } from '../repositories/category.repository.js'
-import { createSolutionRepository } from '../repositories/solution.repository.js'
+import { createCategoryRepository } from '../repositories/catalog/index.js'
+import { createSolutionRepository } from '../repositories/catalog/index.js'
 
 const databaseUrl = process.env.DATABASE_URL
 
@@ -18,6 +18,7 @@ describe.skipIf(!databaseUrl)('normalized catalog persistence', () => {
     DATABASE_SSL: false,
     DATABASE_SSL_REJECT_UNAUTHORIZED: false,
     COOKIE_SECURE: false,
+    S3_FORCE_PATH_STYLE: false,
   }
 
   beforeAll(async () => {
@@ -38,10 +39,12 @@ describe.skipIf(!databaseUrl)('normalized catalog persistence', () => {
     })
     const solution = await solutions.create({
       name: 'Pulse',
+      slug: `pulse-${suffix}`,
       shortName: 'Pulse',
       tagline: 'Ops hub',
       description: 'Internal ops',
       accent: '#04bca6',
+      logoUrl: 'https://placehold.co/80x80',
       categoryId: category.id,
     })
     expect(solution.categoryId).toBe(category.id)
