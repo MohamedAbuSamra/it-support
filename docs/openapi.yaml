@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Aumet Help API
+  title: IT Support API
   version: 0.1.0
 servers:
   - url: http://127.0.0.1:4000

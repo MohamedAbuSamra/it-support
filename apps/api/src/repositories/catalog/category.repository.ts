@@ -1,4 +1,4 @@
-import type { Category, CategoryWrite } from '@aumet-help/shared'
+import type { Category, CategoryWrite } from '@it-support/shared'
 import { Category as CategoryModel } from '../../persistence/models/index.js'
 import { createSequelizeCrudRepository } from '../shared/crud.js'
 

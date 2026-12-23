@@ -9,8 +9,8 @@ import type {
   WhereOptions,
 } from 'sequelize'
 import { Op } from 'sequelize'
-import type { EntityId, Page, PageMeta } from '@aumet-help/shared'
-import { defaultPageSize } from '@aumet-help/shared'
+import type { EntityId, Page, PageMeta } from '@it-support/shared'
+import { defaultPageSize } from '@it-support/shared'
 import { withTransaction } from '../../persistence/shared/transaction.js'
 
 export interface ListQuery {

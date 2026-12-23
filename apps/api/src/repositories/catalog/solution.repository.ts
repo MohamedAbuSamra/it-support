@@ -4,7 +4,7 @@ import {
   parseLocaleTextMap,
   type Solution,
   type SolutionWrite,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 import { Category, Solution as SolutionModel } from '../../persistence/models/index.js'
 import { createSequelizeCrudRepository } from '../shared/crud.js'
 

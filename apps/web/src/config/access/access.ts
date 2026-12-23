@@ -1,4 +1,4 @@
-import type { AccessLevel, UserRole } from '@aumet-help/shared'
+import type { AccessLevel, UserRole } from '@it-support/shared'
 
 export type { AccessLevel }
 export type AuthRole = UserRole

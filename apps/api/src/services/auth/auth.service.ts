@@ -1,4 +1,4 @@
-import type { SessionChallenge, SessionUser, UserRole } from '@aumet-help/shared'
+import type { SessionChallenge, SessionUser, UserRole } from '@it-support/shared'
 import { createToken, hashPassword, hashToken, verifyPassword } from '../../infrastructure/crypto/index.js'
 import { conflict, HttpError, notFound, unauthorized } from '../../infrastructure/http/index.js'
 import { toTimestamp } from '../../infrastructure/time/index.js'

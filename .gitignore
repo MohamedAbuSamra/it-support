@@ -18,7 +18,10 @@ data
 *.sqlite-*
 *.local
 .env
-.env.local
+.env.*
+!.env.example
+*.pem
+*.key
 
 # Editor directories and files
 .vscode/*

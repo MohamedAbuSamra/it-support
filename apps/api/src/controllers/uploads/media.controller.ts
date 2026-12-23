@@ -1,17 +1,21 @@
 import type { FastifyInstance } from 'fastify'
-import { apiPaths } from '@aumet-help/shared'
+import { apiPaths } from '@it-support/shared'
 import { resolveS3Config } from '../../infrastructure/env/index.js'
 import { notFound, serviceUnavailable } from '../../infrastructure/http/index.js'
 import { getObjectFromS3 } from '../../infrastructure/s3/index.js'
 
 const mediaKeyPattern =
-  /^aumet-help\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/features\/[a-z0-9]+(?:-[a-z0-9]+)*)?\/(?:image|video)\/[a-z0-9_.-]+$/i
+  /^(?:it-support|aumet-help)\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/features\/[a-z0-9]+(?:-[a-z0-9]+)*)?\/(?:image|video)\/[a-z0-9_.-]+$/i
+
+export function isAllowedMediaKey(key: string): boolean {
+  return mediaKeyPattern.test(key)
+}
 
 export async function registerMediaController(app: FastifyInstance): Promise<void> {
   app.get(`${apiPaths.media}/*`, async (request, reply) => {
     const wildcard = (request.params as { '*': string })['*'] ?? ''
     const key = decodeURIComponent(wildcard)
-    if (!mediaKeyPattern.test(key)) {
+    if (!isAllowedMediaKey(key)) {
       notFound('Media')
     }
 

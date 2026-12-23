@@ -1,5 +1,5 @@
 import type { Transaction } from 'sequelize'
-import type { EntityId } from '@aumet-help/shared'
+import type { EntityId } from '@it-support/shared'
 import { Session } from '../../persistence/models/index.js'
 
 export interface SessionRow {

@@ -72,5 +72,5 @@ export function createWebStore(kind: WebStorageKind) {
 }
 
 export function storageKey(feature: string, name: string): string {
-  return `aumetHelp.${feature}.${name}`
+  return `itSupport.${feature}.${name}`
 }

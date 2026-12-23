@@ -1,4 +1,4 @@
-import type { Solution } from '@aumet-help/shared'
+import type { Solution } from '@it-support/shared'
 import { getTranslations } from 'next-intl/server'
 import { BaseEmptyState, BasePageHeader } from '@/components/base'
 import { SolutionGrid } from './SolutionGrid'

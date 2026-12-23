@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import { z, type ZodType } from 'zod'
-import { resourcePath, type EntityId } from '@aumet-help/shared'
+import { resourcePath, type EntityId } from '@it-support/shared'
 import { readSessionToken } from '../../infrastructure/cookies/index.js'
 import { parseSchema } from '../../infrastructure/http/index.js'
 import type { CrudService } from '../../services/shared/index.js'

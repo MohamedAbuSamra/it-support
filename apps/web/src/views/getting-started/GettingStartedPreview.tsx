@@ -1,6 +1,6 @@
 'use client'
 
-import { type LocaleDirection, type LocaleTextMap } from '@aumet-help/shared'
+import { type LocaleDirection, type LocaleTextMap } from '@it-support/shared'
 import { useTranslations } from 'next-intl'
 import { GettingStartedBlockList, type PreviewBlock } from './GettingStartedBlockList'
 

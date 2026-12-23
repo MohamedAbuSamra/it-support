@@ -1,4 +1,4 @@
-import type { EntityId, Page, SessionUser } from '@aumet-help/shared'
+import type { EntityId, Page, SessionUser } from '@it-support/shared'
 import { ValidationError } from 'sequelize'
 import { assertPublisher } from '../../domain/access/index.js'
 import {

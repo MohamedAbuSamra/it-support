@@ -1,6 +1,6 @@
 import { getSessionUser } from '@/models/auth'
 import type { AuthRole } from '@/config/access'
-import type { Language } from '@aumet-help/shared'
+import type { Language } from '@it-support/shared'
 import { languagesController } from '@/controllers/languages'
 
 export async function layoutController(): Promise<{

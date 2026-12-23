@@ -1,6 +1,6 @@
 import type { Transaction } from 'sequelize'
-import type { ContentBlock as ContentBlockEntity, ContentBlockWrite, EntityId, GuideStep } from '@aumet-help/shared'
-import { parseLocaleTextMap, parseMediaWidth } from '@aumet-help/shared'
+import type { ContentBlock as ContentBlockEntity, ContentBlockWrite, EntityId, GuideStep } from '@it-support/shared'
+import { parseLocaleTextMap, parseMediaWidth } from '@it-support/shared'
 import {
   ContentBlock,
   ContentStep,

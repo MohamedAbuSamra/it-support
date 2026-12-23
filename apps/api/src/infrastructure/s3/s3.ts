@@ -1,5 +1,5 @@
 import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
-import { mediaPath } from '@aumet-help/shared'
+import { mediaPath } from '@it-support/shared'
 import type { S3EnvConfig } from '../env/index.js'
 
 export function createS3Client(config: S3EnvConfig): S3Client {

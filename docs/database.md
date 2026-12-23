@@ -47,7 +47,7 @@ Invite authors by inserting into `users` with `name` and `email` only:
 
 ```sql
 INSERT INTO users (name, email, role)
-VALUES ('Your Name', 'you@aumet.com', 'admin');
+VALUES ('Your Name', 'you@example.com', 'admin');
 ```
 
 Add a new timestamped migration; do not edit one that already ran. Catalog stays empty until an admin writes through `/v1` or in-context publisher controls.

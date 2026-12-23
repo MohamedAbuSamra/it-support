@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Aumet Help",
-    "description": "Organization help center for product documentation."
+    "title": "IT Support",
+    "description": "IT support platform for app content."
   },
   "nav": {
-    "brandName": "Aumet Help",
-    "brandTagline": "Help center",
+    "brandName": "IT Support",
+    "brandTagline": "IT support platform for app content",
     "home": "Home",
     "gettingStarted": "Getting started",
     "gettingStartedEmpty": "No getting started topics for this app yet.",
@@ -46,10 +46,10 @@
     "adminChip": "Access",
     "adminSignedIn": "Online",
     "adminLoginHint": "Sign in to publish apps and documentation.",
-    "adminSignedInHint": "You can publish content for this help center.",
+    "adminSignedInHint": "You can publish content for this IT support platform.",
     "deleteApp": "Delete app",
     "deleteAppConfirmTitle": "Delete this app?",
-    "deleteAppConfirmBody": "“{name}” will be removed from the help center.",
+    "deleteAppConfirmBody": "“{name}” will be removed from this IT support platform.",
     "deleteAppConfirm": "Delete app",
     "deleteAppError": "Could not delete the app. Try again.",
     "deleteGettingStarted": "Delete",
@@ -129,8 +129,8 @@
     "appNameRequired": "Add the app name in at least one language"
   },
   "home": {
-    "eyebrow": "Help center",
-    "title": "Aumet Help",
+    "eyebrow": "IT support platform for app content",
+    "title": "IT Support",
     "subtitle": "Documentation for every product in your organization.",
     "appsTitle": "Apps",
     "appsSubtitle": "Open an app for its guides, steps, and related help.",
@@ -155,13 +155,13 @@
     "continue": "Continue",
     "signIn": "Sign in",
     "createTitle": "Create your password",
-    "createDescription": "Welcome, {name}. Choose a password for this help center.",
+    "createDescription": "Welcome, {name}. Choose a password for this IT support platform.",
     "loginDescription": "Welcome back, {name}.",
     "createPassword": "Save password and sign in",
     "useDifferentEmail": "Use a different email",
     "back": "Back to home",
     "invalid": "Invalid email or password",
-    "notInvited": "This email is not on the help center yet.",
+    "notInvited": "This email is not on this IT support platform yet.",
     "mismatch": "Passwords do not match"
   },
   "join": {

@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify'
-import { apiPaths } from '@aumet-help/shared'
+import { apiPaths } from '@it-support/shared'
 import { clearSessionCookie, readSessionToken, setSessionCookie } from '../../infrastructure/cookies/index.js'
 import { parseSchema, unauthorized } from '../../infrastructure/http/index.js'
 import { emailBody, loginBody, registerBody } from '../../validation/schemas/index.js'

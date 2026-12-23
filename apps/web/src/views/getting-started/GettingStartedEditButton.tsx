@@ -3,7 +3,7 @@
 import { Pencil } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import type { GettingStarted } from '@aumet-help/shared'
+import type { GettingStarted } from '@it-support/shared'
 import { BaseButton } from '@/components/base'
 import { useAuth } from '@/providers/auth'
 import { GettingStartedFormDialog } from './GettingStartedFormDialog'

@@ -1,5 +1,5 @@
 {
-  "name": "aumet-help",
+  "name": "it-support",
   "private": true,
   "version": "0.1.0",
   "engines": {
@@ -12,10 +12,10 @@
   "scripts": {
     "dev": "node scripts/run.mjs dev",
     "start": "node scripts/run.mjs start",
-    "dev:web": "npm run dev -w @aumet-help/web",
-    "dev:api": "npm run dev -w @aumet-help/api",
-    "migrate": "npm run migrate -w @aumet-help/api",
-    "test": "npm run test -w @aumet-help/api",
+    "dev:web": "npm run dev -w @it-support/web",
+    "dev:api": "npm run dev -w @it-support/api",
+    "migrate": "npm run migrate -w @it-support/api",
+    "test": "npm run test -w @it-support/api",
     "build": "npm run build --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present"
   }

@@ -1,5 +1,5 @@
-import type { Language, LanguageEnabledWrite, Page } from '@aumet-help/shared'
-import { defaultPageSize, maxPageSize } from '@aumet-help/shared'
+import type { Language, LanguageEnabledWrite, Page } from '@it-support/shared'
+import { defaultPageSize, maxPageSize } from '@it-support/shared'
 import { Op } from 'sequelize'
 import { Language as LanguageModel } from '../../persistence/models/index.js'
 import type { ListQuery } from '../shared/crud.js'

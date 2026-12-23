@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { Language } from '@aumet-help/shared'
+import type { Language } from '@it-support/shared'
 import { languagesController } from '@/controllers/languages'
 
 interface LanguagesContextValue {

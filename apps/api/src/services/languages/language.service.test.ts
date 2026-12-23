@@ -6,7 +6,7 @@ import { createLanguageService } from './language.service.js'
 const publisher = {
   id: 1,
   name: 'Samra',
-  email: 'samra@aumet.com',
+  email: 'samra@example.com',
   role: 'content' as const,
 }
 

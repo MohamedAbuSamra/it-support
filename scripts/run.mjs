@@ -12,7 +12,7 @@ const apiOrigin = process.env.API_ORIGIN ?? `http://127.0.0.1:${apiPort}`
 
 function childEnv(workspace) {
   if (script !== 'start') return process.env
-  if (workspace === '@aumet-help/api') {
+  if (workspace === '@it-support/api') {
     return {
       ...process.env,
       PORT: apiPort,
@@ -64,10 +64,10 @@ function track(child) {
 }
 
 if (script === 'dev') {
-  track(startWorkspace('@aumet-help/api'))
-  track(startWorkspace('@aumet-help/web'))
+  track(startWorkspace('@it-support/api'))
+  track(startWorkspace('@it-support/web'))
 } else {
-  track(startWorkspace('@aumet-help/api'))
+  track(startWorkspace('@it-support/api'))
   await waitForApi()
-  track(startWorkspace('@aumet-help/web'))
+  track(startWorkspace('@it-support/web'))
 }

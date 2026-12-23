@@ -1,5 +1,5 @@
 import { getLocale } from 'next-intl/server'
-import { localizedText, type GettingStarted } from '@aumet-help/shared'
+import { localizedText, type GettingStarted } from '@it-support/shared'
 import { BasePageHeader } from '@/components/base'
 import { GettingStartedBlocks } from './GettingStartedBlocks'
 import { GettingStartedEditButton } from './GettingStartedEditButton'

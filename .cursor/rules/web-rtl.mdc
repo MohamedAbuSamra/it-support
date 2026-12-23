@@ -6,7 +6,7 @@ alwaysApply: false
 
 # RTL (logical directions)
 
-Aumet Help is **EN + AR**. Layout must work in LTR and RTL without mirrored bugs.
+IT Support is **EN + AR**. Layout must work in LTR and RTL without mirrored bugs.
 
 ## Always use logical properties
 

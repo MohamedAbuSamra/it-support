@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Aumet Help",
-    "description": "Centre d'aide de l'organisation pour la documentation produit."
+    "title": "Support IT",
+    "description": "Plateforme de support IT pour le contenu des applications."
   },
   "nav": {
-    "brandName": "Aumet Help",
-    "brandTagline": "Centre d'aide",
+    "brandName": "Support IT",
+    "brandTagline": "Plateforme de support IT pour le contenu des applications",
     "home": "Accueil",
     "gettingStarted": "Premiers pas",
     "gettingStartedEmpty": "Aucun sujet de démarrage pour cette application pour le moment.",
@@ -46,10 +46,10 @@
     "adminChip": "Accès",
     "adminSignedIn": "Connecté",
     "adminLoginHint": "Connectez-vous pour publier des applications et de la documentation.",
-    "adminSignedInHint": "Vous pouvez publier du contenu pour ce centre d'aide.",
+    "adminSignedInHint": "Vous pouvez publier du contenu pour cette plateforme de support IT.",
     "deleteApp": "Supprimer l'app",
     "deleteAppConfirmTitle": "Supprimer cette app ?",
-    "deleteAppConfirmBody": "« {name} » sera retirée du centre d'aide.",
+    "deleteAppConfirmBody": "« {name} » sera retirée de cette plateforme de support IT.",
     "deleteAppConfirm": "Supprimer l'app",
     "deleteAppError": "Impossible de supprimer l'app. Réessayez.",
     "deleteGettingStarted": "Supprimer",
@@ -129,8 +129,8 @@
     "appNameRequired": "Ajoutez le nom de l'app dans au moins une langue"
   },
   "home": {
-    "eyebrow": "Centre d'aide",
-    "title": "Aumet Help",
+    "eyebrow": "Plateforme de support IT pour le contenu des applications",
+    "title": "Support IT",
     "subtitle": "Documentation pour chaque produit de votre organisation.",
     "appsTitle": "Applications",
     "appsSubtitle": "Ouvrez une app pour ses guides, étapes et aide associée.",
@@ -155,13 +155,13 @@
     "continue": "Continuer",
     "signIn": "Se connecter",
     "createTitle": "Créez votre mot de passe",
-    "createDescription": "Bienvenue, {name}. Choisissez un mot de passe pour ce centre d'aide.",
+    "createDescription": "Bienvenue, {name}. Choisissez un mot de passe pour cette plateforme de support IT.",
     "loginDescription": "Bon retour, {name}.",
     "createPassword": "Enregistrer le mot de passe et se connecter",
     "useDifferentEmail": "Utiliser un autre e-mail",
     "back": "Retour à l'accueil",
     "invalid": "E-mail ou mot de passe invalide",
-    "notInvited": "Cet e-mail n'est pas encore sur le centre d'aide.",
+    "notInvited": "Cet e-mail n'est pas encore sur cette plateforme de support IT.",
     "mismatch": "Les mots de passe ne correspondent pas"
   },
   "join": {

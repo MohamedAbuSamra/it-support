@@ -2,7 +2,7 @@
 
 import { ArrowRight } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { localizedText, type Solution } from '@aumet-help/shared'
+import { localizedText, type Solution } from '@it-support/shared'
 import { BaseImage, BaseLink } from '@/components/base'
 import { AppCardActions } from '@/views/apps/AppCardActions'
 

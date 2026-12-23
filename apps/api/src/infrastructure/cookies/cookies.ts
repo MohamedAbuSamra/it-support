@@ -1,5 +1,5 @@
 import type { FastifyReply } from 'fastify'
-import { SESSION_COOKIE } from '@aumet-help/shared'
+import { SESSION_COOKIE } from '@it-support/shared'
 
 export function setSessionCookie(reply: FastifyReply, token: string, secure: boolean): void {
   reply.setCookie(SESSION_COOKIE, token, {

@@ -1,6 +1,6 @@
 # Architecture
 
-Aumet Help is an n-tier MVC monorepo. Each layer depends only on the layer below it.
+IT Support is an n-tier MVC monorepo. Each layer depends only on the layer below it.
 
 ```
 Web views  →  web controllers  →  web models  →  /v1

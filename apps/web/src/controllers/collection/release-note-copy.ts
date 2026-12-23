@@ -1,4 +1,4 @@
-import { localizedText, type ReleaseNote } from '@aumet-help/shared'
+import { localizedText, type ReleaseNote } from '@it-support/shared'
 
 export function releaseNoteBlurb(item: ReleaseNote, locale: string): string {
   const text = item.blocks.find((block) => block.kind === 'text' || block.kind === 'step')

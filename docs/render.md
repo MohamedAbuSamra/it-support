@@ -9,8 +9,8 @@ Do not create a Static Site. Do not set `output: 'export'`. Do not create a seco
 ## Fast path (Blueprint)
 
 1. In [Render](https://dashboard.render.com), **New → Blueprint**.
-2. Connect `MohamedAbuSamra/aumet-help`.
-3. Apply `render.yaml`.
+2. Connect the GitHub repo for this project.
+3. Apply `render.yaml` only for a new stack. The live service already exists — push to `main` to redeploy it.
 4. Open `https://aumet-help.onrender.com/en/`.
 
 If you already use Neon, remove the `databases:` block and set `DATABASE_URL` plus `DATABASE_SSL=true` on the service.
@@ -46,7 +46,7 @@ Use `DATABASE_SSL=false` only for Render’s **internal** Postgres URL.
 
 `npm start` starts the API on port 4000 first, waits until `/health` is ok, then starts Next on Render’s `$PORT`.
 
-If you previously created two services (`aumet-help-web` and `aumet-help-api`), delete the extra one. Keep a single service whose Start command is `npm start`.
+If you previously created two services (`it-support-web` and `it-support-api`), delete the extra one. Keep a single service whose Start command is `npm start`.
 
 ## First admin
 
@@ -54,7 +54,7 @@ The catalog is empty until an admin writes. On the database:
 
 ```sql
 INSERT INTO users (name, email, role)
-VALUES ('Your Name', 'you@aumet.com', 'admin');
+VALUES ('Your Name', 'you@example.com', 'admin');
 ```
 
 Then open `/en/login/` on the Render URL.

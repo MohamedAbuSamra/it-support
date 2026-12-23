@@ -1,4 +1,4 @@
-# Aumet Help reference
+# IT Support reference
 
 ## Feature folders (inside n-tier layers)
 
@@ -110,10 +110,10 @@ Env is `API_ORIGIN`, `WEB_ORIGIN`, `DATABASE_URL`, `DATABASE_SSL`. No `ADMIN_EMA
 ```bash
 npm run migrate
 npm test
-npm run build -w @aumet-help/api
+npm run build -w @it-support/api
 ```
 
-Do **not** run `next build` / `npm run build -w @aumet-help/web` while `npm run dev` is running. That leaves a production `.next` cache and `Cannot find module './383.js'`. If you did, delete `apps/web/.next` and restart `npm run dev`.
+Do **not** run `next build` / `npm run build -w @it-support/web` while `npm run dev` is running. That leaves a production `.next` cache and `Cannot find module './383.js'`. If you did, delete `apps/web/.next` and restart `npm run dev`.
 
 Health: `GET /health` → `{ ok: true, database: "up" }`. Postgres only. Set `DATABASE_URL`. Rewrite `sslmode=require` to `verify-full`.
 

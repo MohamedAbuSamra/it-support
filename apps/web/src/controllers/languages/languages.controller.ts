@@ -4,7 +4,7 @@ import {
   listEnabledLanguages,
   rememberEnabledLanguages,
 } from '@/models/languages'
-import type { Language, LanguageEnabledWrite } from '@aumet-help/shared'
+import type { Language, LanguageEnabledWrite } from '@it-support/shared'
 
 export const languagesController = {
   listEnabled: listEnabledLanguages,

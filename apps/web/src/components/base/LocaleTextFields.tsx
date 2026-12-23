@@ -1,7 +1,7 @@
 'use client'
 
 import type { ChangeEvent } from 'react'
-import type { Language, LocaleTextMap } from '@aumet-help/shared'
+import type { Language, LocaleTextMap } from '@it-support/shared'
 import { Input as BaseInput } from '@/components/ui/input'
 import { Textarea as BaseTextarea } from '@/components/ui/textarea'
 import { BaseField } from './composites'

@@ -4,7 +4,7 @@ import {
   localeTextMapFromWrite,
   localizedText,
   parseLocaleTextMap,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 
 describe('locale text map', () => {
   it('parses { en, ar, fr } objects and drops blanks', () => {

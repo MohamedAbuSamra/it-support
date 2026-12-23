@@ -8,7 +8,7 @@ import {
   parseMediaWidth,
   type ContentBlockKind,
   type ContentBlockWrite,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 import { BaseImage } from '@/components/base'
 import { resolveMediaSrc } from '@/utils/media'
 import { MediaSizeControl } from './MediaSizeControl'

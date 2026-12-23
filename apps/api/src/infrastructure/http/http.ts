@@ -1,5 +1,5 @@
 import type { FastifyReply } from 'fastify'
-import type { ApiErrorBody } from '@aumet-help/shared'
+import type { ApiErrorBody } from '@it-support/shared'
 import { ForeignKeyConstraintError, UniqueConstraintError, ValidationError } from 'sequelize'
 import type { ZodType } from 'zod'
 

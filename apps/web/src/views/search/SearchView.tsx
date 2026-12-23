@@ -1,4 +1,4 @@
-import type { SearchResult } from '@aumet-help/shared'
+import type { SearchResult } from '@it-support/shared'
 import { getTranslations } from 'next-intl/server'
 import { BaseBadge, BaseCardLink, BaseEmptyState, BasePageHeader } from '@/components/base'
 

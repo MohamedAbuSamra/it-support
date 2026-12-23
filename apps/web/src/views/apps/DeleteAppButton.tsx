@@ -4,7 +4,7 @@ import { Trash2 } from 'lucide-react'
 import { useRouter } from '@/i18n/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, type MouseEvent } from 'react'
-import { localizedText } from '@aumet-help/shared'
+import { localizedText } from '@it-support/shared'
 import {
   BaseButton,
   BaseDialog,

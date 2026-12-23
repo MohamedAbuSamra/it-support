@@ -1,4 +1,4 @@
-import type { EntityId } from '@aumet-help/shared'
+import type { EntityId } from '@it-support/shared'
 import { User } from '../../persistence/models/index.js'
 
 export interface UserRow {

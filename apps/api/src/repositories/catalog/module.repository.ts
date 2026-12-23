@@ -1,4 +1,4 @@
-import type { Module, ModuleWrite } from '@aumet-help/shared'
+import type { Module, ModuleWrite } from '@it-support/shared'
 import { CatalogModule } from '../../persistence/models/index.js'
 import { createSequelizeCrudRepository } from '../shared/crud.js'
 

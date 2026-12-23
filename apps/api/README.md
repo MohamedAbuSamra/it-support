@@ -1,4 +1,4 @@
-# API (`@aumet-help/api`)
+# API (`@it-support/api`)
 
 Fastify + Sequelize + PostgreSQL. Entry: `src/index.ts` → `createApp`.
 

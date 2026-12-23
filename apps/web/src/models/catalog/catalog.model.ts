@@ -1,4 +1,4 @@
-import { apiPaths, type Catalog, type SearchResponse, type SearchResult, emptyCatalog } from '@aumet-help/shared'
+import { apiPaths, type Catalog, type SearchResponse, type SearchResult, emptyCatalog } from '@it-support/shared'
 import { apiRequest } from '@/models/shared'
 
 export async function getCatalog(): Promise<Catalog> {

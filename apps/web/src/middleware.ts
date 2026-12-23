@@ -1,6 +1,6 @@
 import createMiddleware from 'next-intl/middleware'
 import { NextRequest, NextResponse } from 'next/server'
-import { SESSION_COOKIE } from '@aumet-help/shared'
+import { SESSION_COOKIE } from '@it-support/shared'
 import { getAccessForPath, stripLocale } from '@/config/routes'
 import { localeHref, routing } from '@/i18n/routing'
 

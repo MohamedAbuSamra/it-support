@@ -1,4 +1,4 @@
-import type { Guide, GuideWrite } from '@aumet-help/shared'
+import type { Guide, GuideWrite } from '@it-support/shared'
 import { invalidBody } from '../../infrastructure/http/index.js'
 import { toIsoDate } from '../../infrastructure/time/index.js'
 import { CatalogModule, Guide as GuideModel } from '../../persistence/models/index.js'

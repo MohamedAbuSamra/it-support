@@ -1,4 +1,4 @@
-import type { Language, LanguageEnabledWrite, Page, SessionUser } from '@aumet-help/shared'
+import type { Language, LanguageEnabledWrite, Page, SessionUser } from '@it-support/shared'
 import { assertPublisher } from '../../domain/access/index.js'
 import { invalidBody, notFound } from '../../infrastructure/http/index.js'
 import type { LanguageRepository } from '../../repositories/languages/index.js'

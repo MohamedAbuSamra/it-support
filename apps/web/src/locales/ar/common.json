@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "مركز دعم أوميت",
-    "description": "مركز دعم المؤسسة لتوثيق المنتجات."
+    "title": "الدعم التقني",
+    "description": "منصة دعم تقنية لمحتوى التطبيقات."
   },
   "nav": {
-    "brandName": "مركز دعم أوميت",
-    "brandTagline": "توثيق المنتجات",
+    "brandName": "الدعم التقني",
+    "brandTagline": "منصة دعم تقنية لمحتوى التطبيقات",
     "home": "الرئيسية",
     "gettingStarted": "البدء",
     "gettingStartedEmpty": "لا توجد موضوعات بدء لهذا التطبيق بعد.",
@@ -38,7 +38,7 @@
     "cancel": "إلغاء",
     "core": "القائمة الرئيسية",
     "apps": "التطبيقات",
-    "searchPlaceholder": "ابحث في مركز الدعم",
+    "searchPlaceholder": "ابحث في منصة الدعم",
     "language": "اللغة",
     "themeToggle": "تبديل الوضع الفاتح أو الداكن",
     "openDocs": "فتح الوثائق",
@@ -46,10 +46,10 @@
     "adminChip": "دخول",
     "adminSignedIn": "متصل",
     "adminLoginHint": "سجّل الدخول لنشر التطبيقات والوثائق.",
-    "adminSignedInHint": "يمكنك نشر المحتوى في مركز الدعم.",
+    "adminSignedInHint": "يمكنك نشر المحتوى في منصة الدعم التقني.",
     "deleteApp": "حذف التطبيق",
     "deleteAppConfirmTitle": "هل تريد حذف هذا التطبيق؟",
-    "deleteAppConfirmBody": "سيُحذف «{name}» من مركز الدعم.",
+    "deleteAppConfirmBody": "سيُحذف «{name}» من منصة الدعم التقني.",
     "deleteAppConfirm": "حذف التطبيق",
     "deleteAppError": "تعذّر حذف التطبيق. حاول مرة أخرى.",
     "deleteGettingStarted": "حذف",
@@ -129,8 +129,8 @@
     "appNameRequired": "أضف اسم التطبيق بلغة واحدة على الأقل"
   },
   "home": {
-    "eyebrow": "مركز الدعم",
-    "title": "مركز دعم أوميت",
+    "eyebrow": "منصة دعم تقنية لمحتوى التطبيقات",
+    "title": "الدعم التقني",
     "subtitle": "وثائق لكل منتج في مؤسستك.",
     "appsTitle": "التطبيقات",
     "appsSubtitle": "افتح تطبيقًا للاطلاع على أدلة الاستخدام والخطوات والمساعدة المرتبطة به.",
@@ -155,13 +155,13 @@
     "continue": "متابعة",
     "signIn": "تسجيل الدخول",
     "createTitle": "أنشئ كلمة المرور",
-    "createDescription": "مرحبًا {name}. اختر كلمة مرور لمركز الدعم.",
+    "createDescription": "مرحبًا {name}. اختر كلمة مرور لمنصة الدعم التقني.",
     "loginDescription": "مرحبًا بعودتك، {name}.",
     "createPassword": "حفظ كلمة المرور وتسجيل الدخول",
     "useDifferentEmail": "استخدام بريد آخر",
     "back": "العودة إلى الرئيسية",
     "invalid": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
-    "notInvited": "هذا البريد غير مسجّل في مركز الدعم بعد.",
+    "notInvited": "هذا البريد غير مسجّل في منصة الدعم التقني بعد.",
     "mismatch": "كلمتا المرور غير متطابقتين"
   },
   "join": {

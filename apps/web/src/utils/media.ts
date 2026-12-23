@@ -14,8 +14,12 @@ export function resolveMediaSrc(url: string): string {
       return `${parsed.pathname}${parsed.search}`
     }
     const path = parsed.pathname.replace(/^\/+/, '')
-    const marker = path.indexOf('aumet-help/')
-    if (marker >= 0) {
+    const prefixes = ['it-support/', 'aumet-help/']
+    const marker = prefixes
+      .map((prefix) => path.indexOf(prefix))
+      .filter((index) => index >= 0)
+      .sort((a, b) => a - b)[0]
+    if (marker !== undefined) {
       const key = path.slice(marker)
       return `/v1/media/${key.split('/').map(encodeURIComponent).join('/')}`
     }

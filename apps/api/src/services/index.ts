@@ -15,7 +15,7 @@ import type {
   SolutionWrite,
   Video,
   VideoWrite,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 import type { ApiEnv } from '../infrastructure/env/index.js'
 import { createSessionRepository, createUserRepository } from '../repositories/auth/index.js'
 import {

@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server'
-import { localizedText, type ReleaseNote } from '@aumet-help/shared'
+import { localizedText, type ReleaseNote } from '@it-support/shared'
 import { BasePageHeader } from '@/components/base'
 import { formatReleaseStamp } from '@/controllers/collection/release-note-copy'
 import { GettingStartedBlocks } from '@/views/getting-started/GettingStartedBlocks'

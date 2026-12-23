@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify'
-import { apiPaths } from '@aumet-help/shared'
+import { apiPaths } from '@it-support/shared'
 import { parseSchema } from '../../infrastructure/http/index.js'
 import { searchQuery } from '../../validation/schemas/index.js'
 import type { SearchFilter } from '../../services/catalog/index.js'

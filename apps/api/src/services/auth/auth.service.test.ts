@@ -9,7 +9,7 @@ function userRow(overrides: Partial<UserRow> = {}): UserRow {
   return {
     id: 1,
     name: 'Samra',
-    email: 'samra@aumet.com',
+    email: 'samra@example.com',
     passwordHash: null,
     role: 'admin',
     createdAt: new Date('2026-01-01'),
@@ -32,10 +32,10 @@ describe('createAuthService', () => {
       deleteByTokenHash: vi.fn(),
     } satisfies SessionRepository
     const auth = createAuthService({ users, sessions })
-    await expect(auth.challenge('samra@aumet.com')).resolves.toEqual({
+    await expect(auth.challenge('samra@example.com')).resolves.toEqual({
       next: 'createPassword',
       name: 'Samra',
-      email: 'samra@aumet.com',
+      email: 'samra@example.com',
     })
   })
 
@@ -53,7 +53,7 @@ describe('createAuthService', () => {
       deleteByTokenHash: vi.fn(),
     } satisfies SessionRepository
     const auth = createAuthService({ users, sessions })
-    await expect(auth.challenge('samra@aumet.com')).resolves.toMatchObject({ next: 'login' })
+    await expect(auth.challenge('samra@example.com')).resolves.toMatchObject({ next: 'login' })
   })
 
   it('rejects an unknown email', async () => {
@@ -70,7 +70,7 @@ describe('createAuthService', () => {
       deleteByTokenHash: vi.fn(),
     } satisfies SessionRepository
     const auth = createAuthService({ users, sessions })
-    await expect(auth.challenge('missing@aumet.com')).rejects.toMatchObject({ statusCode: 404, code: 'not_found' })
+    await expect(auth.challenge('missing@example.com')).rejects.toMatchObject({ statusCode: 404, code: 'not_found' })
   })
 
   it('stores the first password and opens a session', async () => {
@@ -88,8 +88,8 @@ describe('createAuthService', () => {
       deleteByTokenHash: vi.fn(),
     } satisfies SessionRepository
     const auth = createAuthService({ users, sessions })
-    const result = await auth.login('samra@aumet.com', 'secret123')
-    expect(result.user.email).toBe('samra@aumet.com')
+    const result = await auth.login('samra@example.com', 'secret123')
+    expect(result.user.email).toBe('samra@example.com')
     expect(users.setPasswordIfEmpty).toHaveBeenCalledOnce()
     expect(sessions.insert).toHaveBeenCalledOnce()
   })
@@ -109,7 +109,7 @@ describe('createAuthService', () => {
       deleteByTokenHash: vi.fn(),
     } satisfies SessionRepository
     const auth = createAuthService({ users, sessions })
-    const result = await auth.login('samra@aumet.com', 'secret123')
+    const result = await auth.login('samra@example.com', 'secret123')
     expect(result.user.name).toBe('Samra')
     expect(users.setPasswordIfEmpty).not.toHaveBeenCalled()
     expect(sessions.insert).toHaveBeenCalledOnce()
@@ -130,7 +130,7 @@ describe('createAuthService', () => {
       deleteByTokenHash: vi.fn(),
     } satisfies SessionRepository
     const auth = createAuthService({ users, sessions })
-    await expect(auth.login('samra@aumet.com', 'wrongpass')).rejects.toBeInstanceOf(HttpError)
+    await expect(auth.login('samra@example.com', 'wrongpass')).rejects.toBeInstanceOf(HttpError)
     expect(sessions.insert).not.toHaveBeenCalled()
   })
 
@@ -150,7 +150,7 @@ describe('createAuthService', () => {
     const auth = createAuthService({ users, sessions })
     const result = await auth.registerContent({
       name: 'Support',
-      email: 'support@aumet.com',
+      email: 'support@example.com',
       password: 'secret123',
     })
     expect(result.user.role).toBe('content')
@@ -172,7 +172,7 @@ describe('createAuthService', () => {
     } satisfies SessionRepository
     const auth = createAuthService({ users, sessions })
     await expect(
-      auth.registerFirstAdmin({ name: 'Other', email: 'other@aumet.com', password: 'secret123' }),
+      auth.registerFirstAdmin({ name: 'Other', email: 'other@example.com', password: 'secret123' }),
     ).rejects.toMatchObject({ statusCode: 404 })
     expect(users.insert).not.toHaveBeenCalled()
   })

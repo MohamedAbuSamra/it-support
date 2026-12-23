@@ -1,6 +1,6 @@
-# Aumet Help
+# IT Support
 
-TypeScript monorepo for the Aumet organization help center. The catalog starts empty — no demo products or seeded copy.
+TypeScript monorepo for the IT support platform for app content. The catalog starts empty — no demo products or seeded copy.
 
 ## Apps
 

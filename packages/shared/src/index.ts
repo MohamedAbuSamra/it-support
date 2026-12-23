@@ -3,7 +3,7 @@ export type UserRole = 'admin' | 'content'
 export type ContentType = 'feature' | 'guide' | 'video' | 'module' | 'release' | 'gettingStarted'
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced'
 
-export const SESSION_COOKIE = 'aumet_help_session'
+export const SESSION_COOKIE = 'it_support_session'
 
 export const apiPaths = {
   session: '/v1/sessions',

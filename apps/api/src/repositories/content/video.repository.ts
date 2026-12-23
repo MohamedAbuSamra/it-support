@@ -1,4 +1,4 @@
-import type { Video, VideoWrite } from '@aumet-help/shared'
+import type { Video, VideoWrite } from '@it-support/shared'
 import { invalidBody } from '../../infrastructure/http/index.js'
 import { toIsoDate } from '../../infrastructure/time/index.js'
 import { CatalogModule, Video as VideoModel } from '../../persistence/models/index.js'

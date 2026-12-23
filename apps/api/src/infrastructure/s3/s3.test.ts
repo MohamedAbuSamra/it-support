@@ -19,8 +19,8 @@ describe('publicObjectUrl', () => {
   })
 
   it('falls back to the API media proxy for private buckets', () => {
-    expect(publicObjectUrl(base, 'aumet-help/pulse/image/img_abc.png')).toBe(
-      'http://127.0.0.1:3000/v1/media/aumet-help/pulse/image/img_abc.png',
+    expect(publicObjectUrl(base, 'it-support/pulse/image/img_abc.png')).toBe(
+      'http://127.0.0.1:3000/v1/media/it-support/pulse/image/img_abc.png',
     )
   })
 })

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import type { Language } from '@aumet-help/shared'
+import type { Language } from '@it-support/shared'
 import { languagesController } from '@/controllers/languages'
 import { ApiError } from '@/models/shared'
 import { useLanguages } from '@/providers/languages'

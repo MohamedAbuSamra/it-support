@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { emptyContentBlock } from '@aumet-help/shared'
+import { emptyContentBlock } from '@it-support/shared'
 import { gettingStartedBody, pageQuery } from '../../validation/schemas/index.js'
 
 describe('getting started body', () => {
@@ -17,7 +17,7 @@ describe('getting started body', () => {
         { kind: 'text', body: { en: 'Install the app.' } },
         { kind: 'step', titles: { en: 'Open Pulse' }, body: { en: 'Tap the icon.' } },
         { kind: 'image', mediaUrl: 'https://example.com/shot.png' },
-        { kind: 'video', mediaUrl: '/v1/media/aumet-help/pulse/video/clip.mp4' },
+        { kind: 'video', mediaUrl: '/v1/media/it-support/pulse/video/clip.mp4' },
       ],
     })
     expect(parsed.blocks).toHaveLength(4)

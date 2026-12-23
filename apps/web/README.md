@@ -1,4 +1,4 @@
-# Web (`@aumet-help/web`)
+# Web (`@it-support/web`)
 
 Next.js App Router (EN/AR). MVC: `app` → `controllers` → `views` → `models` → `/v1`.
 

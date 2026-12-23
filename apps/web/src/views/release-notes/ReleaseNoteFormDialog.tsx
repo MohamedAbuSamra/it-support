@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { usePathname, useRouter } from '@/i18n/navigation'
-import { canonicalLocaleText, type ReleaseNote, type Solution } from '@aumet-help/shared'
+import { canonicalLocaleText, type ReleaseNote, type Solution } from '@it-support/shared'
 import {
   BaseButton,
   BaseDialog,

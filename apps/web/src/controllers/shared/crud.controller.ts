@@ -1,5 +1,5 @@
 import type { CrudClient } from '@/models/shared'
-import type { EntityId, Page } from '@aumet-help/shared'
+import type { EntityId, Page } from '@it-support/shared'
 
 export function createResourceController<TEntity extends { id: EntityId }, TWrite>(
   client: CrudClient<TEntity, TWrite>,

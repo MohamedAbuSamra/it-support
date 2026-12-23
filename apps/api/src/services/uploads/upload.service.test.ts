@@ -24,16 +24,16 @@ function testEnv(overrides: Partial<ApiEnv> = {}): ApiEnv {
   }
 }
 
-const publisher = { id: 1, name: 'Sam', email: 'sam@aumet.com', role: 'content' as const }
+const publisher = { id: 1, name: 'Sam', email: 'sam@example.com', role: 'content' as const }
 
 describe('upload service', () => {
   it('builds app-scoped image and video keys', () => {
     expect(
       buildUploadObjectKey({ kind: 'image', appSlug: 'pulse', extension: 'png' }),
-    ).toMatch(/^aumet-help\/pulse\/image\/img_[a-f0-9]+\.png$/)
+    ).toMatch(/^it-support\/pulse\/image\/img_[a-f0-9]+\.png$/)
     expect(
       buildUploadObjectKey({ kind: 'video', appSlug: 'pulse', extension: 'mp4' }),
-    ).toMatch(/^aumet-help\/pulse\/video\/vid_[a-f0-9]+\.mp4$/)
+    ).toMatch(/^it-support\/pulse\/video\/vid_[a-f0-9]+\.mp4$/)
     expect(
       buildUploadObjectKey({
         kind: 'image',
@@ -41,10 +41,10 @@ describe('upload service', () => {
         featureSlug: 'inventory',
         extension: 'jpg',
       }),
-    ).toMatch(/^aumet-help\/pulse\/features\/inventory\/image\/img_[a-f0-9]+\.jpg$/)
+    ).toMatch(/^it-support\/pulse\/features\/inventory\/image\/img_[a-f0-9]+\.jpg$/)
   })
 
-  it('uploads an image under aumet-help/{appSlug}/image', async () => {
+  it('uploads an image under it-support/{appSlug}/image', async () => {
     const putObject = vi.fn(async () => undefined)
     const service = createUploadService(testEnv({ S3_PUBLIC_BASE_URL: undefined }), { putObject })
     const buffer = Buffer.from('fake-png')
@@ -57,9 +57,9 @@ describe('upload service', () => {
       mimetype: 'image/png',
     })
 
-    expect(result.key).toMatch(/^aumet-help\/pulse\/image\//)
+    expect(result.key).toMatch(/^it-support\/pulse\/image\//)
     expect(result.url).toMatch(
-      /^http:\/\/127\.0\.0\.1:3000\/v1\/media\/aumet-help\/pulse\/image\//,
+      /^http:\/\/127\.0\.0\.1:3000\/v1\/media\/it-support\/pulse\/image\//,
     )
     expect(result.kind).toBe('image')
   })
@@ -76,10 +76,10 @@ describe('upload service', () => {
       mimetype: 'image/png',
     })
 
-    expect(result.url).toMatch(/^https:\/\/cdn\.example\.com\/aumet-help\/pulse\/image\//)
+    expect(result.url).toMatch(/^https:\/\/cdn\.example\.com\/it-support\/pulse\/image\//)
   })
 
-  it('uploads a video under aumet-help/{appSlug}/video', async () => {
+  it('uploads a video under it-support/{appSlug}/video', async () => {
     const putObject = vi.fn(async () => undefined)
     const service = createUploadService(testEnv(), { putObject })
 
@@ -91,7 +91,7 @@ describe('upload service', () => {
       mimetype: 'video/mp4',
     })
 
-    expect(result.key).toMatch(/^aumet-help\/pulse\/video\//)
+    expect(result.key).toMatch(/^it-support\/pulse\/video\//)
     expect(result.kind).toBe('video')
   })
 

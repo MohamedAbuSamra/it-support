@@ -4,7 +4,7 @@ import {
   type Language,
   type LanguageEnabledWrite,
   type Page,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 import { apiRequest } from '@/models/shared'
 import { localeDirection, localeLabels, routing, type AppLocale } from '@/i18n/routing'
 import { sessionStore, storageKey } from '@/storage'

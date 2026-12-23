@@ -1,5 +1,6 @@
 # https://render.com/docs/blueprint-spec
 # One Web Service: Next SSR on $PORT, API on 127.0.0.1:4000 inside the same process group.
+# Keep the existing live service and database names so deploys update production in place.
 
 databases:
   - name: aumet-help-db

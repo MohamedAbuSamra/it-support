@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server'
-import { localizedText, type Solution } from '@aumet-help/shared'
+import { localizedText, type Solution } from '@it-support/shared'
 import { BaseImage } from '@/components/base'
 import { PublisherAddButton } from '@/views/publisher'
 import { TopicCardList } from '@/views/collection/TopicCardList'

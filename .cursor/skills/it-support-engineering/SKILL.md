@@ -1,17 +1,17 @@
 ---
-name: aumet-help-engineering
+name: it-support-engineering
 description: >-
-  Engineering bar for Aumet Help and similar TypeScript n-tier apps (Sequelize,
+  Engineering bar for IT Support and similar TypeScript n-tier apps (Sequelize,
   Fastify, Next.js). User-level skill at ~/.cursor/skills — apply this global
   copy first, not only a project .cursor/skills folder. Use when working in
-  explain/aumet-help, adding migrations or models, writing API/web CRUD,
+  explain/it-support, adding migrations or models, writing API/web CRUD,
   grouping files by feature folder, or when the user says build like they train
   you every day.
 ---
 
-# Aumet Help engineering
+# IT Support engineering
 
-This is the **user-level** skill (`~/.cursor/skills/aumet-help-engineering`). Apply it **before writing code**, in any Cursor project — do not wait for a repo `.cursor/skills` copy. In the aumet-help repo, also follow root `AGENTS.md`. Also apply `database-data-modeling`, `testing-patterns`, `security-best-practices`, `api-design-restful`, `dry-solid-principles`, `error-handling-logging`, `validation-input-sanitization`, and `master-engineering-standards`.
+This is the **repo** skill (`.cursor/skills/it-support-engineering`). Apply it **before writing code**, and also follow root `AGENTS.md`. Also apply `database-data-modeling`, `testing-patterns`, `security-best-practices`, `api-design-restful`, `dry-solid-principles`, `error-handling-logging`, `validation-input-sanitization`, and `master-engineering-standards`.
 
 A migrations folder is not a data model. Do not ship JSON arrays for tags/steps/outcomes, duplicated Feature/Guide/Video schemas, or `findAll()` with no limit. Translatable copy is JSONB `{ en, ar, fr }` (`LocaleTextMap`), not a child table.
 
@@ -37,14 +37,14 @@ A migrations folder is not a data model. Do not ship JSON arrays for tags/steps/
 18. **Layer docs:** every n-tier folder has `AGENTS.md` (and usually `README.md`). Read the nearest one before editing.
 19. **App shell viewport:** `AppShell` is `h-svh` + `overflow-hidden`; only `main` scrolls. Safe-area on the content column once. Never put safe-area padding on a fixed-height navbar. New screens use `flex-1`, not `min-h-dvh` / `70dvh` inside the shell.
 20. **App styles with Tailwind:** shared UI patterns live in `apps/web/src/app/globals.css` as `app-*` under `@layer components`. Views use Base composites that apply those classes — do not duplicate long utility stacks across screens.
-21. **Feature folders inside every layer.** Keep n-tier layers, but nest **by domain/feature** inside them — never dump new `.ts`/`.tsx` files flat at the layer root when a domain group exists. Each feature folder has a barrel `index.ts`. Cross-feature imports use the barrel (`../repositories/auth`, `@/views/publisher`). Sibling files in the same folder use relative `./` imports. Same rule on **new projects** built like Aumet Help. See [reference.md](reference.md) for the group map.
+21. **Feature folders inside every layer.** Keep n-tier layers, but nest **by domain/feature** inside them — never dump new `.ts`/`.tsx` files flat at the layer root when a domain group exists. Each feature folder has a barrel `index.ts`. Cross-feature imports use the barrel (`../repositories/auth`, `@/views/publisher`). Sibling files in the same folder use relative `./` imports. Same rule on **new projects** built like IT Support. See [reference.md](reference.md) for the group map.
 
 ## Database workflow
 
 1. Design tables and FKs first.
 2. Add `apps/api/src/persistence/migrations/<timestamp>-<name>.ts`.
 3. Update the matching model (`timestampFields()` with **named** keys, not `Record<string, …>`).
-4. Map through a repository. Domain types stay in `@aumet-help/shared`.
+4. Map through a repository. Domain types stay in `@it-support/shared`.
 5. Connect with `DATABASE_URL` (PostgreSQL). Rewrite `sslmode=require` to `verify-full`. Never use a local SQLite file.
 
 See [reference.md](reference.md) for table shapes, feature folders, auth, verification, and paid-for mistakes.

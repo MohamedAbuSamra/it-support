@@ -3,7 +3,7 @@
 import { ImagePlus } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import type { UploadKind } from '@aumet-help/shared'
+import type { UploadKind } from '@it-support/shared'
 import { ApiError } from '@/models/shared'
 import { uploadMedia } from '@/models/uploads'
 import { BaseButton, BaseField, BaseImage, BaseInput } from '@/components/base'
@@ -34,7 +34,7 @@ export function MediaField({
   name: string
   label: string
   kind: UploadKind
-  /** App access slug — required for S3 path aumet-help/{appSlug}/image|video */
+  /** App access slug — required for S3 path it-support/{appSlug}/image|video */
   appSlug: string
   /** Optional feature scope for later: …/features/{featureSlug}/… */
   featureSlug?: string

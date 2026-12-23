@@ -3,13 +3,13 @@ import {
   type ApiErrorBody,
   type UploadKind,
   type UploadResponse,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 import { ApiError } from '@/models/shared'
 
 export type UploadMediaOptions = {
   kind: UploadKind
   appSlug: string
-  /** Optional — stores under aumet-help/{appSlug}/features/{featureSlug}/… */
+  /** Optional — stores under it-support/{appSlug}/features/{featureSlug}/… */
   featureSlug?: string
 }
 

@@ -1,4 +1,4 @@
-import type { SessionUser, UploadKind, UploadResponse } from '@aumet-help/shared'
+import type { SessionUser, UploadKind, UploadResponse } from '@it-support/shared'
 import { assertPublisher } from '../../domain/access/index.js'
 import { createId } from '../../infrastructure/crypto/index.js'
 import type { ApiEnv } from '../../infrastructure/env/index.js'
@@ -52,9 +52,9 @@ const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export type UploadMediaInput = {
   kind: UploadKind
-  /** Solution / app access slug — S3 prefix aumet-help/{appSlug}/… */
+  /** Solution / app access slug — S3 prefix it-support/{appSlug}/… */
   appSlug: string
-  /** Optional feature slug for later: aumet-help/{appSlug}/features/{featureSlug}/… */
+  /** Optional feature slug for later: it-support/{appSlug}/features/{featureSlug}/… */
   featureSlug?: string
   buffer: Buffer
   filename: string
@@ -71,9 +71,9 @@ export function buildUploadObjectKey(input: {
   const idPrefix = input.kind === 'image' ? 'img' : 'vid'
   const fileName = `${createId(idPrefix)}.${input.extension}`
   if (input.featureSlug) {
-    return `aumet-help/${input.appSlug}/features/${input.featureSlug}/${mediaFolder}/${fileName}`
+    return `it-support/${input.appSlug}/features/${input.featureSlug}/${mediaFolder}/${fileName}`
   }
-  return `aumet-help/${input.appSlug}/${mediaFolder}/${fileName}`
+  return `it-support/${input.appSlug}/${mediaFolder}/${fileName}`
 }
 
 function requireSlug(value: string, field: 'appSlug' | 'featureSlug'): string {

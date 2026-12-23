@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server'
-import { localizedText } from '@aumet-help/shared'
+import { localizedText } from '@it-support/shared'
 import { redirect } from '@/i18n/navigation'
 import { appGettingStartedPath } from '@/config/apps'
 import {

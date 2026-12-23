@@ -1,4 +1,4 @@
-import { apiPaths, type SessionChallenge, type SessionResponse, type SessionUser } from '@aumet-help/shared'
+import { apiPaths, type SessionChallenge, type SessionResponse, type SessionUser } from '@it-support/shared'
 import { apiRequest } from '@/models/shared'
 
 export async function getSessionUser(): Promise<SessionUser | null> {

@@ -12,7 +12,7 @@ import {
   type GettingStarted,
   type LocaleTextMap,
   type Solution,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 import {
   BaseButton,
   BaseDialog,

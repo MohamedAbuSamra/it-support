@@ -1,6 +1,6 @@
 'use client'
 
-import { contentBlockMediaWidthPresets } from '@aumet-help/shared'
+import { contentBlockMediaWidthPresets } from '@it-support/shared'
 import { useTranslations } from 'next-intl'
 import { BaseButton } from '@/components/base'
 

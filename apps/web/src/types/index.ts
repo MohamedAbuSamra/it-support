@@ -14,6 +14,6 @@ export type {
   Solution,
   UserRole,
   Video,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 
-export { SESSION_COOKIE, apiPaths, emptyCatalog } from '@aumet-help/shared'
+export { SESSION_COOKIE, apiPaths, emptyCatalog } from '@it-support/shared'

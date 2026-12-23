@@ -1,6 +1,6 @@
 import multipart from '@fastify/multipart'
 import type { FastifyInstance, FastifyRequest } from 'fastify'
-import { apiPaths, type UploadKind } from '@aumet-help/shared'
+import { apiPaths, type UploadKind } from '@it-support/shared'
 import { readSessionToken } from '../../infrastructure/cookies/index.js'
 import { invalidBody } from '../../infrastructure/http/index.js'
 

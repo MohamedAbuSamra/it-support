@@ -11,7 +11,7 @@ import {
   primaryLocaleCode,
   type LocaleTextMap,
   type Solution,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 import {
   BaseButton,
   BaseDialog,
@@ -113,7 +113,7 @@ export function AppFormDialog({
             (await categoriesController.post({
               name: 'Apps',
               slug: 'apps',
-              description: 'Product apps in this help center.',
+              description: 'Product apps in this IT support platform.',
             }))
           categoryId = appsCategory.id
         }
@@ -142,7 +142,7 @@ export function AppFormDialog({
         (await categoriesController.post({
           name: 'Apps',
           slug: 'apps',
-          description: 'Product apps in this help center.',
+          description: 'Product apps in this IT support platform.',
         }))
       await solutionsController.post({
         name: appName,

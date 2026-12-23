@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import { BaseImage, BaseLink } from '@/components/base'
 import { cn } from '@/utils/cn'
 
-const APP_LOGO_SRC = '/aumet-logo.png'
+const APP_LOGO_SRC = '/app-logo.svg'
 
 export function AppBrand({
   onClick,

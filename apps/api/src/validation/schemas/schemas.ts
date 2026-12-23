@@ -6,7 +6,7 @@ import {
   maxContentBlockMediaWidth,
   maxPageSize,
   minContentBlockMediaWidth,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 import { z } from 'zod'
 
 export const difficultySchema = z.enum(['beginner', 'intermediate', 'advanced'])

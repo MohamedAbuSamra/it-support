@@ -1,4 +1,4 @@
-import { localizedText, type GettingStarted } from '@aumet-help/shared'
+import { localizedText, type GettingStarted } from '@it-support/shared'
 
 export function gettingStartedBlurb(item: GettingStarted, locale: string): string {
   const text = item.blocks.find((block) => block.kind === 'text' || block.kind === 'step')

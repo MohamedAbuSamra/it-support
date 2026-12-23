@@ -1,4 +1,4 @@
-import type { SessionUser } from '@aumet-help/shared'
+import type { SessionUser } from '@it-support/shared'
 import { forbidden } from '../../infrastructure/http/index.js'
 
 export function assertPublisher(user: SessionUser | null): asserts user is SessionUser {

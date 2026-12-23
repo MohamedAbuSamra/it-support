@@ -1,5 +1,5 @@
 import { getLocale } from 'next-intl/server'
-import { localizedText, type Guide } from '@aumet-help/shared'
+import { localizedText, type Guide } from '@it-support/shared'
 import { BasePageHeader } from '@/components/base'
 import { GettingStartedBlocks } from '@/views/getting-started/GettingStartedBlocks'
 import { DeleteContentButton } from '@/views/publisher'

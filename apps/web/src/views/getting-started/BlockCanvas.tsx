@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { createPortal } from 'react-dom'
-import type { ContentBlockKind, ContentBlockWrite, LocaleDirection } from '@aumet-help/shared'
-import { emptyContentBlock, parseMediaWidth } from '@aumet-help/shared'
+import type { ContentBlockKind, ContentBlockWrite, LocaleDirection } from '@it-support/shared'
+import { emptyContentBlock, parseMediaWidth } from '@it-support/shared'
 import { GripVertical, Plus, Trash2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import {

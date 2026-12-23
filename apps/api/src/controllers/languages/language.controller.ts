@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import { z } from 'zod'
-import { apiPaths } from '@aumet-help/shared'
+import { apiPaths } from '@it-support/shared'
 import { readSessionToken } from '../../infrastructure/cookies/index.js'
 import { parseSchema } from '../../infrastructure/http/index.js'
 import { pageQuery } from '../../validation/schemas/index.js'

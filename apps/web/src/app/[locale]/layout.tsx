@@ -30,8 +30,8 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = {
   icons: {
-    icon: '/aumet-logo.png',
-    apple: '/aumet-logo.png',
+    icon: '/app-logo.svg',
+    apple: '/app-logo.svg',
   },
 }
 
@@ -66,7 +66,7 @@ export default async function LocaleLayout({
     <html lang={locale} dir={dir} suppressHydrationWarning data-scroll-behavior="smooth">
       <body className={`${plexSans.variable} ${plexArabic.variable} ${isArabic ? 'font-arabic' : 'font-latin'}`}>
         <Script
-          id="aumet-theme"
+          id="app-theme"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: themeController.bootScript() }}
         />

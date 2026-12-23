@@ -1,4 +1,4 @@
-import type { Feature, FeatureWrite } from '@aumet-help/shared'
+import type { Feature, FeatureWrite } from '@it-support/shared'
 import { invalidBody } from '../../infrastructure/http/index.js'
 import { toIsoDate } from '../../infrastructure/time/index.js'
 import { CatalogModule, Feature as FeatureModel } from '../../persistence/models/index.js'

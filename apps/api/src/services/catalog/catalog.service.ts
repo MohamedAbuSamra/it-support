@@ -11,7 +11,7 @@ import type {
   Solution,
   Video,
   EntityId,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 
 import type { ReadableRepository } from '../../repositories/shared/index.js'
 

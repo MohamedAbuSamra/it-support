@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify'
-import { apiPaths } from '@aumet-help/shared'
+import { apiPaths } from '@it-support/shared'
 import { registerCrudController } from '../shared/index.js'
 import {
   categoryBody,

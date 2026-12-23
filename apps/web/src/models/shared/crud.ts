@@ -1,4 +1,4 @@
-import { resourcePath, type EntityId, type Page } from '@aumet-help/shared'
+import { resourcePath, type EntityId, type Page } from '@it-support/shared'
 import { apiRequest } from './http'
 
 export interface ReadableClient<TEntity extends { id: EntityId }> {

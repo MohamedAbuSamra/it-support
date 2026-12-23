@@ -1,5 +1,5 @@
 import { getLocale } from 'next-intl/server'
-import { localizedText, type GettingStarted, type Solution } from '@aumet-help/shared'
+import { localizedText, type GettingStarted, type Solution } from '@it-support/shared'
 import { EmptyCollectionView, ResourceListView } from '@/views/collection'
 import { AppDetailView } from '@/views/apps'
 import { GettingStartedDetailView } from '@/views/getting-started/GettingStartedDetailView'

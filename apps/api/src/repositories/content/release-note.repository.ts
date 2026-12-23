@@ -1,4 +1,4 @@
-import type { ReleaseNote, ReleaseNoteWrite } from '@aumet-help/shared'
+import type { ReleaseNote, ReleaseNoteWrite } from '@it-support/shared'
 import { toIsoDateTime } from '../../infrastructure/time/index.js'
 import { ReleaseHighlight, ReleaseNote as ReleaseNoteModel } from '../../persistence/models/index.js'
 import {

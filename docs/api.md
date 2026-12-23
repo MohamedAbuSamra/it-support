@@ -14,7 +14,7 @@ Validation errors also include `fields`.
 
 ## Sessions
 
-Cookie: `aumet_help_session` (httpOnly, SameSite=lax, `secure` in production). The API stores `sha256(token)`, not the raw cookie. Session challenge and login are rate-limited.
+Cookie: `it_support_session` (httpOnly, SameSite=lax, `secure` in production). The API stores `sha256(token)`, not the raw cookie. Session challenge and login are rate-limited.
 
 | Method | Path | Auth | Result |
 |---|---|---|---|
@@ -47,9 +47,9 @@ Multipart: `file` required. Also send `kind` (`image` \| `video`), **`appSlug`**
 Object keys:
 
 ```
-aumet-help/{appSlug}/image/{id}.{ext}
-aumet-help/{appSlug}/video/{id}.{ext}
-aumet-help/{appSlug}/features/{featureSlug}/image|video/{id}.{ext}   # optional later
+it-support/{appSlug}/image/{id}.{ext}
+it-support/{appSlug}/video/{id}.{ext}
+it-support/{appSlug}/features/{featureSlug}/image|video/{id}.{ext}   # optional later
 ```
 
 Returned `url` uses `S3_PUBLIC_BASE_URL` when set; otherwise `{WEB_ORIGIN}/v1/media/{key}` so logos load even if the bucket is private.
@@ -81,7 +81,7 @@ Resources:
 - `/v1/release-notes`
 - `/v1/categories`
 
-POST/PUT bodies use camelCase fields from `@aumet-help/shared` write types. Solutions take `categoryId`. Features, guides, and videos take `moduleId` (the API sets `solutionId` from the module). PUT replaces the whole resource.
+POST/PUT bodies use camelCase fields from `@it-support/shared` write types. Solutions take `categoryId`. Features, guides, and videos take `moduleId` (the API sets `solutionId` from the module). PUT replaces the whole resource.
 
 Machine-readable contract: [openapi.yaml](openapi.yaml).
 

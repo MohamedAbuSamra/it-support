@@ -1,4 +1,4 @@
-import { SESSION_COOKIE, type ApiErrorBody } from '@aumet-help/shared'
+import { SESSION_COOKIE, type ApiErrorBody } from '@it-support/shared'
 import { apiUrl } from './api'
 
 export class ApiError extends Error {

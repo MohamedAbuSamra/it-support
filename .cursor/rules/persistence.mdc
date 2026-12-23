@@ -1,5 +1,5 @@
 ---
-description: Sequelize modeling rules for Aumet Help persistence
+description: Sequelize modeling rules for IT Support persistence
 globs: apps/api/src/persistence/**
 alwaysApply: false
 ---

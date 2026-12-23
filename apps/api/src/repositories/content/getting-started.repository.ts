@@ -4,7 +4,7 @@ import {
   parseLocaleTextMap,
   type GettingStarted,
   type GettingStartedWrite,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 import { invalidBody } from '../../infrastructure/http/index.js'
 import { GettingStarted as GettingStartedModel, Solution } from '../../persistence/models/index.js'
 import { deleteChildren, loadBlocks, replaceBlocks } from '../shared/content-children.js'

@@ -10,7 +10,7 @@ import {
   videosController,
 } from '@/controllers/shared'
 import { ApiError } from '@/models/shared'
-import type { Module, Solution } from '@aumet-help/shared'
+import type { Module, Solution } from '@it-support/shared'
 import {
   BaseButton,
   BaseDialog,

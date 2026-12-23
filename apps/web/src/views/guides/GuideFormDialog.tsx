@@ -8,7 +8,7 @@ import {
   type Guide,
   type Module,
   type Solution,
-} from '@aumet-help/shared'
+} from '@it-support/shared'
 import {
   BaseButton,
   BaseDialog,

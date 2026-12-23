@@ -1,6 +1,6 @@
 'use client'
 
-import type { Solution } from '@aumet-help/shared'
+import type { Solution } from '@it-support/shared'
 import { AppEditButton } from './AppCardActions'
 import { DeleteAppButton } from './DeleteAppButton'
 

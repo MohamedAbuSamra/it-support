@@ -1,4 +1,4 @@
-import { maxPageSize } from '@aumet-help/shared'
+import { maxPageSize } from '@it-support/shared'
 import {
   categoriesClient,
   featuresClient,
