@@ -161,6 +161,10 @@
     @apply mx-auto flex w-full max-w-6xl flex-1 flex-col;
   }
 
+  .app-side-project-credit {
+    @apply mt-8 pb-2 text-center text-xs text-muted-foreground;
+  }
+
   .app-pending {
     @apply flex flex-1 flex-col items-center justify-center gap-4 py-16;
   }

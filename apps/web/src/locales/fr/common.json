@@ -41,6 +41,7 @@
     "searchPlaceholder": "Rechercher dans la documentation",
     "language": "Langue",
     "themeToggle": "Basculer le mode clair ou sombre",
+    "sideProjectCredit": "Un projet personnel de Mohamed Abu Samra",
     "openDocs": "Ouvrir la doc",
     "openAppHelp": "Ouvrir guides et étapes",
     "adminChip": "Accès",
@@ -131,7 +132,7 @@
   "home": {
     "eyebrow": "Plateforme de support IT pour le contenu des applications",
     "title": "Support IT",
-    "subtitle": "Documentation pour chaque produit de votre organisation.",
+    "subtitle": "Documentation pour chaque application de cette plateforme.",
     "appsTitle": "Applications",
     "appsSubtitle": "Ouvrez une app pour ses guides, étapes et aide associée.",
     "emptyTitle": "Aucune application pour le moment",

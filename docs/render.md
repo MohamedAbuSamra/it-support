@@ -9,7 +9,7 @@ Do not create a Static Site. Do not set `output: 'export'`. Do not create a seco
 ## Fast path (Blueprint)
 
 1. In [Render](https://dashboard.render.com), **New → Blueprint**.
-2. Connect the GitHub repo for this project.
+2. Connect `MohamedAbuSamra/it-support`.
 3. Apply `render.yaml` only for a new stack. The live service already exists — push to `main` to redeploy it.
 4. Open `https://aumet-help.onrender.com/en/`.
 

@@ -1,6 +1,6 @@
 # IT Support
 
-TypeScript monorepo for the IT support platform for app content. The catalog starts empty — no demo products or seeded copy.
+A personal side project by Mohamed Abu Samra: an IT support platform for app content. TypeScript monorepo. The catalog starts empty — no demo products or seeded copy.
 
 ## Apps
 

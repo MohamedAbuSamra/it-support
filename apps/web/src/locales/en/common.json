@@ -41,6 +41,7 @@
     "searchPlaceholder": "Search documentation",
     "language": "Language",
     "themeToggle": "Toggle light or dark mode",
+    "sideProjectCredit": "A side project by Mohamed Abu Samra",
     "openDocs": "Open docs",
     "openAppHelp": "Open guides & steps",
     "adminChip": "Access",
@@ -131,7 +132,7 @@
   "home": {
     "eyebrow": "IT support platform for app content",
     "title": "IT Support",
-    "subtitle": "Documentation for every product in your organization.",
+    "subtitle": "Documentation for every app in this platform.",
     "appsTitle": "Apps",
     "appsSubtitle": "Open an app for its guides, steps, and related help.",
     "emptyTitle": "No apps yet",
